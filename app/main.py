@@ -2,11 +2,14 @@ from fastapi import FastAPI
 
 from app.core.config import settings
 from app.core.database import Base, engine
-from app.models import user, question  # noqa: F401  -- import so tables register
+from app.models import user, question  # noqa: F401
+from app.routers import questions
 
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title=settings.app_name, version="0.1.0")
+
+app.include_router(questions.router)
 
 
 @app.get("/")
