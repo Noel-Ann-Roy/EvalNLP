@@ -1,0 +1,272 @@
+[
+  {
+    "premise": "The defining property of a pure function is deterministic output with zero side effects.",
+    "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
+    "label": "entailment"
+  },
+  {
+    "premise": "BFS visits all neighboring nodes at the current depth before going deeper, using a queue data structure.",
+    "hypothesis": "Breadth-first search explores all neighbors of a node before moving to the next level, using a queue.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Greedy algorithms make the locally optimal choice at each step without reconsidering past decisions.",
+    "hypothesis": "Dynamic programming solves problems by breaking them into overlapping subproblems and storing their results.",
+    "label": "neutral"
+  },
+  {
+    "premise": "TCP retransmits lost packets and reorders them to guarantee correct delivery.",
+    "hypothesis": "TCP guarantees reliable, ordered delivery of data between two hosts.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Public key infrastructure does not require any key pairing between public and private keys.",
+    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "The CPU never uses cache memory and always accesses main memory directly for every operation.",
+    "hypothesis": "Cache memory stores frequently accessed data close to the CPU to reduce memory access latency.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Unsynchronized concurrent access to shared data by multiple threads causes race conditions.",
+    "hypothesis": "A race condition occurs when multiple threads access shared data concurrently without proper synchronization.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Semantic analysis checks for type errors and other meaning-related issues in code.",
+    "hypothesis": "A compiler's lexical analysis phase converts source code into a stream of tokens.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Standard HTTP methods such as GET, POST, PUT, and DELETE are used by REST APIs to operate on resources.",
+    "hypothesis": "REST APIs use standard HTTP methods like GET, POST, PUT, and DELETE to perform operations on resources.",
+    "label": "entailment"
+  },
+  {
+    "premise": "CAP theorem asserts that consistency, availability, and partition tolerance cannot all be fully guaranteed together in a distributed system.",
+    "hypothesis": "The CAP theorem states a distributed system can only guarantee two of consistency, availability, and partition tolerance at once.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Indexing improves the speed of read queries in a database.",
+    "hypothesis": "A database transaction must satisfy ACID properties: atomicity, consistency, isolation, and durability.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Sharding splits a database horizontally across multiple servers.",
+    "hypothesis": "The CAP theorem states a distributed system can only guarantee two of consistency, availability, and partition tolerance at once.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Durability is unnecessary because committed data can be lost after a crash without issue.",
+    "hypothesis": "A database transaction must satisfy ACID properties: atomicity, consistency, isolation, and durability.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "A primary key uniquely identifies each row in a table.",
+    "hypothesis": "A database transaction must satisfy ACID properties: atomicity, consistency, isolation, and durability.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Tokens are generated only after code generation, not during lexical analysis.",
+    "hypothesis": "A compiler's lexical analysis phase converts source code into a stream of tokens.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "A monolithic architecture bundles all application functionality into a single deployable unit.",
+    "hypothesis": "A microservices architecture structures an application as a collection of independently deployable services.",
+    "label": "neutral"
+  },
+  {
+    "premise": "As input size increases, Big-O notation captures the worst-case growth rate of an algorithm.",
+    "hypothesis": "Big-O notation describes the upper bound on an algorithm's growth rate as input size increases.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Recursive functions do not need a base case since they always terminate naturally.",
+    "hypothesis": "Recursion requires a base case to terminate and avoid infinite function calls.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "For binary search to function properly, the input array must be sorted first.",
+    "hypothesis": "A binary search algorithm requires the input array to be sorted before it can correctly find a target value.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Syntax analysis builds a parse tree from a sequence of tokens.",
+    "hypothesis": "A compiler's lexical analysis phase converts source code into a stream of tokens.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Git records file changes over time and supports collaboration via branches that can be merged.",
+    "hypothesis": "Git tracks changes to files over time and allows multiple developers to collaborate through branching and merging.",
+    "label": "entailment"
+  },
+  {
+    "premise": "A session token identifies a user across multiple requests to a web server.",
+    "hypothesis": "HTTP is a stateless protocol, meaning each request is processed independently without memory of previous requests.",
+    "label": "neutral"
+  },
+  {
+    "premise": "A recursive function can run forever without a base case and still work correctly.",
+    "hypothesis": "Recursion requires a base case to terminate and avoid infinite function calls.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "A join combines rows from two or more tables based on a related column.",
+    "hypothesis": "Normalization in relational databases reduces data redundancy by organizing data into related tables.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Microservices architecture means all functionality must live in one tightly coupled codebase.",
+    "hypothesis": "A microservices architecture structures an application as a collection of independently deployable services.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "When two keys collide in a hash table, chaining or open addressing is used to resolve it.",
+    "hypothesis": "A hash table resolves collisions between keys by using chaining or open addressing.",
+    "label": "entailment"
+  },
+  {
+    "premise": "A content delivery network caches content closer to users to reduce latency.",
+    "hypothesis": "Load balancing distributes incoming network traffic across multiple servers to prevent any single server from being overwhelmed.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Encapsulation hides an object's internal state and restricts direct access from outside code.",
+    "hypothesis": "In object-oriented programming, encapsulation restricts direct access to an object's internal state.",
+    "label": "entailment"
+  },
+  {
+    "premise": "REST APIs never use standard HTTP methods and instead rely entirely on custom protocols.",
+    "hypothesis": "REST APIs use standard HTTP methods like GET, POST, PUT, and DELETE to perform operations on resources.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Integration tests verify that multiple components work correctly together.",
+    "hypothesis": "Unit tests verify that individual components of code work correctly in isolation.",
+    "label": "neutral"
+  },
+  {
+    "premise": "GET, POST, PUT, and DELETE have no defined role in how REST APIs operate on resources.",
+    "hypothesis": "REST APIs use standard HTTP methods like GET, POST, PUT, and DELETE to perform operations on resources.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "The upper bound on algorithmic complexity as input grows is expressed using Big-O notation.",
+    "hypothesis": "Big-O notation describes the upper bound on an algorithm's growth rate as input size increases.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Cross-validation splits data into multiple folds to evaluate model performance more reliably.",
+    "hypothesis": "Overfitting occurs when a machine learning model learns noise in training data and fails to generalize to new data.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Pure functions are defined by having side effects like writing to a file or database.",
+    "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "REST is an architectural style commonly built on top of the HTTP protocol.",
+    "hypothesis": "HTTP is a stateless protocol, meaning each request is processed independently without memory of previous requests.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Adding an index always makes both reads and writes faster with no storage cost.",
+    "hypothesis": "Indexing a database column speeds up read queries at the cost of slower writes and extra storage.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Dynamic programming never reuses previously computed results and recomputes everything from scratch each time.",
+    "hypothesis": "Dynamic programming solves problems by breaking them into overlapping subproblems and storing their results.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Polymorphism means each object must be handled with completely separate, unrelated code paths.",
+    "hypothesis": "Polymorphism allows objects of different classes to be treated through a common interface.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Function composition combines multiple functions to build more complex behavior.",
+    "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
+    "label": "neutral"
+  },
+  {
+    "premise": "TCP never retransmits lost packets, so delivery is not reliable.",
+    "hypothesis": "TCP guarantees reliable, ordered delivery of data between two hosts.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "BFS uses a queue to ensure nodes are explored level by level, neighbors before deeper nodes.",
+    "hypothesis": "Breadth-first search explores all neighbors of a node before moving to the next level, using a queue.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Git only allows a single developer to work on a project at a time with no branching support.",
+    "hypothesis": "Git tracks changes to files over time and allows multiple developers to collaborate through branching and merging.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "A common interface allows different object types to be treated uniformly through polymorphism.",
+    "hypothesis": "Polymorphism allows objects of different classes to be treated through a common interface.",
+    "label": "entailment"
+  },
+  {
+    "premise": "UDP is a connectionless protocol used for fast, low-overhead transmission.",
+    "hypothesis": "TCP guarantees reliable, ordered delivery of data between two hosts.",
+    "label": "neutral"
+  },
+  {
+    "premise": "IP addresses uniquely identify devices on a network.",
+    "hypothesis": "TCP guarantees reliable, ordered delivery of data between two hosts.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Distributing traffic across multiple servers so no single one is overloaded is the purpose of load balancing.",
+    "hypothesis": "Load balancing distributes incoming network traffic across multiple servers to prevent any single server from being overwhelmed.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Dynamic programming stores subproblem results to avoid recomputation.",
+    "hypothesis": "Recursion requires a base case to terminate and avoid infinite function calls.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Inheritance allows a class to reuse fields and methods from a parent class.",
+    "hypothesis": "Polymorphism allows objects of different classes to be treated through a common interface.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Virtual memory extends usable memory by using disk space as an extension of RAM.",
+    "hypothesis": "Cache memory stores frequently accessed data close to the CPU to reduce memory access latency.",
+    "label": "neutral"
+  },
+  {
+    "premise": "A pull request proposes changes from one branch to be reviewed before merging.",
+    "hypothesis": "Git tracks changes to files over time and allows multiple developers to collaborate through branching and merging.",
+    "label": "neutral"
+  },
+  {
+    "premise": "A topological sort orders nodes in a directed acyclic graph based on dependencies.",
+    "hypothesis": "Breadth-first search explores all neighbors of a node before moving to the next level, using a queue.",
+    "label": "neutral"
+  },
+  {
+    "premise": "The output of a pure function changes unpredictably even when given the same input repeatedly.",
+    "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "TCP does not guarantee delivery order since it is a connectionless protocol.",
+    "hypothesis": "TCP guarantees reliable, ordered delivery of data between two hosts.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Big-O notation measures the exact running time of an algorithm in seconds.",
+    "hypothesis": "Big-O notation describes the upper bound on an algorithm's growth rate as input size increases.",
+    "label": "contradiction"
+  }
+]

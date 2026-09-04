@@ -3,7 +3,8 @@ from pydantic import BaseModel
 
 
 class ConceptRubricItem(BaseModel):
-    concept: str
+    concept: str          # short label, e.g. "collision handling" - used in feedback
+    claim: str             # full factual statement - used for alignment + NLI
     weight: float
 
 
@@ -32,3 +33,21 @@ class QuestionOut(BaseModel):
 
     class Config:
         from_attributes = True
+
+
+class AnswerSubmit(BaseModel):
+    question_id: int
+    answer_text: str
+
+
+class ConceptResultOut(BaseModel):
+    concept: str
+    status: str  # "entailed" | "contradicted" | "omitted" | "neutral"
+    matched_sentence: Optional[str] = None
+
+
+class EvaluationResult(BaseModel):
+    question_id: int
+    score: float
+    concept_results: List[ConceptResultOut]
+    feedback: List[str]
