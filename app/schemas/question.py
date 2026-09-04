@@ -53,3 +53,23 @@ class EvaluationResult(BaseModel):
     feedback: List[str]
     per_side_scores: Optional[Dict[str, float]] = None
     has_contrast_language: Optional[bool] = None
+
+class CodeSubmit(BaseModel):
+    question_id: int
+    code: str
+
+
+class TestCaseResult(BaseModel):
+    test_case_index: int
+    status: str
+    expected_output: str
+    actual_output: str
+    stderr: Optional[str] = None
+
+
+class CodeEvaluationResult(BaseModel):
+    question_id: int
+    score: float
+    passed: int
+    total: int
+    results: List[TestCaseResult]

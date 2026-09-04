@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from app.core.config import settings
 from app.core.database import Base, engine
 from app.models import user, question  # noqa: F401
-from app.routers import questions, evaluate
+from app.routers import questions, evaluate, submit_code
 
 Base.metadata.create_all(bind=engine)
 
@@ -11,6 +11,7 @@ app = FastAPI(title=settings.app_name, version="0.1.0")
 
 app.include_router(questions.router)
 app.include_router(evaluate.router)
+app.include_router(submit_code.router)
 
 
 @app.get("/")
