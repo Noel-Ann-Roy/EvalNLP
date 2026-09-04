@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from app.core.config import settings
 from app.core.database import Base, engine
 from app.models import user, question, evaluation  # noqa: F401
-from app.routers import questions, evaluate, submit_code, auth, skill_graph
+from app.routers import questions, evaluate, submit_code, auth, skill_graph, knowledge_gaps
 
 Base.metadata.create_all(bind=engine)
 
@@ -14,6 +14,7 @@ app.include_router(questions.router)
 app.include_router(evaluate.router)
 app.include_router(submit_code.router)
 app.include_router(skill_graph.router)
+app.include_router(knowledge_gaps.router)
 
 
 @app.get("/")
