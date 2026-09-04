@@ -2,10 +2,10 @@ from fastapi import FastAPI
 
 from app.core.config import settings
 from app.core.database import Base, engine
-from app.models import user, question, evaluation, follow_up  # noqa: F401
+from app.models import user, question, evaluation, follow_up, interview_session  # noqa: F401
 from app.routers import (
     questions, evaluate, submit_code, auth, skill_graph, knowledge_gaps, roadmap,
-    follow_up as follow_up_router, history,
+    follow_up as follow_up_router, history, recommend, interview,
 )
 
 Base.metadata.create_all(bind=engine)
@@ -21,6 +21,8 @@ app.include_router(knowledge_gaps.router)
 app.include_router(roadmap.router)
 app.include_router(follow_up_router.router)
 app.include_router(history.router)
+app.include_router(recommend.router)
+app.include_router(interview.router)
 
 
 @app.get("/")

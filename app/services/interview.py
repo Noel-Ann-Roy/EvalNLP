@@ -1,0 +1,154 @@
+import random
+from datetime import datetime, timezone
+
+from sqlalchemy.orm import Session
+
+from app.models.interview_session import InterviewSession
+from app.models.question import Question
+from app.models.evaluation import Evaluation
+from app.nlp.scoring import score_answer
+from app.nlp.scoring_compare import score_compare_answer
+from app.sandbox.executor import run_code_against_tests
+from app.services.skill_graph import compute_skill_graph
+
+
+def start_interview(user_id: int, num_questions: int, domain: str | None, db: Session) -> InterviewSession:
+    query = db.query(Question)
+    if domain:
+        query = query.filter(Question.domain == domain)
+    else:
+        # No domain specified - bias toward the user's weakest domain if they have history.
+        skill_graph = compute_skill_graph(user_id, db)
+        if skill_graph:
+            weakest_domain = skill_graph[0]["domain"]
+            weak_query = query.filter(Question.domain == weakest_domain)
+            if weak_query.count() >= num_questions:
+                query = weak_query
+
+    all_questions = query.all()
+    if not all_questions:
+        raise ValueError("No questions available for this domain")
+
+    selected = random.sample(all_questions, min(num_questions, len(all_questions)))
+    question_ids = [q.id for q in selected]
+
+    session = InterviewSession(user_id=user_id, question_ids=question_ids, current_index=0, status="in_progress")
+    db.add(session)
+    db.commit()
+    db.refresh(session)
+    return session
+
+
+def get_session(session_id: int, user_id: int, db: Session) -> InterviewSession:
+    session = (
+        db.query(InterviewSession)
+        .filter(InterviewSession.id == session_id, InterviewSession.user_id == user_id)
+        .first()
+    )
+    if not session:
+        raise ValueError("Interview session not found")
+    return session
+
+
+def get_current_question(session: InterviewSession, db: Session) -> Question | None:
+    if session.current_index >= len(session.question_ids):
+        return None
+    question_id = session.question_ids[session.current_index]
+    return db.query(Question).filter(Question.id == question_id).first()
+
+
+def submit_interview_answer(
+    session_id: int,
+    user_id: int,
+    db: Session,
+    answer_text: str | None = None,
+    code: str | None = None,
+) -> dict:
+    session = get_session(session_id, user_id, db)
+    if session.status == "completed":
+        raise ValueError("This interview session is already completed")
+
+    question = get_current_question(session, db)
+    if not question:
+        raise ValueError("No current question - session may already be complete")
+
+    if question.question_type in ("definition", "compare"):
+        if not answer_text:
+            raise ValueError("answer_text is required for this question type")
+        if question.question_type == "definition":
+            result = score_answer(answer_text, question.rubric)
+        else:
+            result = score_compare_answer(answer_text, question.rubric)
+        score = result["score"]
+        concept_results = [{"concept": c["concept"], "status": c["status"]} for c in result["concept_results"]]
+        evaluation = Evaluation(
+            user_id=user_id, question_id=question.id, session_id=session.id,
+            score=score, domain=question.domain, concept_results=concept_results,
+            answer_text=answer_text,
+        )
+    else:  # coding
+        if not code:
+            raise ValueError("code is required for this question type")
+        result = run_code_against_tests(code, question.test_cases)
+        score = result["score"]
+        evaluation = Evaluation(
+            user_id=user_id, question_id=question.id, session_id=session.id,
+            score=score, domain=question.domain, concept_results=None,
+            submitted_code=code,
+        )
+
+    db.add(evaluation)
+    session.current_index += 1
+    if session.current_index >= len(session.question_ids):
+        session.status = "completed"
+        session.completed_at = datetime.now(timezone.utc)
+    db.commit()
+    db.refresh(session)
+
+    return {
+        "question_id": question.id,
+        "score": score,
+        "session_status": session.status,
+        "questions_remaining": len(session.question_ids) - session.current_index,
+    }
+
+
+def get_interview_report(session_id: int, user_id: int, db: Session) -> dict:
+    session = get_session(session_id, user_id, db)
+    evaluations = db.query(Evaluation).filter(Evaluation.session_id == session.id).all()
+
+    if not evaluations:
+        return {
+            "session_id": session.id, "status": session.status,
+            "questions_attempted": 0, "average_score": 0.0,
+            "domain_breakdown": {}, "weak_concepts": [], "duration_seconds": None,
+        }
+
+    average_score = sum(ev.score for ev in evaluations) / len(evaluations)
+
+    domain_totals: dict[str, list[float]] = {}
+    for ev in evaluations:
+        domain_totals.setdefault(ev.domain, []).append(ev.score)
+    domain_breakdown = {
+        domain: round(sum(scores) / len(scores) * 100, 2) for domain, scores in domain_totals.items()
+    }
+
+    weak_concepts = []
+    for ev in evaluations:
+        for cr in (ev.concept_results or []):
+            if cr.get("status") in ("contradicted", "omitted"):
+                weak_concepts.append(cr.get("concept"))
+
+    duration_seconds = None
+    if session.completed_at and session.started_at:
+        duration_seconds = (session.completed_at - session.started_at).total_seconds()
+
+    return {
+        "session_id": session.id,
+        "status": session.status,
+        "questions_attempted": len(evaluations),
+        "average_score": round(average_score, 4),
+        "domain_breakdown": domain_breakdown,
+        "weak_concepts": weak_concepts,
+        "duration_seconds": duration_seconds,
+    }

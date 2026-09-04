@@ -81,8 +81,8 @@ QUESTIONS = [
         "prompt_text": "Compare the ordering behavior of a stack and a queue.",
         "domain": "DSA",
         "rubric": [
-            {"concept": "stack is LIFO", "claim": "A stack follows Last-In-First-Out order, where the most recently added element is removed first.", "weight": 0.5, "side": "Stack", "follow_up_prompt": "In what order does a stack remove elements?"},
-            {"concept": "queue is FIFO", "claim": "A queue follows First-In-First-Out order, removing the oldest element first.", "weight": 0.5, "side": "Queue", "follow_up_prompt": "In what order does a queue remove elements?"},
+            {"concept": "stack is LIFO", "claim": "A stack follows Last-In-First-Out order.", "weight": 0.5, "side": "Stack", "follow_up_prompt": "In what order does a stack remove elements?"},
+            {"concept": "queue is FIFO", "claim": "A queue follows First-In-First-Out order.", "weight": 0.5, "side": "Queue", "follow_up_prompt": "In what order does a queue remove elements?"},
         ],
         "test_cases": None,
     },
@@ -274,11 +274,10 @@ QUESTIONS = [
         "prompt_text": "Explain the role of public and private keys in PKI.",
         "domain": "Security",
         "rubric": [
-            {"concept": "public key encrypts, private key decrypts", "claim": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.", "weight": 1.0, "follow_up_prompt": "In PKI, which key encrypts data and which key decrypts it?"},
+            {"concept": "public key encrypts, private key decrypts", "claim": "In public key infrastructure, the public key encrypts data and the private key decrypts it.", "weight": 1.0, "follow_up_prompt": "In PKI, which key encrypts data and which key decrypts it?"},
         ],
         "test_cases": None,
     },
-
     # ---------------- Software Engineering ----------------
     {
         "title": "What does Git enable for collaboration?",

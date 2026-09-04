@@ -1,5 +1,5 @@
 from typing import Optional, List, Dict, Any
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 
 class ConceptRubricItem(BaseModel):
@@ -22,6 +22,28 @@ class QuestionCreate(BaseModel):
     rubric: Optional[List[ConceptRubricItem]] = None
     test_cases: Optional[List[TestCaseItem]] = None
 
+    @field_validator("question_type")
+    @classmethod
+    def validate_question_type(cls, v):
+        allowed = {"definition", "compare", "coding"}
+        if v not in allowed:
+            raise ValueError(f"question_type must be one of {sorted(allowed)}, got '{v}'")
+        return v
+
+    @model_validator(mode="after")
+    def validate_rubric_or_test_cases_present(self):
+        if self.question_type in ("definition", "compare"):
+            if not self.rubric:
+                raise ValueError(f"'{self.question_type}' questions require a non-empty rubric")
+            if self.question_type == "compare":
+                sides = {item.side for item in self.rubric}
+                if len(sides) < 2 or None in sides:
+                    raise ValueError("'compare' questions require rubric items with at least two distinct 'side' values")
+        if self.question_type == "coding":
+            if not self.test_cases:
+                raise ValueError("'coding' questions require at least one test case")
+        return self
+
 
 class QuestionOut(BaseModel):
     id: int
@@ -38,7 +60,14 @@ class QuestionOut(BaseModel):
 
 class AnswerSubmit(BaseModel):
     question_id: int
-    answer_text: str
+    answer_text: str = Field(min_length=1, description="Must not be empty or whitespace-only")
+
+    @field_validator("answer_text")
+    @classmethod
+    def validate_not_blank(cls, v):
+        if not v.strip():
+            raise ValueError("answer_text cannot be empty or whitespace-only")
+        return v
 
 
 class ConceptResultOut(BaseModel):
@@ -57,7 +86,14 @@ class EvaluationResult(BaseModel):
 
 class CodeSubmit(BaseModel):
     question_id: int
-    code: str
+    code: str = Field(min_length=1, description="Must not be empty or whitespace-only")
+
+    @field_validator("code")
+    @classmethod
+    def validate_not_blank(cls, v):
+        if not v.strip():
+            raise ValueError("code cannot be empty or whitespace-only")
+        return v
 
 
 class TestCaseResult(BaseModel):
@@ -88,3 +124,12 @@ class EvaluationHistoryItem(BaseModel):
     domain: str
     score: float
     created_at: str
+
+class InterviewStartRequest(BaseModel):
+    num_questions: int = Field(default=5, ge=1, le=20)
+    domain: Optional[str] = None
+
+
+class InterviewAnswerSubmit(BaseModel):
+    answer_text: Optional[str] = None
+    code: Optional[str] = None
