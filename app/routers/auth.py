@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.security import hash_password, verify_password, create_access_token
+from app.core.dependencies import get_current_user
 from app.models.user import User
 from app.schemas.auth import UserRegister, UserLogin, UserOut, Token
 
@@ -34,3 +35,8 @@ def login(payload: UserLogin, db: Session = Depends(get_db)):
 
     access_token = create_access_token(subject=user.email)
     return Token(access_token=access_token)
+
+
+@router.get("/me", response_model=UserOut)
+def get_me(current_user: User = Depends(get_current_user)):
+    return current_user
