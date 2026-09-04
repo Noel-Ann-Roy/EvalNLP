@@ -79,3 +79,12 @@ class FollowUpAnswerSubmit(BaseModel):
     evaluation_id: int
     concept: str
     answer_text: str
+
+class EvaluationHistoryItem(BaseModel):
+    evaluation_id: int
+    question_id: int
+    question_title: str
+    question_type: str
+    domain: str
+    score: float
+    created_at: str

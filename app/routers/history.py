@@ -1,0 +1,35 @@
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+
+from app.core.database import get_db
+from app.core.dependencies import get_current_user
+from app.models.user import User
+from app.models.evaluation import Evaluation
+from app.models.question import Question
+from app.schemas.question import EvaluationHistoryItem
+
+router = APIRouter(prefix="/history", tags=["history"])
+
+
+@router.get("/", response_model=list[EvaluationHistoryItem])
+def get_history(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    rows = (
+        db.query(Evaluation, Question.title, Question.question_type)
+        .join(Question, Evaluation.question_id == Question.id)
+        .filter(Evaluation.user_id == current_user.id)
+        .order_by(Evaluation.created_at.desc())
+        .all()
+    )
+
+    return [
+        EvaluationHistoryItem(
+            evaluation_id=ev.id,
+            question_id=ev.question_id,
+            question_title=title,
+            question_type=qtype,
+            domain=ev.domain,
+            score=ev.score,
+            created_at=ev.created_at.isoformat() if ev.created_at else "",
+        )
+        for ev, title, qtype in rows
+    ]

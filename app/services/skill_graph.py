@@ -1,36 +1,39 @@
+from collections import defaultdict
+
 from sqlalchemy.orm import Session
-from sqlalchemy import func
 
 from app.models.evaluation import Evaluation
+from app.models.question import Question
+from app.services.mastery import get_resolved_concepts_by_evaluation, compute_effective_score
 
 
 def compute_skill_graph(user_id: int, db: Session) -> list[dict]:
     """
-    Returns per-domain mastery for a user, based on their evaluation history.
-    mastery_percent = average score across all evaluations in that domain * 100.
+    Returns per-domain mastery for a user. Scores account for any concepts
+    later confirmed via resolved adaptive follow-ups - so correcting a
+    misconception raises mastery instead of leaving a permanent low mark.
     """
-    rows = (
-        db.query(
-            Evaluation.domain,
-            func.avg(Evaluation.score).label("avg_score"),
-            func.count(Evaluation.id).label("attempt_count"),
-        )
-        .filter(Evaluation.user_id == user_id)
-        .group_by(Evaluation.domain)
-        .all()
-    )
+    evaluations = db.query(Evaluation).filter(Evaluation.user_id == user_id).all()
+    resolved_map = get_resolved_concepts_by_evaluation(user_id, db)
+
+    domain_totals = defaultdict(lambda: {"sum": 0.0, "count": 0})
+
+    for ev in evaluations:
+        question = db.query(Question).filter(Question.id == ev.question_id).first()
+        resolved = resolved_map.get(ev.id, set())
+        effective_score = compute_effective_score(ev, question, resolved)
+
+        domain_totals[ev.domain]["sum"] += effective_score
+        domain_totals[ev.domain]["count"] += 1
 
     skill_graph = [
         {
-            "domain": row.domain,
-            "mastery_percent": round(row.avg_score * 100, 2),
-            "attempt_count": row.attempt_count,
+            "domain": domain,
+            "mastery_percent": round(totals["sum"] / totals["count"] * 100, 2),
+            "attempt_count": totals["count"],
         }
-        for row in rows
+        for domain, totals in domain_totals.items()
     ]
 
-    # Sort by mastery ascending - weakest domains first, most useful ordering
-    # for a learner scanning where to focus.
     skill_graph.sort(key=lambda x: x["mastery_percent"])
-
     return skill_graph
