@@ -5,6 +5,7 @@ from app.core.database import get_db
 from app.models.question import Question
 from app.schemas.question import AnswerSubmit, EvaluationResult, ConceptResultOut
 from app.nlp.scoring import score_answer
+from app.nlp.scoring_compare import score_compare_answer
 
 router = APIRouter(prefix="/evaluate", tags=["evaluate"])
 
@@ -15,17 +16,19 @@ def evaluate_answer(payload: AnswerSubmit, db: Session = Depends(get_db)):
     if not question:
         raise HTTPException(status_code=404, detail="Question not found")
 
-    if question.question_type not in ("definition", "compare"):
+    if not question.rubric:
+        raise HTTPException(status_code=400, detail="This question has no rubric defined.")
+
+    if question.question_type == "definition":
+        result = score_answer(payload.answer_text, question.rubric)
+    elif question.question_type == "compare":
+        result = score_compare_answer(payload.answer_text, question.rubric)
+    else:
         raise HTTPException(
             status_code=400,
             detail=f"Question type '{question.question_type}' is not yet supported by /evaluate. "
                    f"Coding questions use a separate endpoint.",
         )
-
-    if not question.rubric:
-        raise HTTPException(status_code=400, detail="This question has no rubric defined.")
-
-    result = score_answer(payload.answer_text, question.rubric)
 
     concept_results = [
         ConceptResultOut(
@@ -41,4 +44,6 @@ def evaluate_answer(payload: AnswerSubmit, db: Session = Depends(get_db)):
         score=result["score"],
         concept_results=concept_results,
         feedback=result["feedback"],
+        per_side_scores=result.get("per_side_scores"),
+        has_contrast_language=result.get("has_contrast_language"),
     )

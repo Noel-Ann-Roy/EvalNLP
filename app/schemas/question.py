@@ -51,4 +51,5 @@ class EvaluationResult(BaseModel):
     score: float
     concept_results: List[ConceptResultOut]
     feedback: List[str]
-
+    per_side_scores: Optional[Dict[str, float]] = None
+    has_contrast_language: Optional[bool] = None
