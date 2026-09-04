@@ -3,10 +3,10 @@ from pydantic import BaseModel
 
 
 class ConceptRubricItem(BaseModel):
-    concept: str          # short label, e.g. "collision handling" - used in feedback
-    claim: str             # full factual statement - used for alignment + NLI
+    concept: str
+    claim: str
     weight: float
-
+    side: Optional[str] = None  # "A" | "B" - only used for compare/contrast questions
 
 class TestCaseItem(BaseModel):
     input: str
@@ -51,3 +51,4 @@ class EvaluationResult(BaseModel):
     score: float
     concept_results: List[ConceptResultOut]
     feedback: List[str]
+

@@ -1,62 +1,7 @@
 [
   {
-    "premise": "A pure function can modify global variables and produce different outputs for the same input.",
-    "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "Polymorphism requires every object to have exactly the same implementation of a method.",
-    "hypothesis": "Polymorphism allows objects of different classes to be treated through a common interface.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "Cache memory is always slower to access than main memory, so it provides no speed benefit.",
-    "hypothesis": "Cache memory stores frequently accessed data close to the CPU to reduce memory access latency.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "In a stack, the last element pushed is the first one popped, following LIFO order.",
-    "hypothesis": "A stack follows Last-In-First-Out order, where the most recently added element is removed first.",
-    "label": "entailment"
-  },
-  {
-    "premise": "Storing solutions to overlapping subproblems so they are not recomputed is the core idea of dynamic programming.",
-    "hypothesis": "Dynamic programming solves problems by breaking them into overlapping subproblems and storing their results.",
-    "label": "entailment"
-  },
-  {
-    "premise": "Space complexity measures how much memory an algorithm uses.",
-    "hypothesis": "Big-O notation describes the upper bound on an algorithm's growth rate as input size increases.",
-    "label": "neutral"
-  },
-  {
-    "premise": "BFS explores as deep as possible along one path before backtracking, just like DFS.",
-    "hypothesis": "Breadth-first search explores all neighbors of a node before moving to the next level, using a queue.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "Reducing redundant data by structuring it into related tables is the goal of database normalization.",
+    "premise": "Organizing data into related tables during normalization is unrelated to reducing redundancy.",
     "hypothesis": "Normalization in relational databases reduces data redundancy by organizing data into related tables.",
-    "label": "entailment"
-  },
-  {
-    "premise": "TCP ensures that data arrives reliably and in the correct order.",
-    "hypothesis": "TCP guarantees reliable, ordered delivery of data between two hosts.",
-    "label": "entailment"
-  },
-  {
-    "premise": "Overfitting has no relationship to how well a model performs on data it has not seen before.",
-    "hypothesis": "Overfitting occurs when a machine learning model learns noise in training data and fails to generalize to new data.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "Object-oriented programming requires internal state to always be freely accessible from anywhere.",
-    "hypothesis": "In object-oriented programming, encapsulation restricts direct access to an object's internal state.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "Race conditions can never happen if multiple threads access shared data at the same time.",
-    "hypothesis": "A race condition occurs when multiple threads access shared data concurrently without proper synchronization.",
     "label": "contradiction"
   },
   {
@@ -65,68 +10,33 @@
     "label": "contradiction"
   },
   {
-    "premise": "Linear search checks each element sequentially and works on unsorted arrays.",
-    "hypothesis": "A binary search algorithm requires the input array to be sorted before it can correctly find a target value.",
-    "label": "neutral"
-  },
-  {
-    "premise": "In a stack, elements are removed in a completely random order unrelated to insertion order.",
-    "hypothesis": "A stack follows Last-In-First-Out order, where the most recently added element is removed first.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "Race conditions happen when concurrent threads access shared data without adequate synchronization.",
-    "hypothesis": "A race condition occurs when multiple threads access shared data concurrently without proper synchronization.",
-    "label": "entailment"
-  },
-  {
-    "premise": "Stacks remove the most recently added element before any earlier ones, which is LIFO behavior.",
-    "hypothesis": "A stack follows Last-In-First-Out order, where the most recently added element is removed first.",
-    "label": "entailment"
-  },
-  {
-    "premise": "CAP theorem states that consistency and availability have no trade-off relationship in distributed systems.",
-    "hypothesis": "The CAP theorem states a distributed system can only guarantee two of consistency, availability, and partition tolerance at once.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "Encapsulation means every field of an object must be public by default.",
-    "hypothesis": "In object-oriented programming, encapsulation restricts direct access to an object's internal state.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "Depth-first search explores as far as possible along a branch before backtracking, using a stack.",
-    "hypothesis": "Breadth-first search explores all neighbors of a node before moving to the next level, using a queue.",
-    "label": "neutral"
-  },
-  {
-    "premise": "Binary search does not require any particular ordering of the input array.",
-    "hypothesis": "A binary search algorithm requires the input array to be sorted before it can correctly find a target value.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "Organizing data into related tables during normalization is unrelated to reducing redundancy.",
+    "premise": "A composite key uses multiple columns together to uniquely identify a row.",
     "hypothesis": "Normalization in relational databases reduces data redundancy by organizing data into related tables.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "Overfitting happens when a model performs well on training data but poorly on unseen data due to learning noise.",
-    "hypothesis": "Overfitting occurs when a machine learning model learns noise in training data and fails to generalize to new data.",
-    "label": "entailment"
-  },
-  {
-    "premise": "GraphQL allows clients to request exactly the data fields they need in a single query.",
-    "hypothesis": "REST APIs use standard HTTP methods like GET, POST, PUT, and DELETE to perform operations on resources.",
     "label": "neutral"
   },
   {
-    "premise": "Normalization splits data into related tables specifically to reduce duplicate information.",
-    "hypothesis": "Normalization in relational databases reduces data redundancy by organizing data into related tables.",
+    "premise": "Memory that a program can no longer reach is automatically freed by garbage collection.",
+    "hypothesis": "Garbage collection automatically reclaims memory that is no longer reachable by a running program.",
     "label": "entailment"
   },
   {
-    "premise": "REST APIs map operations on resources to HTTP methods like GET, POST, PUT, and DELETE.",
-    "hypothesis": "REST APIs use standard HTTP methods like GET, POST, PUT, and DELETE to perform operations on resources.",
+    "premise": "Binary search only works correctly on an array that has already been sorted.",
+    "hypothesis": "A binary search algorithm requires the input array to be sorted before it can correctly find a target value.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Microservices architecture means all functionality must live in one tightly coupled codebase.",
+    "hypothesis": "A microservices architecture structures an application as a collection of independently deployable services.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "The lexer scans source code and produces tokens as the first stage of compilation.",
+    "hypothesis": "A compiler's lexical analysis phase converts source code into a stream of tokens.",
+    "label": "entailment"
+  },
+  {
+    "premise": "TCP ensures that data arrives reliably and in the correct order.",
+    "hypothesis": "TCP guarantees reliable, ordered delivery of data between two hosts.",
     "label": "entailment"
   },
   {
@@ -135,73 +45,28 @@
     "label": "neutral"
   },
   {
-    "premise": "Breadth-first search visits nodes in a completely random order with no level-based structure.",
-    "hypothesis": "Breadth-first search explores all neighbors of a node before moving to the next level, using a queue.",
+    "premise": "Polymorphism requires every object to have exactly the same implementation of a method.",
+    "hypothesis": "Polymorphism allows objects of different classes to be treated through a common interface.",
     "label": "contradiction"
   },
   {
-    "premise": "A model that overfits always performs better on the test set than on the training set.",
-    "hypothesis": "Overfitting occurs when a machine learning model learns noise in training data and fails to generalize to new data.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "Performing create, read, update, and delete operations in a REST API relies on standard HTTP methods.",
-    "hypothesis": "REST APIs use standard HTTP methods like GET, POST, PUT, and DELETE to perform operations on resources.",
-    "label": "entailment"
-  },
-  {
-    "premise": "Symmetric encryption relies on a single key that both parties use for encrypting and decrypting.",
-    "hypothesis": "Symmetric encryption uses the same key for both encryption and decryption of data.",
-    "label": "entailment"
-  },
-  {
-    "premise": "Garbage collection identifies and reclaims unreachable memory without manual intervention.",
-    "hypothesis": "Garbage collection automatically reclaims memory that is no longer reachable by a running program.",
-    "label": "entailment"
-  },
-  {
-    "premise": "A foreign key enforces a relationship between two tables in a relational database.",
-    "hypothesis": "Indexing a database column speeds up read queries at the cost of slower writes and extra storage.",
-    "label": "neutral"
-  },
-  {
-    "premise": "Asymmetric encryption uses a public key and a private key pair.",
-    "hypothesis": "Symmetric encryption uses the same key for both encryption and decryption of data.",
-    "label": "neutral"
-  },
-  {
-    "premise": "Underfitting occurs when a model is too simple to capture the underlying pattern in data.",
-    "hypothesis": "Overfitting occurs when a machine learning model learns noise in training data and fails to generalize to new data.",
-    "label": "neutral"
-  },
-  {
-    "premise": "An interface defines a contract of methods that implementing classes must fulfill.",
-    "hypothesis": "In object-oriented programming, encapsulation restricts direct access to an object's internal state.",
-    "label": "neutral"
-  },
-  {
-    "premise": "Denormalization intentionally introduces redundancy to improve read performance.",
-    "hypothesis": "Normalization in relational databases reduces data redundancy by organizing data into related tables.",
-    "label": "neutral"
-  },
-  {
-    "premise": "Binary search works correctly on completely unsorted arrays without any issue.",
+    "premise": "For binary search to function properly, the input array must be sorted first.",
     "hypothesis": "A binary search algorithm requires the input array to be sorted before it can correctly find a target value.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Merging branches in Git is impossible once they have diverged from each other.",
+    "hypothesis": "Git tracks changes to files over time and allows multiple developers to collaborate through branching and merging.",
     "label": "contradiction"
   },
   {
-    "premise": "A deadlock resolves itself automatically without any intervention needed.",
-    "hypothesis": "In an operating system, a deadlock occurs when processes wait indefinitely for resources held by each other.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "Iteration uses loops instead of function calls to repeat a task.",
-    "hypothesis": "Recursion requires a base case to terminate and avoid infinite function calls.",
+    "premise": "Quicksort selects a pivot element to partition the array during sorting.",
+    "hypothesis": "A binary search algorithm requires the input array to be sorted before it can correctly find a target value.",
     "label": "neutral"
   },
   {
-    "premise": "Services in a microservices architecture cannot be deployed independently of one another.",
-    "hypothesis": "A microservices architecture structures an application as a collection of independently deployable services.",
+    "premise": "Unit tests are designed to test how multiple systems interact with each other, not individual components.",
+    "hypothesis": "Unit tests verify that individual components of code work correctly in isolation.",
     "label": "contradiction"
   },
   {
@@ -210,78 +75,83 @@
     "label": "neutral"
   },
   {
-    "premise": "A composite key uses multiple columns together to uniquely identify a row.",
-    "hypothesis": "Normalization in relational databases reduces data redundancy by organizing data into related tables.",
+    "premise": "Dijkstra's algorithm finds the shortest path in a weighted graph using a priority queue.",
+    "hypothesis": "Breadth-first search explores all neighbors of a node before moving to the next level, using a queue.",
     "label": "neutral"
   },
   {
-    "premise": "Load balancers have no effect on how traffic is distributed among servers.",
+    "premise": "An AVL tree is a self-balancing binary search tree that maintains height balance.",
+    "hypothesis": "In a binary search tree, the left subtree of a node contains only values smaller than the node's value.",
+    "label": "neutral"
+  },
+  {
+    "premise": "A queue follows First-In-First-Out order, removing the oldest element first.",
+    "hypothesis": "A stack follows Last-In-First-Out order, where the most recently added element is removed first.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Pure functions are defined by having side effects like writing to a file or database.",
+    "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "A pure function can modify global variables and produce different outputs for the same input.",
+    "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Overfitting has no relationship to how well a model performs on data it has not seen before.",
+    "hypothesis": "Overfitting occurs when a machine learning model learns noise in training data and fails to generalize to new data.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Version history and collaborative branching and merging are core capabilities of Git.",
+    "hypothesis": "Git tracks changes to files over time and allows multiple developers to collaborate through branching and merging.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Space complexity measures how much memory an algorithm uses.",
+    "hypothesis": "Big-O notation describes the upper bound on an algorithm's growth rate as input size increases.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Polymorphism means each object must be handled with completely separate, unrelated code paths.",
+    "hypothesis": "Polymorphism allows objects of different classes to be treated through a common interface.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Symmetric encryption relies on a single key that both parties use for encrypting and decrypting.",
+    "hypothesis": "Symmetric encryption uses the same key for both encryption and decryption of data.",
+    "label": "entailment"
+  },
+  {
+    "premise": "The left and right subtrees of a BST node can contain any values regardless of size.",
+    "hypothesis": "In a binary search tree, the left subtree of a node contains only values smaller than the node's value.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Load balancing sends all incoming traffic to a single server regardless of its current load.",
     "hypothesis": "Load balancing distributes incoming network traffic across multiple servers to prevent any single server from being overwhelmed.",
     "label": "contradiction"
   },
   {
-    "premise": "Hash tables never have collisions because every key gets a unique index.",
-    "hypothesis": "A hash table resolves collisions between keys by using chaining or open addressing.",
+    "premise": "Unlike connection-oriented protocols, UDP sends data without guaranteeing it arrives.",
+    "hypothesis": "UDP is a fast, connectionless protocol that provides no delivery guarantees.",
+    "label": "entailment"
+  },
+  {
+    "premise": "UDP is a connection-oriented protocol that ensures no data is ever lost.",
+    "hypothesis": "UDP is a fast, connectionless protocol that provides no delivery guarantees.",
     "label": "contradiction"
   },
   {
-    "premise": "Pure functions return identical output for identical input and never modify external state.",
-    "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
-    "label": "entailment"
-  },
-  {
-    "premise": "Polymorphism lets different classes be used interchangeably through a shared interface.",
-    "hypothesis": "Polymorphism allows objects of different classes to be treated through a common interface.",
-    "label": "entailment"
-  },
-  {
-    "premise": "Correct results from binary search depend on the array being sorted beforehand.",
-    "hypothesis": "A binary search algorithm requires the input array to be sorted before it can correctly find a target value.",
-    "label": "entailment"
-  },
-  {
-    "premise": "Microservices break an application into small services that can be built and deployed on their own.",
-    "hypothesis": "A microservices architecture structures an application as a collection of independently deployable services.",
-    "label": "entailment"
-  },
-  {
-    "premise": "Storing hot data near the CPU in cache memory lowers overall memory access time.",
-    "hypothesis": "Cache memory stores frequently accessed data close to the CPU to reduce memory access latency.",
-    "label": "entailment"
-  },
-  {
-    "premise": "Divide and conquer splits a problem into independent subproblems solved separately.",
-    "hypothesis": "Dynamic programming solves problems by breaking them into overlapping subproblems and storing their results.",
-    "label": "neutral"
-  },
-  {
-    "premise": "Hashing converts data into a fixed-size digest that cannot be reversed.",
+    "premise": "Asymmetric encryption uses a public key and a private key pair.",
     "hypothesis": "Symmetric encryption uses the same key for both encryption and decryption of data.",
     "label": "neutral"
   },
   {
-    "premise": "A view is a virtual table based on the result of a stored query.",
-    "hypothesis": "Indexing a database column speeds up read queries at the cost of slower writes and extra storage.",
-    "label": "neutral"
-  },
-  {
-    "premise": "A hash function produces a fixed-size output regardless of input size.",
-    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
-    "label": "neutral"
-  },
-  {
-    "premise": "Symmetric encryption uses a single shared key for both encryption and decryption.",
-    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
-    "label": "neutral"
-  },
-  {
-    "premise": "Breadth-first search always uses a stack instead of a queue to explore nodes.",
-    "hypothesis": "Breadth-first search explores all neighbors of a node before moving to the next level, using a queue.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "Hash tables do not need collision handling since collisions cannot occur.",
-    "hypothesis": "A hash table resolves collisions between keys by using chaining or open addressing.",
+    "premise": "Encapsulation exposes all of an object's internal state directly with no restrictions.",
+    "hypothesis": "In object-oriented programming, encapsulation restricts direct access to an object's internal state.",
     "label": "contradiction"
   },
   {
@@ -290,9 +160,64 @@
     "label": "neutral"
   },
   {
-    "premise": "A memory leak occurs when allocated memory is never released even though it is no longer needed.",
-    "hypothesis": "Garbage collection automatically reclaims memory that is no longer reachable by a running program.",
+    "premise": "Binary search does not require any particular ordering of the input array.",
+    "hypothesis": "A binary search algorithm requires the input array to be sorted before it can correctly find a target value.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Inheritance allows a subclass to acquire properties and methods from a parent class.",
+    "hypothesis": "In object-oriented programming, encapsulation restricts direct access to an object's internal state.",
     "label": "neutral"
+  },
+  {
+    "premise": "UDP prioritizes speed over reliability and provides no delivery guarantees at all.",
+    "hypothesis": "UDP is a fast, connectionless protocol that provides no delivery guarantees.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Denormalization intentionally introduces redundancy to improve read performance.",
+    "hypothesis": "Normalization in relational databases reduces data redundancy by organizing data into related tables.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Race conditions can never happen if multiple threads access shared data at the same time.",
+    "hypothesis": "A race condition occurs when multiple threads access shared data concurrently without proper synchronization.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Adding an index always makes both reads and writes faster with no storage cost.",
+    "hypothesis": "Indexing a database column speeds up read queries at the cost of slower writes and extra storage.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "A semaphore controls access to a resource by multiple threads using a counter.",
+    "hypothesis": "A race condition occurs when multiple threads access shared data concurrently without proper synchronization.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Virtual memory allows programs to use more memory than physically available.",
+    "hypothesis": "In an operating system, a deadlock occurs when processes wait indefinitely for resources held by each other.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Organizing data across related tables to minimize redundancy is what normalization achieves.",
+    "hypothesis": "Normalization in relational databases reduces data redundancy by organizing data into related tables.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Storing hot data near the CPU in cache memory lowers overall memory access time.",
+    "hypothesis": "Cache memory stores frequently accessed data close to the CPU to reduce memory access latency.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Iteration uses loops instead of function calls to repeat a task.",
+    "hypothesis": "Recursion requires a base case to terminate and avoid infinite function calls.",
+    "label": "neutral"
+  },
+  {
+    "premise": "In a stack, the last element pushed is the first one popped, following LIFO order.",
+    "hypothesis": "A stack follows Last-In-First-Out order, where the most recently added element is removed first.",
+    "label": "entailment"
   },
   {
     "premise": "Lexical analysis directly produces executable machine code without any intermediate tokens.",
@@ -300,14 +225,109 @@
     "label": "contradiction"
   },
   {
-    "premise": "Unit tests are designed to test how multiple systems interact with each other, not individual components.",
-    "hypothesis": "Unit tests verify that individual components of code work correctly in isolation.",
+    "premise": "A deadlock resolves itself automatically without any intervention needed.",
+    "hypothesis": "In an operating system, a deadlock occurs when processes wait indefinitely for resources held by each other.",
     "label": "contradiction"
   },
   {
-    "premise": "A digital certificate binds a public key to an identity, verified by a certificate authority.",
+    "premise": "A content delivery network caches content closer to users to reduce latency.",
+    "hypothesis": "Load balancing distributes incoming network traffic across multiple servers to prevent any single server from being overwhelmed.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Linear search checks each element sequentially and works on unsorted arrays.",
+    "hypothesis": "A binary search algorithm requires the input array to be sorted before it can correctly find a target value.",
+    "label": "neutral"
+  },
+  {
+    "premise": "A priority queue removes elements based on priority rather than insertion order.",
+    "hypothesis": "A stack follows Last-In-First-Out order, where the most recently added element is removed first.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Symmetric encryption uses a single shared key for both encryption and decryption.",
     "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
     "label": "neutral"
+  },
+  {
+    "premise": "An interface defines a contract of methods that implementing classes must fulfill.",
+    "hypothesis": "In object-oriented programming, encapsulation restricts direct access to an object's internal state.",
+    "label": "neutral"
+  },
+  {
+    "premise": "GET, POST, PUT, and DELETE have no defined role in how REST APIs operate on resources.",
+    "hypothesis": "REST APIs use standard HTTP methods like GET, POST, PUT, and DELETE to perform operations on resources.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "In a binary search tree, the left subtree contains only values larger than the node's value.",
+    "hypothesis": "In a binary search tree, the left subtree of a node contains only values smaller than the node's value.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Polymorphism lets different classes be used interchangeably through a shared interface.",
+    "hypothesis": "Polymorphism allows objects of different classes to be treated through a common interface.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Hash tables do not need collision handling since collisions cannot occur.",
+    "hypothesis": "A hash table resolves collisions between keys by using chaining or open addressing.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Overfitting happens when a model performs well on training data but poorly on unseen data due to learning noise.",
+    "hypothesis": "Overfitting occurs when a machine learning model learns noise in training data and fails to generalize to new data.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Reducing redundant data by structuring it into related tables is the goal of database normalization.",
+    "hypothesis": "Normalization in relational databases reduces data redundancy by organizing data into related tables.",
+    "label": "entailment"
+  },
+  {
+    "premise": "A commit represents a snapshot of changes at a specific point in time.",
+    "hypothesis": "Git tracks changes to files over time and allows multiple developers to collaborate through branching and merging.",
+    "label": "neutral"
+  },
+  {
+    "premise": "CAP theorem states that consistency and availability have no trade-off relationship in distributed systems.",
+    "hypothesis": "The CAP theorem states a distributed system can only guarantee two of consistency, availability, and partition tolerance at once.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "End-to-end tests validate an entire application flow from start to finish.",
+    "hypothesis": "Unit tests verify that individual components of code work correctly in isolation.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Without a base case, recursion would call itself indefinitely.",
+    "hypothesis": "Recursion requires a base case to terminate and avoid infinite function calls.",
+    "label": "entailment"
+  },
+  {
+    "premise": "When two keys collide in a hash table, chaining or open addressing is used to resolve it.",
+    "hypothesis": "A hash table resolves collisions between keys by using chaining or open addressing.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Hashing converts data into a fixed-size digest that cannot be reversed.",
+    "hypothesis": "Symmetric encryption uses the same key for both encryption and decryption of data.",
+    "label": "neutral"
+  },
+  {
+    "premise": "The lexer's job is to optimize code performance rather than generate tokens.",
+    "hypothesis": "A compiler's lexical analysis phase converts source code into a stream of tokens.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "A heap maintains a parent-child ordering property but not a left-right value ordering like a BST.",
+    "hypothesis": "In a binary search tree, the left subtree of a node contains only values smaller than the node's value.",
+    "label": "neutral"
+  },
+  {
+    "premise": "In PKI, data encrypted with the public key can only be decrypted using the corresponding private key.",
+    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
+    "label": "entailment"
   },
   {
     "premise": "An API rate limit restricts how many requests a client can make in a given time period.",
@@ -315,13 +335,23 @@
     "label": "neutral"
   },
   {
-    "premise": "Individual components never need to be tested in isolation according to unit testing principles.",
-    "hypothesis": "Unit tests verify that individual components of code work correctly in isolation.",
+    "premise": "TCP uses acknowledgments and retransmission to ensure reliable delivery.",
+    "hypothesis": "UDP is a fast, connectionless protocol that provides no delivery guarantees.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Cache memory is always slower to access than main memory, so it provides no speed benefit.",
+    "hypothesis": "Cache memory stores frequently accessed data close to the CPU to reduce memory access latency.",
     "label": "contradiction"
   },
   {
-    "premise": "A trie is a tree structure used for efficient prefix-based string lookups.",
-    "hypothesis": "In a binary search tree, the left subtree of a node contains only values smaller than the node's value.",
+    "premise": "Test coverage measures what percentage of code is executed by a test suite.",
+    "hypothesis": "Unit tests verify that individual components of code work correctly in isolation.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Regularization techniques like L1 and L2 penalize large model weights to reduce complexity.",
+    "hypothesis": "Overfitting occurs when a machine learning model learns noise in training data and fails to generalize to new data.",
     "label": "neutral"
   },
   {
@@ -330,14 +360,19 @@
     "label": "neutral"
   },
   {
-    "premise": "The most recently added element in a stack is always removed last, not first.",
+    "premise": "Encapsulation hides an object's internal state and restricts direct access from outside code.",
+    "hypothesis": "In object-oriented programming, encapsulation restricts direct access to an object's internal state.",
+    "label": "entailment"
+  },
+  {
+    "premise": "A stack follows First-In-First-Out order, removing the oldest element first.",
     "hypothesis": "A stack follows Last-In-First-Out order, where the most recently added element is removed first.",
     "label": "contradiction"
   },
   {
-    "premise": "A model overfits when it captures noise in the training set instead of the underlying pattern, hurting generalization.",
+    "premise": "A model that overfits always performs better on the test set than on the training set.",
     "hypothesis": "Overfitting occurs when a machine learning model learns noise in training data and fails to generalize to new data.",
-    "label": "entailment"
+    "label": "contradiction"
   },
   {
     "premise": "Deadlock happens when processes are stuck waiting on resources held by one another.",
@@ -345,19 +380,19 @@
     "label": "entailment"
   },
   {
-    "premise": "Proper synchronization always causes race conditions rather than preventing them.",
-    "hypothesis": "A race condition occurs when multiple threads access shared data concurrently without proper synchronization.",
-    "label": "contradiction"
+    "premise": "A view is a virtual table based on the result of a stored query.",
+    "hypothesis": "Indexing a database column speeds up read queries at the cost of slower writes and extra storage.",
+    "label": "neutral"
   },
   {
-    "premise": "In microservices, an application is composed of separate services that can each be deployed independently.",
+    "premise": "Preventing a single server from bearing all the traffic is achieved through load balancing across multiple servers.",
+    "hypothesis": "Load balancing distributes incoming network traffic across multiple servers to prevent any single server from being overwhelmed.",
+    "label": "entailment"
+  },
+  {
+    "premise": "An API gateway routes client requests to the appropriate backend service.",
     "hypothesis": "A microservices architecture structures an application as a collection of independently deployable services.",
-    "label": "entailment"
-  },
-  {
-    "premise": "Version history and collaborative branching and merging are core capabilities of Git.",
-    "hypothesis": "Git tracks changes to files over time and allows multiple developers to collaborate through branching and merging.",
-    "label": "entailment"
+    "label": "neutral"
   },
   {
     "premise": "Database transactions do not need to be atomic since partial updates are always acceptable.",
@@ -375,33 +410,33 @@
     "label": "neutral"
   },
   {
-    "premise": "Memory reachability has no bearing on what garbage collection reclaims.",
-    "hypothesis": "Garbage collection automatically reclaims memory that is no longer reachable by a running program.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "An AVL tree is a self-balancing binary search tree that maintains height balance.",
-    "hypothesis": "In a binary search tree, the left subtree of a node contains only values smaller than the node's value.",
-    "label": "neutral"
-  },
-  {
-    "premise": "Dijkstra's algorithm finds the shortest path in a weighted graph using a priority queue.",
-    "hypothesis": "Breadth-first search explores all neighbors of a node before moving to the next level, using a queue.",
-    "label": "neutral"
-  },
-  {
-    "premise": "Dynamic programming avoids redundant work by memoizing results of subproblems that repeat.",
+    "premise": "Storing solutions to overlapping subproblems so they are not recomputed is the core idea of dynamic programming.",
     "hypothesis": "Dynamic programming solves problems by breaking them into overlapping subproblems and storing their results.",
     "label": "entailment"
   },
   {
-    "premise": "Backtracking explores all possible solutions and abandons paths that fail constraints.",
+    "premise": "DP only works on problems with no overlapping subproblems at all.",
     "hypothesis": "Dynamic programming solves problems by breaking them into overlapping subproblems and storing their results.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "A trie is a tree structure used for efficient prefix-based string lookups.",
+    "hypothesis": "In a binary search tree, the left subtree of a node contains only values smaller than the node's value.",
     "label": "neutral"
   },
   {
-    "premise": "A mutex is a locking mechanism used to ensure exclusive access to a shared resource.",
-    "hypothesis": "A race condition occurs when multiple threads access shared data concurrently without proper synchronization.",
+    "premise": "A session token identifies a user across multiple requests to a web server.",
+    "hypothesis": "HTTP is a stateless protocol, meaning each request is processed independently without memory of previous requests.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Underfitting occurs when a model is too simple to capture the underlying pattern in data.",
+    "hypothesis": "Overfitting occurs when a machine learning model learns noise in training data and fails to generalize to new data.",
+    "label": "neutral"
+  },
+  {
+    "premise": "A hash function produces a fixed-size output regardless of input size.",
+    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
     "label": "neutral"
   },
   {
@@ -415,9 +450,9 @@
     "label": "entailment"
   },
   {
-    "premise": "The lexer's job is to optimize code performance rather than generate tokens.",
-    "hypothesis": "A compiler's lexical analysis phase converts source code into a stream of tokens.",
-    "label": "contradiction"
+    "premise": "Depth-first search explores as far as possible along a branch before backtracking, using a stack.",
+    "hypothesis": "Breadth-first search explores all neighbors of a node before moving to the next level, using a queue.",
+    "label": "neutral"
   },
   {
     "premise": "Arrays provide constant-time access using an index.",
@@ -430,9 +465,9 @@
     "label": "contradiction"
   },
   {
-    "premise": "Cookies allow a server to maintain some state across multiple HTTP requests.",
+    "premise": "HTTP's stateless nature means the server does not remember previous requests from the same client by default.",
     "hypothesis": "HTTP is a stateless protocol, meaning each request is processed independently without memory of previous requests.",
-    "label": "neutral"
+    "label": "entailment"
   },
   {
     "premise": "Objects of different subclasses can respond to the same method call in their own way due to polymorphism.",
@@ -440,24 +475,24 @@
     "label": "entailment"
   },
   {
-    "premise": "Memory that a program can no longer reach is automatically freed by garbage collection.",
-    "hypothesis": "Garbage collection automatically reclaims memory that is no longer reachable by a running program.",
-    "label": "entailment"
-  },
-  {
-    "premise": "By definition, values less than a node are placed in its left subtree in a binary search tree.",
-    "hypothesis": "In a binary search tree, the left subtree of a node contains only values smaller than the node's value.",
-    "label": "entailment"
-  },
-  {
-    "premise": "The stateless nature of HTTP means servers permanently store the context of every past request.",
-    "hypothesis": "HTTP is a stateless protocol, meaning each request is processed independently without memory of previous requests.",
+    "premise": "Distributing traffic across servers has nothing to do with preventing server overload.",
+    "hypothesis": "Load balancing distributes incoming network traffic across multiple servers to prevent any single server from being overwhelmed.",
     "label": "contradiction"
   },
   {
-    "premise": "Each HTTP request depends on and has full memory of every prior request by default.",
-    "hypothesis": "HTTP is a stateless protocol, meaning each request is processed independently without memory of previous requests.",
+    "premise": "Services in a microservices architecture cannot be deployed independently of one another.",
+    "hypothesis": "A microservices architecture structures an application as a collection of independently deployable services.",
     "label": "contradiction"
+  },
+  {
+    "premise": "Microservices break an application into small services that can be built and deployed on their own.",
+    "hypothesis": "A microservices architecture structures an application as a collection of independently deployable services.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Independently deployable, loosely coupled services make up a microservices architecture.",
+    "hypothesis": "A microservices architecture structures an application as a collection of independently deployable services.",
+    "label": "entailment"
   },
   {
     "premise": "Symmetric encryption requires a public key and a private key like asymmetric encryption does.",
@@ -465,28 +500,38 @@
     "label": "contradiction"
   },
   {
-    "premise": "REST APIs require a single HTTP method to perform every possible operation on a resource.",
-    "hypothesis": "REST APIs use standard HTTP methods like GET, POST, PUT, and DELETE to perform operations on resources.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "Binary search only works correctly on an array that has already been sorted.",
-    "hypothesis": "A binary search algorithm requires the input array to be sorted before it can correctly find a target value.",
-    "label": "entailment"
-  },
-  {
-    "premise": "HTTP's stateless nature means the server does not remember previous requests from the same client by default.",
-    "hypothesis": "HTTP is a stateless protocol, meaning each request is processed independently without memory of previous requests.",
-    "label": "entailment"
-  },
-  {
-    "premise": "A commit represents a snapshot of changes at a specific point in time.",
-    "hypothesis": "Git tracks changes to files over time and allows multiple developers to collaborate through branching and merging.",
+    "premise": "A foreign key enforces a relationship between two tables in a relational database.",
+    "hypothesis": "Indexing a database column speeds up read queries at the cost of slower writes and extra storage.",
     "label": "neutral"
   },
   {
-    "premise": "Manual memory management requires explicitly allocating and freeing memory in languages like C.",
-    "hypothesis": "Garbage collection automatically reclaims memory that is no longer reachable by a running program.",
+    "premise": "The Last-In-First-Out principle governs how elements are added and removed from a stack.",
+    "hypothesis": "A stack follows Last-In-First-Out order, where the most recently added element is removed first.",
+    "label": "entailment"
+  },
+  {
+    "premise": "A model overfits when it captures noise in the training set instead of the underlying pattern, hurting generalization.",
+    "hypothesis": "Overfitting occurs when a machine learning model learns noise in training data and fails to generalize to new data.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Divide and conquer splits a problem into independent subproblems solved separately.",
+    "hypothesis": "Dynamic programming solves problems by breaking them into overlapping subproblems and storing their results.",
+    "label": "neutral"
+  },
+  {
+    "premise": "REST APIs map operations on resources to HTTP methods like GET, POST, PUT, and DELETE.",
+    "hypothesis": "REST APIs use standard HTTP methods like GET, POST, PUT, and DELETE to perform operations on resources.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Breadth-first search always uses a stack instead of a queue to explore nodes.",
+    "hypothesis": "Breadth-first search explores all neighbors of a node before moving to the next level, using a queue.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "JSON is a common data format used for exchanging data in web APIs.",
+    "hypothesis": "REST APIs use standard HTTP methods like GET, POST, PUT, and DELETE to perform operations on resources.",
     "label": "neutral"
   },
   {
@@ -495,8 +540,8 @@
     "label": "entailment"
   },
   {
-    "premise": "An API gateway routes client requests to the appropriate backend service.",
-    "hypothesis": "A microservices architecture structures an application as a collection of independently deployable services.",
+    "premise": "Reference counting tracks how many references point to an object to determine if it can be freed.",
+    "hypothesis": "Garbage collection automatically reclaims memory that is no longer reachable by a running program.",
     "label": "neutral"
   },
   {
@@ -505,18 +550,93 @@
     "label": "contradiction"
   },
   {
-    "premise": "Regularization techniques like L1 and L2 penalize large model weights to reduce complexity.",
+    "premise": "In microservices, an application is composed of separate services that can each be deployed independently.",
+    "hypothesis": "A microservices architecture structures an application as a collection of independently deployable services.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Memory reachability has no bearing on what garbage collection reclaims.",
+    "hypothesis": "Garbage collection automatically reclaims memory that is no longer reachable by a running program.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Cross-validation splits data into multiple folds to evaluate model performance more reliably.",
     "hypothesis": "Overfitting occurs when a machine learning model learns noise in training data and fails to generalize to new data.",
     "label": "neutral"
   },
   {
-    "premise": "Lexical analysis breaks source code down into a sequence of tokens for further processing.",
-    "hypothesis": "A compiler's lexical analysis phase converts source code into a stream of tokens.",
+    "premise": "The base case is what allows a recursive function to terminate correctly.",
+    "hypothesis": "Recursion requires a base case to terminate and avoid infinite function calls.",
     "label": "entailment"
   },
   {
-    "premise": "The base case is what allows a recursive function to terminate correctly.",
-    "hypothesis": "Recursion requires a base case to terminate and avoid infinite function calls.",
+    "premise": "Normalization has no effect on redundancy and only changes how tables are named.",
+    "hypothesis": "Normalization in relational databases reduces data redundancy by organizing data into related tables.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Integration tests verify that multiple components work correctly together.",
+    "hypothesis": "Unit tests verify that individual components of code work correctly in isolation.",
+    "label": "neutral"
+  },
+  {
+    "premise": "REST APIs never use standard HTTP methods and instead rely entirely on custom protocols.",
+    "hypothesis": "REST APIs use standard HTTP methods like GET, POST, PUT, and DELETE to perform operations on resources.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "By definition, values less than a node are placed in its left subtree in a binary search tree.",
+    "hypothesis": "In a binary search tree, the left subtree of a node contains only values smaller than the node's value.",
+    "label": "entailment"
+  },
+  {
+    "premise": "BFS explores as deep as possible along one path before backtracking, just like DFS.",
+    "hypothesis": "Breadth-first search explores all neighbors of a node before moving to the next level, using a queue.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Isolation is not required for transactions because concurrent transactions never interfere.",
+    "hypothesis": "A database transaction must satisfy ACID properties: atomicity, consistency, isolation, and durability.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "TCP guarantees reliable, ordered delivery of data between two hosts.",
+    "hypothesis": "UDP is a fast, connectionless protocol that provides no delivery guarantees.",
+    "label": "neutral"
+  },
+  {
+    "premise": "A mutex is a locking mechanism used to ensure exclusive access to a shared resource.",
+    "hypothesis": "A race condition occurs when multiple threads access shared data concurrently without proper synchronization.",
+    "label": "neutral"
+  },
+  {
+    "premise": "A process scheduler determines which process runs next on the CPU.",
+    "hypothesis": "In an operating system, a deadlock occurs when processes wait indefinitely for resources held by each other.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Delivery guarantees are a core feature of UDP, ensuring packets always arrive in order.",
+    "hypothesis": "UDP is a fast, connectionless protocol that provides no delivery guarantees.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Standard HTTP methods such as GET, POST, PUT, and DELETE are used by REST APIs to operate on resources.",
+    "hypothesis": "REST APIs use standard HTTP methods like GET, POST, PUT, and DELETE to perform operations on resources.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Race conditions happen when concurrent threads access shared data without adequate synchronization.",
+    "hypothesis": "A race condition occurs when multiple threads access shared data concurrently without proper synchronization.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Breadth-first search visits nodes in a completely random order with no level-based structure.",
+    "hypothesis": "Breadth-first search explores all neighbors of a node before moving to the next level, using a queue.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Hash tables handle collisions using chaining or open addressing.",
+    "hypothesis": "A hash table resolves collisions between keys by using chaining or open addressing.",
     "label": "entailment"
   },
   {
@@ -525,8 +645,18 @@
     "label": "entailment"
   },
   {
-    "premise": "Garbage collection requires the programmer to manually free every unreachable object.",
-    "hypothesis": "Garbage collection automatically reclaims memory that is no longer reachable by a running program.",
+    "premise": "Unit tests check that individual pieces of code behave correctly when tested on their own.",
+    "hypothesis": "Unit tests verify that individual components of code work correctly in isolation.",
+    "label": "entailment"
+  },
+  {
+    "premise": "GraphQL allows clients to request exactly the data fields they need in a single query.",
+    "hypothesis": "REST APIs use standard HTTP methods like GET, POST, PUT, and DELETE to perform operations on resources.",
+    "label": "neutral"
+  },
+  {
+    "premise": "The most recently added element in a stack is always removed last, not first.",
+    "hypothesis": "A stack follows Last-In-First-Out order, where the most recently added element is removed first.",
     "label": "contradiction"
   },
   {
@@ -535,103 +665,13 @@
     "label": "entailment"
   },
   {
-    "premise": "Isolation is not required for transactions because concurrent transactions never interfere.",
-    "hypothesis": "A database transaction must satisfy ACID properties: atomicity, consistency, isolation, and durability.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "The left and right subtrees of a BST node can contain any values regardless of size.",
-    "hypothesis": "In a binary search tree, the left subtree of a node contains only values smaller than the node's value.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "In a binary search tree, the left subtree contains only values larger than the node's value.",
-    "hypothesis": "In a binary search tree, the left subtree of a node contains only values smaller than the node's value.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "A process scheduler determines which process runs next on the CPU.",
-    "hypothesis": "In an operating system, a deadlock occurs when processes wait indefinitely for resources held by each other.",
-    "label": "neutral"
-  },
-  {
-    "premise": "Git does not track any history of file changes over time.",
-    "hypothesis": "Git tracks changes to files over time and allows multiple developers to collaborate through branching and merging.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "Unit tests check that individual pieces of code behave correctly when tested on their own.",
-    "hypothesis": "Unit tests verify that individual components of code work correctly in isolation.",
-    "label": "entailment"
-  },
-  {
-    "premise": "Hash tables handle collisions using chaining or open addressing.",
-    "hypothesis": "A hash table resolves collisions between keys by using chaining or open addressing.",
-    "label": "entailment"
-  },
-  {
-    "premise": "Quicksort selects a pivot element to partition the array during sorting.",
-    "hypothesis": "A binary search algorithm requires the input array to be sorted before it can correctly find a target value.",
-    "label": "neutral"
-  },
-  {
-    "premise": "Organizing data across related tables to minimize redundancy is what normalization achieves.",
-    "hypothesis": "Normalization in relational databases reduces data redundancy by organizing data into related tables.",
-    "label": "entailment"
-  },
-  {
-    "premise": "A deque allows insertion and removal from both ends of the structure.",
-    "hypothesis": "A stack follows Last-In-First-Out order, where the most recently added element is removed first.",
-    "label": "neutral"
-  },
-  {
-    "premise": "Without a base case, recursion would call itself indefinitely.",
-    "hypothesis": "Recursion requires a base case to terminate and avoid infinite function calls.",
-    "label": "entailment"
-  },
-  {
-    "premise": "Indexes slow down read queries while making write queries faster.",
-    "hypothesis": "Indexing a database column speeds up read queries at the cost of slower writes and extra storage.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "Public key infrastructure uses the same single key for both encryption and decryption.",
-    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "The lexer scans source code and produces tokens as the first stage of compilation.",
+    "premise": "Syntax analysis builds a parse tree from a sequence of tokens.",
     "hypothesis": "A compiler's lexical analysis phase converts source code into a stream of tokens.",
-    "label": "entailment"
-  },
-  {
-    "premise": "A heap maintains a parent-child ordering property but not a left-right value ordering like a BST.",
-    "hypothesis": "In a binary search tree, the left subtree of a node contains only values smaller than the node's value.",
     "label": "neutral"
   },
   {
-    "premise": "Virtual memory allows programs to use more memory than physically available.",
-    "hypothesis": "In an operating system, a deadlock occurs when processes wait indefinitely for resources held by each other.",
-    "label": "neutral"
-  },
-  {
-    "premise": "Method overriding lets a subclass provide a specific implementation of a method already defined in its parent.",
-    "hypothesis": "In object-oriented programming, encapsulation restricts direct access to an object's internal state.",
-    "label": "neutral"
-  },
-  {
-    "premise": "DP only works on problems with no overlapping subproblems at all.",
+    "premise": "Dynamic programming avoids redundant work by memoizing results of subproblems that repeat.",
     "hypothesis": "Dynamic programming solves problems by breaking them into overlapping subproblems and storing their results.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "Merging branches in Git is impossible once they have diverged from each other.",
-    "hypothesis": "Git tracks changes to files over time and allows multiple developers to collaborate through branching and merging.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "A public-private key pair is used in PKI, where the public key handles encryption and the private key handles decryption.",
-    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
     "label": "entailment"
   },
   {
@@ -650,14 +690,19 @@
     "label": "entailment"
   },
   {
-    "premise": "Garbage collection never reclaims memory and leaves all allocated memory in place permanently.",
-    "hypothesis": "Garbage collection automatically reclaims memory that is no longer reachable by a running program.",
+    "premise": "Pure functions return identical output for identical input and never modify external state.",
+    "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
+    "label": "entailment"
+  },
+  {
+    "premise": "REST APIs require a single HTTP method to perform every possible operation on a resource.",
+    "hypothesis": "REST APIs use standard HTTP methods like GET, POST, PUT, and DELETE to perform operations on resources.",
     "label": "contradiction"
   },
   {
-    "premise": "Because HTTP is stateless, every request must carry all the information needed since prior requests are not remembered.",
-    "hypothesis": "HTTP is a stateless protocol, meaning each request is processed independently without memory of previous requests.",
-    "label": "entailment"
+    "premise": "Backtracking explores all possible solutions and abandons paths that fail constraints.",
+    "hypothesis": "Dynamic programming solves problems by breaking them into overlapping subproblems and storing their results.",
+    "label": "neutral"
   },
   {
     "premise": "A load balancer distributes incoming requests across multiple servers.",
@@ -665,24 +710,24 @@
     "label": "neutral"
   },
   {
-    "premise": "A semaphore controls access to a resource by multiple threads using a counter.",
-    "hypothesis": "A race condition occurs when multiple threads access shared data concurrently without proper synchronization.",
-    "label": "neutral"
-  },
-  {
-    "premise": "PKI relies on encrypting with a public key and decrypting with a matching private key.",
-    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
+    "premise": "Normalization splits data into related tables specifically to reduce duplicate information.",
+    "hypothesis": "Normalization in relational databases reduces data redundancy by organizing data into related tables.",
     "label": "entailment"
   },
   {
-    "premise": "In PKI, the private key is used to encrypt data and the public key is used to decrypt it, reversing the actual roles.",
-    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
+    "premise": "Git records file changes over time and supports collaboration via branches that can be merged.",
+    "hypothesis": "Git tracks changes to files over time and allows multiple developers to collaborate through branching and merging.",
+    "label": "entailment"
+  },
+  {
+    "premise": "A recursive function can run forever without a base case and still work correctly.",
+    "hypothesis": "Recursion requires a base case to terminate and avoid infinite function calls.",
     "label": "contradiction"
   },
   {
-    "premise": "A priority queue removes elements based on priority rather than insertion order.",
-    "hypothesis": "A stack follows Last-In-First-Out order, where the most recently added element is removed first.",
-    "label": "neutral"
+    "premise": "Garbage collection identifies and reclaims unreachable memory without manual intervention.",
+    "hypothesis": "Garbage collection automatically reclaims memory that is no longer reachable by a running program.",
+    "label": "entailment"
   },
   {
     "premise": "A circular wait between processes holding each other's needed resources causes deadlock.",
@@ -690,13 +735,13 @@
     "label": "entailment"
   },
   {
-    "premise": "JSON is a common data format used for exchanging data in web APIs.",
-    "hypothesis": "REST APIs use standard HTTP methods like GET, POST, PUT, and DELETE to perform operations on resources.",
+    "premise": "TCP establishes a connection using a three-way handshake before sending data.",
+    "hypothesis": "UDP is a fast, connectionless protocol that provides no delivery guarantees.",
     "label": "neutral"
   },
   {
-    "premise": "A stack follows First-In-First-Out order, removing the oldest element first.",
-    "hypothesis": "A stack follows Last-In-First-Out order, where the most recently added element is removed first.",
+    "premise": "Sorting the array has no effect on whether binary search produces correct results.",
+    "hypothesis": "A binary search algorithm requires the input array to be sorted before it can correctly find a target value.",
     "label": "contradiction"
   },
   {
@@ -710,34 +755,14 @@
     "label": "contradiction"
   },
   {
-    "premise": "End-to-end tests validate an entire application flow from start to finish.",
-    "hypothesis": "Unit tests verify that individual components of code work correctly in isolation.",
+    "premise": "Merge sort recursively divides an array and merges sorted halves back together.",
+    "hypothesis": "A binary search algorithm requires the input array to be sorted before it can correctly find a target value.",
     "label": "neutral"
   },
   {
-    "premise": "Normalization has no effect on redundancy and only changes how tables are named.",
-    "hypothesis": "Normalization in relational databases reduces data redundancy by organizing data into related tables.",
+    "premise": "Dynamic programming never reuses previously computed results and recomputes everything from scratch each time.",
+    "hypothesis": "Dynamic programming solves problems by breaking them into overlapping subproblems and storing their results.",
     "label": "contradiction"
-  },
-  {
-    "premise": "Restricting direct access to internal data while exposing controlled methods is what encapsulation provides.",
-    "hypothesis": "In object-oriented programming, encapsulation restricts direct access to an object's internal state.",
-    "label": "entailment"
-  },
-  {
-    "premise": "Preventing a single server from bearing all the traffic is achieved through load balancing across multiple servers.",
-    "hypothesis": "Load balancing distributes incoming network traffic across multiple servers to prevent any single server from being overwhelmed.",
-    "label": "entailment"
-  },
-  {
-    "premise": "Multiple developers can work in parallel using Git branches and later merge their changes together.",
-    "hypothesis": "Git tracks changes to files over time and allows multiple developers to collaborate through branching and merging.",
-    "label": "entailment"
-  },
-  {
-    "premise": "Test coverage measures what percentage of code is executed by a test suite.",
-    "hypothesis": "Unit tests verify that individual components of code work correctly in isolation.",
-    "label": "neutral"
   },
   {
     "premise": "A reverse proxy forwards client requests to backend servers on their behalf.",
@@ -745,9 +770,39 @@
     "label": "neutral"
   },
   {
-    "premise": "Unreachable memory is automatically cleaned up through the garbage collection process.",
-    "hypothesis": "Garbage collection automatically reclaims memory that is no longer reachable by a running program.",
+    "premise": "Storing subproblem results has no benefit in dynamic programming and is unnecessary.",
+    "hypothesis": "Dynamic programming solves problems by breaking them into overlapping subproblems and storing their results.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Proper synchronization always causes race conditions rather than preventing them.",
+    "hypothesis": "A race condition occurs when multiple threads access shared data concurrently without proper synchronization.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Multiple developers can work in parallel using Git branches and later merge their changes together.",
+    "hypothesis": "Git tracks changes to files over time and allows multiple developers to collaborate through branching and merging.",
     "label": "entailment"
+  },
+  {
+    "premise": "Individual components never need to be tested in isolation according to unit testing principles.",
+    "hypothesis": "Unit tests verify that individual components of code work correctly in isolation.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "A microservices architecture requires the entire application to be deployed as a single unit at once.",
+    "hypothesis": "A microservices architecture structures an application as a collection of independently deployable services.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "A public-private key pair is used in PKI, where the public key handles encryption and the private key handles decryption.",
+    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Function composition combines multiple functions to build more complex behavior.",
+    "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
+    "label": "neutral"
   },
   {
     "premise": "CPU caches keep frequently used data nearby to speed up access and cut latency.",
@@ -760,9 +815,9 @@
     "label": "neutral"
   },
   {
-    "premise": "Distributing traffic across servers has nothing to do with preventing server overload.",
-    "hypothesis": "Load balancing distributes incoming network traffic across multiple servers to prevent any single server from being overwhelmed.",
-    "label": "contradiction"
+    "premise": "A digital certificate binds a public key to an identity, verified by a certificate authority.",
+    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
+    "label": "neutral"
   },
   {
     "premise": "A recursive function needs a base case so it eventually stops calling itself.",
@@ -770,13 +825,18 @@
     "label": "entailment"
   },
   {
-    "premise": "Load balancers spread incoming requests across servers to avoid overwhelming any one of them.",
-    "hypothesis": "Load balancing distributes incoming network traffic across multiple servers to prevent any single server from being overwhelmed.",
+    "premise": "PKI relies on encrypting with a public key and decrypting with a matching private key.",
+    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
     "label": "entailment"
   },
   {
-    "premise": "When a model memorizes training data noise rather than general patterns, it overfits and generalizes poorly.",
-    "hypothesis": "Overfitting occurs when a machine learning model learns noise in training data and fails to generalize to new data.",
+    "premise": "Read queries become faster with an index, while write operations and storage usage increase.",
+    "hypothesis": "Indexing a database column speeds up read queries at the cost of slower writes and extra storage.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Performing create, read, update, and delete operations in a REST API relies on standard HTTP methods.",
+    "hypothesis": "REST APIs use standard HTTP methods like GET, POST, PUT, and DELETE to perform operations on resources.",
     "label": "entailment"
   },
   {
@@ -785,14 +845,19 @@
     "label": "entailment"
   },
   {
-    "premise": "Encapsulation exposes all of an object's internal state directly with no restrictions.",
-    "hypothesis": "In object-oriented programming, encapsulation restricts direct access to an object's internal state.",
+    "premise": "Indexes slow down read queries while making write queries faster.",
+    "hypothesis": "Indexing a database column speeds up read queries at the cost of slower writes and extra storage.",
     "label": "contradiction"
   },
   {
-    "premise": "Read queries become faster with an index, while write operations and storage usage increase.",
-    "hypothesis": "Indexing a database column speeds up read queries at the cost of slower writes and extra storage.",
+    "premise": "Because HTTP is stateless, every request must carry all the information needed since prior requests are not remembered.",
+    "hypothesis": "HTTP is a stateless protocol, meaning each request is processed independently without memory of previous requests.",
     "label": "entailment"
+  },
+  {
+    "premise": "Cookies allow a server to maintain some state across multiple HTTP requests.",
+    "hypothesis": "HTTP is a stateless protocol, meaning each request is processed independently without memory of previous requests.",
+    "label": "neutral"
   },
   {
     "premise": "Testing components in isolation to confirm correct behavior is the purpose of unit tests.",
@@ -805,13 +870,13 @@
     "label": "entailment"
   },
   {
-    "premise": "Reference counting tracks how many references point to an object to determine if it can be freed.",
-    "hypothesis": "Garbage collection automatically reclaims memory that is no longer reachable by a running program.",
-    "label": "neutral"
+    "premise": "UDP is connectionless and offers no guarantees that data will be delivered.",
+    "hypothesis": "UDP is a fast, connectionless protocol that provides no delivery guarantees.",
+    "label": "entailment"
   },
   {
-    "premise": "Storing subproblem results has no benefit in dynamic programming and is unnecessary.",
-    "hypothesis": "Dynamic programming solves problems by breaking them into overlapping subproblems and storing their results.",
+    "premise": "Normalization increases data redundancy by duplicating information across as many tables as possible.",
+    "hypothesis": "Normalization in relational databases reduces data redundancy by organizing data into related tables.",
     "label": "contradiction"
   },
   {
@@ -830,9 +895,9 @@
     "label": "neutral"
   },
   {
-    "premise": "Normalization increases data redundancy by duplicating information across as many tables as possible.",
-    "hypothesis": "Normalization in relational databases reduces data redundancy by organizing data into related tables.",
-    "label": "contradiction"
+    "premise": "Load balancers spread incoming requests across servers to avoid overwhelming any one of them.",
+    "hypothesis": "Load balancing distributes incoming network traffic across multiple servers to prevent any single server from being overwhelmed.",
+    "label": "entailment"
   },
   {
     "premise": "TCP behaves exactly like UDP and provides no delivery guarantees.",
@@ -845,14 +910,24 @@
     "label": "entailment"
   },
   {
-    "premise": "Sorting the array has no effect on whether binary search produces correct results.",
-    "hypothesis": "A binary search algorithm requires the input array to be sorted before it can correctly find a target value.",
+    "premise": "Each HTTP request depends on and has full memory of every prior request by default.",
+    "hypothesis": "HTTP is a stateless protocol, meaning each request is processed independently without memory of previous requests.",
     "label": "contradiction"
   },
   {
-    "premise": "Immutability means data cannot be changed once it has been created.",
-    "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
+    "premise": "The upper bound on algorithmic complexity as input grows is expressed using Big-O notation.",
+    "hypothesis": "Big-O notation describes the upper bound on an algorithm's growth rate as input size increases.",
+    "label": "entailment"
+  },
+  {
+    "premise": "A memory leak occurs when allocated memory is never released even though it is no longer needed.",
+    "hypothesis": "Garbage collection automatically reclaims memory that is no longer reachable by a running program.",
     "label": "neutral"
+  },
+  {
+    "premise": "The stateless nature of HTTP means servers permanently store the context of every past request.",
+    "hypothesis": "HTTP is a stateless protocol, meaning each request is processed independently without memory of previous requests.",
+    "label": "contradiction"
   },
   {
     "premise": "Database indexes trade off write speed and storage for faster query performance on reads.",
@@ -865,9 +940,9 @@
     "label": "neutral"
   },
   {
-    "premise": "A queue follows First-In-First-Out order, removing the oldest element first.",
-    "hypothesis": "A stack follows Last-In-First-Out order, where the most recently added element is removed first.",
-    "label": "neutral"
+    "premise": "Object-oriented programming requires internal state to always be freely accessible from anywhere.",
+    "hypothesis": "In object-oriented programming, encapsulation restricts direct access to an object's internal state.",
+    "label": "contradiction"
   },
   {
     "premise": "A queue-based traversal that explores level by level, visiting neighbors first, describes BFS.",
@@ -875,14 +950,19 @@
     "label": "entailment"
   },
   {
-    "premise": "Independently deployable, loosely coupled services make up a microservices architecture.",
-    "hypothesis": "A microservices architecture structures an application as a collection of independently deployable services.",
-    "label": "entailment"
+    "premise": "Public key infrastructure does not require any key pairing between public and private keys.",
+    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
+    "label": "contradiction"
   },
   {
     "premise": "Amortized analysis averages the cost of operations over a sequence of operations.",
     "hypothesis": "Big-O notation describes the upper bound on an algorithm's growth rate as input size increases.",
     "label": "neutral"
+  },
+  {
+    "premise": "Public key infrastructure uses the same single key for both encryption and decryption.",
+    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
+    "label": "contradiction"
   },
   {
     "premise": "Given the same input, a pure function always yields the same result and causes no side effects.",
@@ -895,9 +975,9 @@
     "label": "neutral"
   },
   {
-    "premise": "A microservices architecture requires the entire application to be deployed as a single unit at once.",
-    "hypothesis": "A microservices architecture structures an application as a collection of independently deployable services.",
-    "label": "contradiction"
+    "premise": "Restricting direct access to internal data while exposing controlled methods is what encapsulation provides.",
+    "hypothesis": "In object-oriented programming, encapsulation restricts direct access to an object's internal state.",
+    "label": "entailment"
   },
   {
     "premise": "When threads read and write shared state simultaneously without locks, a race condition can occur.",
@@ -915,13 +995,13 @@
     "label": "contradiction"
   },
   {
-    "premise": "HTTP is a stateful protocol that automatically remembers all previous requests from a client.",
-    "hypothesis": "HTTP is a stateless protocol, meaning each request is processed independently without memory of previous requests.",
+    "premise": "Garbage collection requires the programmer to manually free every unreachable object.",
+    "hypothesis": "Garbage collection automatically reclaims memory that is no longer reachable by a running program.",
     "label": "contradiction"
   },
   {
-    "premise": "Merge sort recursively divides an array and merges sorted halves back together.",
-    "hypothesis": "A binary search algorithm requires the input array to be sorted before it can correctly find a target value.",
+    "premise": "REST is an architectural style commonly built on top of the HTTP protocol.",
+    "hypothesis": "HTTP is a stateless protocol, meaning each request is processed independently without memory of previous requests.",
     "label": "neutral"
   },
   {
@@ -970,14 +1050,14 @@
     "label": "neutral"
   },
   {
-    "premise": "In PKI, data encrypted with the public key can only be decrypted using the corresponding private key.",
-    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
+    "premise": "Unreachable memory is automatically cleaned up through the garbage collection process.",
+    "hypothesis": "Garbage collection automatically reclaims memory that is no longer reachable by a running program.",
     "label": "entailment"
   },
   {
-    "premise": "The Last-In-First-Out principle governs how elements are added and removed from a stack.",
-    "hypothesis": "A stack follows Last-In-First-Out order, where the most recently added element is removed first.",
-    "label": "entailment"
+    "premise": "Binary search works correctly on completely unsorted arrays without any issue.",
+    "hypothesis": "A binary search algorithm requires the input array to be sorted before it can correctly find a target value.",
+    "label": "contradiction"
   },
   {
     "premise": "Normalization reduces data redundancy in relational databases.",
@@ -990,8 +1070,8 @@
     "label": "contradiction"
   },
   {
-    "premise": "Inheritance allows a subclass to acquire properties and methods from a parent class.",
-    "hypothesis": "In object-oriented programming, encapsulation restricts direct access to an object's internal state.",
+    "premise": "A deque allows insertion and removal from both ends of the structure.",
+    "hypothesis": "A stack follows Last-In-First-Out order, where the most recently added element is removed first.",
     "label": "neutral"
   },
   {
@@ -1015,8 +1095,8 @@
     "label": "neutral"
   },
   {
-    "premise": "Load balancing sends all incoming traffic to a single server regardless of its current load.",
-    "hypothesis": "Load balancing distributes incoming network traffic across multiple servers to prevent any single server from being overwhelmed.",
+    "premise": "In PKI, the private key is used to encrypt data and the public key is used to decrypt it, reversing the actual roles.",
+    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
     "label": "contradiction"
   },
   {
@@ -1037,46 +1117,6 @@
   {
     "premise": "Unit tests always require the entire system to be running together to verify correctness.",
     "hypothesis": "Unit tests verify that individual components of code work correctly in isolation.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "A distributed system must trade off between consistency, availability, and partition tolerance, achieving only two at once.",
-    "hypothesis": "The CAP theorem states a distributed system can only guarantee two of consistency, availability, and partition tolerance at once.",
-    "label": "entailment"
-  },
-  {
-    "premise": "A race condition requires only a single thread and no shared data at all.",
-    "hypothesis": "A race condition occurs when multiple threads access shared data concurrently without proper synchronization.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "Deadlock occurs when threads wait indefinitely for resources held by each other.",
-    "hypothesis": "A race condition occurs when multiple threads access shared data concurrently without proper synchronization.",
-    "label": "neutral"
-  },
-  {
-    "premise": "Symmetric encryption always uses two different keys, one for encryption and one for decryption.",
-    "hypothesis": "Symmetric encryption uses the same key for both encryption and decryption of data.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "Higher-order functions take other functions as arguments or return them as results.",
-    "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
-    "label": "neutral"
-  },
-  {
-    "premise": "The ACID properties ensure transactions are reliable: atomic, consistent, isolated, durable.",
-    "hypothesis": "A database transaction must satisfy ACID properties: atomicity, consistency, isolation, and durability.",
-    "label": "entailment"
-  },
-  {
-    "premise": "Eventual consistency means replicas will converge to the same value given enough time.",
-    "hypothesis": "The CAP theorem states a distributed system can only guarantee two of consistency, availability, and partition tolerance at once.",
-    "label": "neutral"
-  },
-  {
-    "premise": "Processes never wait on each other's resources, so deadlock is impossible by design.",
-    "hypothesis": "In an operating system, a deadlock occurs when processes wait indefinitely for resources held by each other.",
     "label": "contradiction"
   }
 ]

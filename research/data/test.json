@@ -1,5 +1,60 @@
 [
   {
+    "premise": "A distributed system must trade off between consistency, availability, and partition tolerance, achieving only two at once.",
+    "hypothesis": "The CAP theorem states a distributed system can only guarantee two of consistency, availability, and partition tolerance at once.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Load balancers have no effect on how traffic is distributed among servers.",
+    "hypothesis": "Load balancing distributes incoming network traffic across multiple servers to prevent any single server from being overwhelmed.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Stacks remove the most recently added element before any earlier ones, which is LIFO behavior.",
+    "hypothesis": "A stack follows Last-In-First-Out order, where the most recently added element is removed first.",
+    "label": "entailment"
+  },
+  {
+    "premise": "A race condition requires only a single thread and no shared data at all.",
+    "hypothesis": "A race condition occurs when multiple threads access shared data concurrently without proper synchronization.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Deadlock occurs when threads wait indefinitely for resources held by each other.",
+    "hypothesis": "A race condition occurs when multiple threads access shared data concurrently without proper synchronization.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Encapsulation means every field of an object must be public by default.",
+    "hypothesis": "In object-oriented programming, encapsulation restricts direct access to an object's internal state.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Symmetric encryption always uses two different keys, one for encryption and one for decryption.",
+    "hypothesis": "Symmetric encryption uses the same key for both encryption and decryption of data.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Higher-order functions take other functions as arguments or return them as results.",
+    "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
+    "label": "neutral"
+  },
+  {
+    "premise": "The ACID properties ensure transactions are reliable: atomic, consistent, isolated, durable.",
+    "hypothesis": "A database transaction must satisfy ACID properties: atomicity, consistency, isolation, and durability.",
+    "label": "entailment"
+  },
+  {
+    "premise": "Eventual consistency means replicas will converge to the same value given enough time.",
+    "hypothesis": "The CAP theorem states a distributed system can only guarantee two of consistency, availability, and partition tolerance at once.",
+    "label": "neutral"
+  },
+  {
+    "premise": "Processes never wait on each other's resources, so deadlock is impossible by design.",
+    "hypothesis": "In an operating system, a deadlock occurs when processes wait indefinitely for resources held by each other.",
+    "label": "contradiction"
+  },
+  {
     "premise": "The defining property of a pure function is deterministic output with zero side effects.",
     "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
     "label": "entailment"
@@ -20,9 +75,9 @@
     "label": "entailment"
   },
   {
-    "premise": "Public key infrastructure does not require any key pairing between public and private keys.",
-    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
-    "label": "contradiction"
+    "premise": "A join combines rows from two or more tables based on a related column.",
+    "hypothesis": "Normalization in relational databases reduces data redundancy by organizing data into related tables.",
+    "label": "neutral"
   },
   {
     "premise": "The CPU never uses cache memory and always accesses main memory directly for every operation.",
@@ -40,9 +95,9 @@
     "label": "neutral"
   },
   {
-    "premise": "Standard HTTP methods such as GET, POST, PUT, and DELETE are used by REST APIs to operate on resources.",
-    "hypothesis": "REST APIs use standard HTTP methods like GET, POST, PUT, and DELETE to perform operations on resources.",
-    "label": "entailment"
+    "premise": "Garbage collection never reclaims memory and leaves all allocated memory in place permanently.",
+    "hypothesis": "Garbage collection automatically reclaims memory that is no longer reachable by a running program.",
+    "label": "contradiction"
   },
   {
     "premise": "CAP theorem asserts that consistency, availability, and partition tolerance cannot all be fully guaranteed together in a distributed system.",
@@ -80,6 +135,11 @@
     "label": "neutral"
   },
   {
+    "premise": "Correct results from binary search depend on the array being sorted beforehand.",
+    "hypothesis": "A binary search algorithm requires the input array to be sorted before it can correctly find a target value.",
+    "label": "entailment"
+  },
+  {
     "premise": "As input size increases, Big-O notation captures the worst-case growth rate of an algorithm.",
     "hypothesis": "Big-O notation describes the upper bound on an algorithm's growth rate as input size increases.",
     "label": "entailment"
@@ -90,114 +150,64 @@
     "label": "contradiction"
   },
   {
-    "premise": "For binary search to function properly, the input array must be sorted first.",
-    "hypothesis": "A binary search algorithm requires the input array to be sorted before it can correctly find a target value.",
+    "premise": "UDP guarantees reliable, ordered delivery of every packet, just like TCP does.",
+    "hypothesis": "UDP is a fast, connectionless protocol that provides no delivery guarantees.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "HTTP is a stateful protocol that automatically remembers all previous requests from a client.",
+    "hypothesis": "HTTP is a stateless protocol, meaning each request is processed independently without memory of previous requests.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Being fast and lightweight, UDP does not guarantee reliable delivery of packets.",
+    "hypothesis": "UDP is a fast, connectionless protocol that provides no delivery guarantees.",
     "label": "entailment"
   },
   {
-    "premise": "Syntax analysis builds a parse tree from a sequence of tokens.",
+    "premise": "Lexical analysis breaks source code down into a sequence of tokens for further processing.",
     "hypothesis": "A compiler's lexical analysis phase converts source code into a stream of tokens.",
-    "label": "neutral"
-  },
-  {
-    "premise": "Git records file changes over time and supports collaboration via branches that can be merged.",
-    "hypothesis": "Git tracks changes to files over time and allows multiple developers to collaborate through branching and merging.",
     "label": "entailment"
   },
   {
-    "premise": "A session token identifies a user across multiple requests to a web server.",
-    "hypothesis": "HTTP is a stateless protocol, meaning each request is processed independently without memory of previous requests.",
-    "label": "neutral"
-  },
-  {
-    "premise": "A recursive function can run forever without a base case and still work correctly.",
-    "hypothesis": "Recursion requires a base case to terminate and avoid infinite function calls.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "A join combines rows from two or more tables based on a related column.",
-    "hypothesis": "Normalization in relational databases reduces data redundancy by organizing data into related tables.",
-    "label": "neutral"
-  },
-  {
-    "premise": "Microservices architecture means all functionality must live in one tightly coupled codebase.",
-    "hypothesis": "A microservices architecture structures an application as a collection of independently deployable services.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "When two keys collide in a hash table, chaining or open addressing is used to resolve it.",
+    "premise": "Hash tables never have collisions because every key gets a unique index.",
     "hypothesis": "A hash table resolves collisions between keys by using chaining or open addressing.",
-    "label": "entailment"
+    "label": "contradiction"
   },
   {
-    "premise": "A content delivery network caches content closer to users to reduce latency.",
-    "hypothesis": "Load balancing distributes incoming network traffic across multiple servers to prevent any single server from being overwhelmed.",
+    "premise": "Immutability means data cannot be changed once it has been created.",
+    "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
     "label": "neutral"
   },
   {
-    "premise": "Encapsulation hides an object's internal state and restricts direct access from outside code.",
+    "premise": "In a stack, elements are removed in a completely random order unrelated to insertion order.",
+    "hypothesis": "A stack follows Last-In-First-Out order, where the most recently added element is removed first.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Git does not track any history of file changes over time.",
+    "hypothesis": "Git tracks changes to files over time and allows multiple developers to collaborate through branching and merging.",
+    "label": "contradiction"
+  },
+  {
+    "premise": "Method overriding lets a subclass provide a specific implementation of a method already defined in its parent.",
     "hypothesis": "In object-oriented programming, encapsulation restricts direct access to an object's internal state.",
-    "label": "entailment"
-  },
-  {
-    "premise": "REST APIs never use standard HTTP methods and instead rely entirely on custom protocols.",
-    "hypothesis": "REST APIs use standard HTTP methods like GET, POST, PUT, and DELETE to perform operations on resources.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "Integration tests verify that multiple components work correctly together.",
-    "hypothesis": "Unit tests verify that individual components of code work correctly in isolation.",
     "label": "neutral"
   },
   {
-    "premise": "GET, POST, PUT, and DELETE have no defined role in how REST APIs operate on resources.",
-    "hypothesis": "REST APIs use standard HTTP methods like GET, POST, PUT, and DELETE to perform operations on resources.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "The upper bound on algorithmic complexity as input grows is expressed using Big-O notation.",
-    "hypothesis": "Big-O notation describes the upper bound on an algorithm's growth rate as input size increases.",
-    "label": "entailment"
-  },
-  {
-    "premise": "Cross-validation splits data into multiple folds to evaluate model performance more reliably.",
+    "premise": "When a model memorizes training data noise rather than general patterns, it overfits and generalizes poorly.",
     "hypothesis": "Overfitting occurs when a machine learning model learns noise in training data and fails to generalize to new data.",
-    "label": "neutral"
-  },
-  {
-    "premise": "Pure functions are defined by having side effects like writing to a file or database.",
-    "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "REST is an architectural style commonly built on top of the HTTP protocol.",
-    "hypothesis": "HTTP is a stateless protocol, meaning each request is processed independently without memory of previous requests.",
-    "label": "neutral"
-  },
-  {
-    "premise": "Adding an index always makes both reads and writes faster with no storage cost.",
-    "hypothesis": "Indexing a database column speeds up read queries at the cost of slower writes and extra storage.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "Dynamic programming never reuses previously computed results and recomputes everything from scratch each time.",
-    "hypothesis": "Dynamic programming solves problems by breaking them into overlapping subproblems and storing their results.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "Polymorphism means each object must be handled with completely separate, unrelated code paths.",
-    "hypothesis": "Polymorphism allows objects of different classes to be treated through a common interface.",
-    "label": "contradiction"
-  },
-  {
-    "premise": "Function composition combines multiple functions to build more complex behavior.",
-    "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
-    "label": "neutral"
+    "label": "entailment"
   },
   {
     "premise": "TCP never retransmits lost packets, so delivery is not reliable.",
     "hypothesis": "TCP guarantees reliable, ordered delivery of data between two hosts.",
     "label": "contradiction"
+  },
+  {
+    "premise": "Manual memory management requires explicitly allocating and freeing memory in languages like C.",
+    "hypothesis": "Garbage collection automatically reclaims memory that is no longer reachable by a running program.",
+    "label": "neutral"
   },
   {
     "premise": "BFS uses a queue to ensure nodes are explored level by level, neighbors before deeper nodes.",

@@ -560,6 +560,27 @@ SEED_ITEMS = [
             "An API rate limit restricts how many requests a client can make in a given time period.",
         ],
     },
+    {
+        "claim": "UDP is a fast, connectionless protocol that provides no delivery guarantees.",
+        "entailing": [
+            "UDP is connectionless and offers no guarantees that data will be delivered.",
+            "Being fast and lightweight, UDP does not guarantee reliable delivery of packets.",
+            "UDP prioritizes speed over reliability and provides no delivery guarantees at all.",
+            "Unlike connection-oriented protocols, UDP sends data without guaranteeing it arrives.",
+        ],
+        "contradicting": [
+            "UDP guarantees reliable, ordered delivery of every packet, just like TCP does.",
+            "UDP is a connection-oriented protocol that ensures no data is ever lost.",
+            "Delivery guarantees are a core feature of UDP, ensuring packets always arrive in order.",
+        ],
+        "neutral_hard": [
+            "TCP guarantees reliable, ordered delivery of data between two hosts.",
+            "TCP establishes a connection using a three-way handshake before sending data.",
+            "TCP uses acknowledgments and retransmission to ensure reliable delivery.",
+        ],
+    },
+    
+
 ]
 
 # ---------------------------------------------------------------------------
