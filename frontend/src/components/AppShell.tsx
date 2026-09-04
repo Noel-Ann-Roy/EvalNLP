@@ -16,7 +16,7 @@ export default function AppShell() {
   const { theme, toggleTheme } = useTheme()
 
   return (
-    <div className="min-h-screen flex bg-paper dark:bg-ink text-ink dark:text-paper transition-colors">
+    <div className="h-screen flex bg-paper dark:bg-ink text-ink dark:text-paper transition-colors overflow-hidden">
       <aside className="w-60 shrink-0 border-r border-ink/10 dark:border-paper/10 flex flex-col">
         <div className="flex items-center gap-3 px-5 py-6">
           <img
@@ -56,7 +56,7 @@ export default function AppShell() {
         </div>
       </aside>
 
-      <main className="flex-1 overflow-auto">
+      <main className="flex-1 overflow-y-auto h-screen">
         <Outlet />
       </main>
     </div>

@@ -3,6 +3,8 @@ import { AuthProvider } from './context/AuthContext'
 import ProtectedRoute from './components/ProtectedRoute'
 import AppShell from './components/AppShell'
 import Dashboard from './pages/Dashboard'
+import Questions from './pages/Questions'
+import QuestionDetail from './pages/QuestionDetail'
 import Login from './pages/Login'
 import Register from './pages/Register'
 
@@ -16,6 +18,8 @@ function App() {
           <Route element={<ProtectedRoute />}>
             <Route element={<AppShell />}>
               <Route path="/" element={<Dashboard />} />
+              <Route path="/questions" element={<Questions />} />
+              <Route path="/questions/:id" element={<QuestionDetail />} />
             </Route>
           </Route>
         </Routes>
