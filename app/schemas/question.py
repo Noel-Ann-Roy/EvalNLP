@@ -7,6 +7,7 @@ class ConceptRubricItem(BaseModel):
     claim: str
     weight: float
     side: Optional[str] = None  # "A" | "B" - only used for compare/contrast questions
+    follow_up_prompt: Optional[str] = None  # asked when this concept is missed/contradicted
 
 class TestCaseItem(BaseModel):
     input: str
@@ -73,3 +74,8 @@ class CodeEvaluationResult(BaseModel):
     passed: int
     total: int
     results: List[TestCaseResult]
+
+class FollowUpAnswerSubmit(BaseModel):
+    evaluation_id: int
+    concept: str
+    answer_text: str
