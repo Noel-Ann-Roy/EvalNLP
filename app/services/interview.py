@@ -12,12 +12,13 @@ from app.sandbox.executor import run_code_against_tests
 from app.services.skill_graph import compute_skill_graph
 
 
-def start_interview(user_id: int, num_questions: int, domain: str | None, db: Session) -> InterviewSession:
+def start_interview(
+    user_id: int, num_questions: int, domain: str | None, time_limit_seconds: int | None, db: Session
+) -> InterviewSession:
     query = db.query(Question)
     if domain:
         query = query.filter(Question.domain == domain)
     else:
-        # No domain specified - bias toward the user's weakest domain if they have history.
         skill_graph = compute_skill_graph(user_id, db)
         if skill_graph:
             weakest_domain = skill_graph[0]["domain"]
@@ -32,7 +33,10 @@ def start_interview(user_id: int, num_questions: int, domain: str | None, db: Se
     selected = random.sample(all_questions, min(num_questions, len(all_questions)))
     question_ids = [q.id for q in selected]
 
-    session = InterviewSession(user_id=user_id, question_ids=question_ids, current_index=0, status="in_progress")
+    session = InterviewSession(
+        user_id=user_id, question_ids=question_ids, current_index=0, status="in_progress",
+        time_limit_seconds=time_limit_seconds,
+    )
     db.add(session)
     db.commit()
     db.refresh(session)
@@ -57,6 +61,16 @@ def get_current_question(session: InterviewSession, db: Session) -> Question | N
     return db.query(Question).filter(Question.id == question_id).first()
 
 
+def _seconds_elapsed_on_current_question(session: InterviewSession) -> float | None:
+    if not session.question_started_at:
+        return None
+    now = datetime.now(timezone.utc)
+    started = session.question_started_at
+    if started.tzinfo is None:
+        started = started.replace(tzinfo=timezone.utc)
+    return (now - started).total_seconds()
+
+
 def submit_interview_answer(
     session_id: int,
     user_id: int,
@@ -72,7 +86,22 @@ def submit_interview_answer(
     if not question:
         raise ValueError("No current question - session may already be complete")
 
-    if question.question_type in ("definition", "compare"):
+    elapsed = _seconds_elapsed_on_current_question(session)
+    timed_out = (
+        session.time_limit_seconds is not None
+        and elapsed is not None
+        and elapsed > session.time_limit_seconds
+    )
+
+    if timed_out:
+        score = 0.0
+        concept_results = None
+        evaluation = Evaluation(
+            user_id=user_id, question_id=question.id, session_id=session.id,
+            score=score, domain=question.domain, concept_results=concept_results,
+            answer_text=answer_text, submitted_code=code,
+        )
+    elif question.question_type in ("definition", "compare"):
         if not answer_text:
             raise ValueError("answer_text is required for this question type")
         if question.question_type == "definition":
@@ -99,15 +128,20 @@ def submit_interview_answer(
 
     db.add(evaluation)
     session.current_index += 1
+    session.question_started_at = datetime.now(timezone.utc)  # reset timer for next question
+
     if session.current_index >= len(session.question_ids):
         session.status = "completed"
         session.completed_at = datetime.now(timezone.utc)
+
     db.commit()
     db.refresh(session)
 
     return {
         "question_id": question.id,
         "score": score,
+        "timed_out": timed_out,
+        "time_taken_seconds": round(elapsed, 1) if elapsed is not None else None,
         "session_status": session.status,
         "questions_remaining": len(session.question_ids) - session.current_index,
     }

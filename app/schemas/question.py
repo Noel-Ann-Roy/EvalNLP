@@ -128,6 +128,7 @@ class EvaluationHistoryItem(BaseModel):
 class InterviewStartRequest(BaseModel):
     num_questions: int = Field(default=5, ge=1, le=20)
     domain: Optional[str] = None
+    time_limit_seconds: Optional[int] = Field(default=None, ge=10, le=3600)
 
 
 class InterviewAnswerSubmit(BaseModel):

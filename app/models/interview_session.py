@@ -10,9 +10,12 @@ class InterviewSession(Base):
     id = Column(Integer, primary_key=True, index=True)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
 
-    question_ids = Column(JSON, nullable=False)  # ordered list of question IDs for this session
+    question_ids = Column(JSON, nullable=False)
     current_index = Column(Integer, nullable=False, default=0)
-    status = Column(String, nullable=False, default="in_progress")  # in_progress | completed
+    status = Column(String, nullable=False, default="in_progress")
+
+    time_limit_seconds = Column(Integer, nullable=True)  # null = untimed
+    question_started_at = Column(DateTime(timezone=True), server_default=func.now())
 
     started_at = Column(DateTime(timezone=True), server_default=func.now())
     completed_at = Column(DateTime(timezone=True), nullable=True)

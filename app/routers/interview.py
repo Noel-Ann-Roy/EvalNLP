@@ -12,11 +12,12 @@ from app.services.interview import (
 
 router = APIRouter(prefix="/interview", tags=["interview"])
 
-
 @router.post("/start")
 def start(payload: InterviewStartRequest, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
     try:
-        session = start_interview(current_user.id, payload.num_questions, payload.domain, db)
+        session = start_interview(
+            current_user.id, payload.num_questions, payload.domain, payload.time_limit_seconds, db
+        )
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
@@ -24,6 +25,7 @@ def start(payload: InterviewStartRequest, db: Session = Depends(get_db), current
     return {
         "session_id": session.id,
         "total_questions": len(session.question_ids),
+        "time_limit_seconds": session.time_limit_seconds,
         "current_question": QuestionOut.model_validate(first_question) if first_question else None,
     }
 

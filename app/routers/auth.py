@@ -5,7 +5,8 @@ from app.core.database import get_db
 from app.core.security import hash_password, verify_password, create_access_token
 from app.core.dependencies import get_current_user
 from app.models.user import User
-from app.schemas.auth import UserRegister, UserLogin, UserOut, Token
+from app.models.evaluation import Evaluation
+from app.schemas.auth import UserRegister, UserLogin, UserOut, Token, ChangePasswordRequest, UpdateProfileRequest
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -40,3 +41,49 @@ def login(payload: UserLogin, db: Session = Depends(get_db)):
 @router.get("/me", response_model=UserOut)
 def get_me(current_user: User = Depends(get_current_user)):
     return current_user
+
+
+@router.patch("/me", response_model=UserOut)
+def update_profile(
+    payload: UpdateProfileRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    if payload.full_name is not None:
+        current_user.full_name = payload.full_name
+    db.commit()
+    db.refresh(current_user)
+    return current_user
+
+
+@router.post("/change-password")
+def change_password(
+    payload: ChangePasswordRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    if not verify_password(payload.current_password, current_user.hashed_password):
+        raise HTTPException(status_code=401, detail="Current password is incorrect")
+
+    current_user.hashed_password = hash_password(payload.new_password)
+    db.commit()
+    return {"detail": "Password updated successfully"}
+
+
+@router.get("/stats")
+def get_my_stats(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    evaluations = db.query(Evaluation).filter(Evaluation.user_id == current_user.id).all()
+
+    total_attempts = len(evaluations)
+    average_score = round(sum(ev.score for ev in evaluations) / total_attempts, 4) if total_attempts else 0.0
+    domains_attempted = len({ev.domain for ev in evaluations})
+
+    return {
+        "user_id": current_user.id,
+        "email": current_user.email,
+        "full_name": current_user.full_name,
+        "member_since": current_user.created_at.isoformat() if current_user.created_at else None,
+        "total_questions_attempted": total_attempts,
+        "average_score": average_score,
+        "domains_attempted": domains_attempted,
+    }
