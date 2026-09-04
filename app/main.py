@@ -2,7 +2,7 @@ from fastapi import FastAPI
 
 from app.core.config import settings
 from app.core.database import Base, engine
-from app.models import user, question  # noqa: F401
+from app.models import user, question, evaluation   # noqa: F401
 from app.routers import questions, evaluate, submit_code, auth
 
 Base.metadata.create_all(bind=engine)
