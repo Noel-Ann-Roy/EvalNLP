@@ -2,7 +2,7 @@
 End-to-end API integration tests - auth, question CRUD, evaluation,
 and the endpoints built on top of evaluation history.
 """
-
+import time
 
 class TestAuth:
     def test_register_new_user(self, client):
@@ -229,3 +229,89 @@ class TestEdgeCases:
             "question_id": qid, "answer_text": "some answer",
         }, headers=registered_user)
         assert response.status_code == 400
+
+
+class TestInterviewTiming:
+    def test_untimed_session_has_no_time_limit(self, client, registered_user):
+        response = client.post("/interview/start", json={
+            "num_questions": 1, "domain": "DSA",
+        }, headers=registered_user)
+        assert response.status_code == 200
+        assert response.json()["time_limit_seconds"] is None
+
+    def test_timed_out_answer_scores_zero_regardless_of_correctness(self, client, registered_user):
+        start = client.post("/interview/start", json={
+            "num_questions": 1, "domain": "DSA", "time_limit_seconds": 10,
+        }, headers=registered_user)
+        session_id = start.json()["session_id"]
+        question_type = start.json()["current_question"]["question_type"]
+
+        time.sleep(11)  # exceed the 10-second minimum limit
+
+        payload = {"code": "print(1)"} if question_type == "coding" else {"answer_text": "some answer"}
+        response = client.post(f"/interview/{session_id}/answer", json=payload, headers=registered_user)
+
+        assert response.status_code == 200
+        assert response.json()["timed_out"] is True
+        assert response.json()["score"] == 0.0
+
+    def test_answer_within_time_limit_is_scored_normally(self, client, registered_user):
+        start = client.post("/interview/start", json={
+            "num_questions": 1, "domain": "DSA", "time_limit_seconds": 300,
+        }, headers=registered_user)
+        session_id = start.json()["session_id"]
+        current_q = start.json()["current_question"]
+
+        if current_q["question_type"] == "coding":
+            payload = {"code": "a, b = map(int, input().split())\nprint(a + b)"}
+        else:
+            payload = {"answer_text": "A test answer"}
+
+        response = client.post(f"/interview/{session_id}/answer", json=payload, headers=registered_user)
+        assert response.status_code == 200
+        assert response.json()["timed_out"] is False
+
+
+class TestProfileManagement:
+    def test_update_full_name(self, client, registered_user):
+        response = client.patch("/auth/me", json={"full_name": "Updated Name"}, headers=registered_user)
+        assert response.status_code == 200
+        assert response.json()["full_name"] == "Updated Name"
+
+    def test_change_password_then_login_with_new_password(self, client):
+        client.post("/auth/register", json={"email": "pwtest@example.com", "password": "originalPass123"})
+        login = client.post("/auth/login", json={"email": "pwtest@example.com", "password": "originalPass123"})
+        headers = {"Authorization": f"Bearer {login.json()['access_token']}"}
+
+        change = client.post("/auth/change-password", json={
+            "current_password": "originalPass123", "new_password": "newPass456",
+        }, headers=headers)
+        assert change.status_code == 200
+
+        old_login = client.post("/auth/login", json={"email": "pwtest@example.com", "password": "originalPass123"})
+        assert old_login.status_code == 401
+
+        new_login = client.post("/auth/login", json={"email": "pwtest@example.com", "password": "newPass456"})
+        assert new_login.status_code == 200
+
+    def test_change_password_with_wrong_current_password_rejected(self, client, registered_user):
+        response = client.post("/auth/change-password", json={
+            "current_password": "definitelyWrongPassword", "new_password": "newPass456",
+        }, headers=registered_user)
+        assert response.status_code == 401
+
+    def test_stats_reflects_attempts(self, client, registered_user):
+        q = client.post("/questions/", json={
+            "title": "Stats test question",
+            "question_type": "definition",
+            "prompt_text": "Test.",
+            "domain": "StatsTestDomain",
+            "rubric": [{"concept": "x", "claim": "x is true.", "weight": 1.0}],
+            "test_cases": None,
+        })
+        qid = q.json()["id"]
+        client.post("/evaluate/", json={"question_id": qid, "answer_text": "x is true."}, headers=registered_user)
+
+        response = client.get("/auth/stats", headers=registered_user)
+        assert response.status_code == 200
+        assert response.json()["total_questions_attempted"] >= 1
