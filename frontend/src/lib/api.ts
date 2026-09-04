@@ -1,0 +1,314 @@
+const API_BASE_URL = 'http://127.0.0.1:8000'
+
+function getToken(): string | null {
+  return localStorage.getItem('evalnlp-token')
+}
+
+export function setToken(token: string) {
+  localStorage.setItem('evalnlp-token', token)
+}
+
+export function clearToken() {
+  localStorage.removeItem('evalnlp-token')
+}
+
+export function isLoggedIn(): boolean {
+  return !!getToken()
+}
+
+class ApiError extends Error {
+  status: number
+  constructor(status: number, message: string) {
+    super(message)
+    this.status = status
+  }
+}
+
+async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+  const token = getToken()
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    ...(options.headers as Record<string, string>),
+  }
+  if (token) {
+    headers['Authorization'] = `Bearer ${token}`
+  }
+
+  const response = await fetch(`${API_BASE_URL}${path}`, { ...options, headers })
+
+  if (!response.ok) {
+    let detail = `Request failed (${response.status})`
+    try {
+      const body = await response.json()
+      detail = body.detail ? (typeof body.detail === 'string' ? body.detail : JSON.stringify(body.detail)) : detail
+    } catch {
+      // response wasn't JSON - keep the default message
+    }
+    throw new ApiError(response.status, detail)
+  }
+
+  if (response.status === 204) return undefined as T
+  return response.json()
+}
+
+// --- Auth ---
+export interface UserOut {
+  id: number
+  email: string
+  full_name: string | null
+}
+
+export function register(email: string, password: string, full_name?: string) {
+  return request<UserOut>('/auth/register', {
+    method: 'POST',
+    body: JSON.stringify({ email, password, full_name }),
+  })
+}
+
+export async function login(email: string, password: string) {
+  const result = await request<{ access_token: string; token_type: string }>('/auth/login', {
+    method: 'POST',
+    body: JSON.stringify({ email, password }),
+  })
+  setToken(result.access_token)
+  return result
+}
+
+export function getMe() {
+  return request<UserOut>('/auth/me')
+}
+
+export function getStats() {
+  return request<{
+    user_id: number
+    email: string
+    full_name: string | null
+    member_since: string | null
+    total_questions_attempted: number
+    average_score: number
+    domains_attempted: number
+  }>('/auth/stats')
+}
+
+export function changePassword(current_password: string, new_password: string) {
+  return request<{ detail: string }>('/auth/change-password', {
+    method: 'POST',
+    body: JSON.stringify({ current_password, new_password }),
+  })
+}
+
+export function updateProfile(full_name: string) {
+  return request<UserOut>('/auth/me', {
+    method: 'PATCH',
+    body: JSON.stringify({ full_name }),
+  })
+}
+
+// --- Questions ---
+export interface ConceptRubricItem {
+  concept: string
+  claim: string
+  weight: number
+  side?: string | null
+  follow_up_prompt?: string | null
+}
+
+export interface TestCaseItem {
+  input: string
+  expected_output: string
+}
+
+export interface Question {
+  id: number
+  title: string
+  question_type: 'definition' | 'compare' | 'coding'
+  prompt_text: string
+  domain: string
+  rubric: ConceptRubricItem[] | null
+  test_cases: TestCaseItem[] | null
+}
+
+export function getQuestions() {
+  return request<Question[]>('/questions/')
+}
+
+export function getQuestion(id: number) {
+  return request<Question>(`/questions/${id}`)
+}
+
+export function createQuestion(payload: Omit<Question, 'id'>) {
+  return request<Question>('/questions/', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+}
+
+// --- Evaluate ---
+export interface ConceptResultOut {
+  concept: string
+  status: string
+  matched_sentence: string | null
+}
+
+export interface EvaluationResult {
+  question_id: number
+  score: number
+  concept_results: ConceptResultOut[]
+  feedback: string[]
+  per_side_scores?: Record<string, number> | null
+  has_contrast_language?: boolean | null
+}
+
+export function evaluateAnswer(question_id: number, answer_text: string) {
+  return request<EvaluationResult>('/evaluate/', {
+    method: 'POST',
+    body: JSON.stringify({ question_id, answer_text }),
+  })
+}
+
+export interface TestCaseResult {
+  test_case_index: number
+  status: string
+  expected_output: string
+  actual_output: string
+  stderr: string | null
+}
+
+export interface CodeEvaluationResult {
+  question_id: number
+  score: number
+  passed: number
+  total: number
+  results: TestCaseResult[]
+}
+
+export function submitCode(question_id: number, code: string) {
+  return request<CodeEvaluationResult>('/submit-code/', {
+    method: 'POST',
+    body: JSON.stringify({ question_id, code }),
+  })
+}
+
+// --- History / Skill graph / Gaps / Roadmap / Recommend ---
+export interface EvaluationHistoryItem {
+  evaluation_id: number
+  question_id: number
+  question_title: string
+  question_type: string
+  domain: string
+  score: number
+  created_at: string
+}
+
+export function getHistory() {
+  return request<EvaluationHistoryItem[]>('/history/')
+}
+
+export interface SkillGraphEntry {
+  domain: string
+  mastery_percent: number
+  attempt_count: number
+}
+
+export function getSkillGraph() {
+  return request<{ user_id: number; skill_graph: SkillGraphEntry[] }>('/skill-graph/')
+}
+
+export interface KnowledgeGap {
+  concept: string
+  domain: string
+  times_contradicted: number
+  times_omitted: number
+  total_misses: number
+  severity_score: number
+}
+
+export function getKnowledgeGaps() {
+  return request<{ user_id: number; gaps: KnowledgeGap[] }>('/knowledge-gaps/')
+}
+
+export interface RoadmapWeek {
+  week: number
+  focus_concepts: {
+    concept: string
+    domain: string
+    reason: string
+    resources: { title: string; url: string; type: string }[]
+  }[]
+}
+
+export function getRoadmap() {
+  return request<{ user_id: number; roadmap: RoadmapWeek[] }>('/roadmap/')
+}
+
+export function getRecommendedQuestion() {
+  return request<{ reason: string; question: Question }>('/recommend-question/')
+}
+
+// --- Follow-up ---
+export interface FollowUpItem {
+  concept: string
+  domain: string
+  follow_up_prompt: string
+  claim: string
+}
+
+export function getFollowUps(evaluationId: number) {
+  return request<{ follow_ups: FollowUpItem[] }>(`/follow-up/${evaluationId}`)
+}
+
+export function answerFollowUp(evaluation_id: number, concept: string, answer_text: string) {
+  return request<{ concept: string; resolved: boolean; nli_label: string; scores: Record<string, number> }>(
+    '/follow-up/answer',
+    { method: 'POST', body: JSON.stringify({ evaluation_id, concept, answer_text }) }
+  )
+}
+
+// --- Interview ---
+export interface InterviewStartResponse {
+  session_id: number
+  total_questions: number
+  time_limit_seconds: number | null
+  current_question: Question | null
+}
+
+export function startInterview(num_questions: number, domain?: string, time_limit_seconds?: number) {
+  return request<InterviewStartResponse>('/interview/start', {
+    method: 'POST',
+    body: JSON.stringify({ num_questions, domain, time_limit_seconds }),
+  })
+}
+
+export function getInterviewCurrent(sessionId: number) {
+  return request<{ session_status: string; current_question: Question | null }>(`/interview/${sessionId}/current`)
+}
+
+export interface InterviewAnswerResult {
+  question_id: number
+  score: number
+  timed_out: boolean
+  time_taken_seconds: number | null
+  session_status: string
+  questions_remaining: number
+}
+
+export function answerInterviewQuestion(sessionId: number, answer_text?: string, code?: string) {
+  return request<InterviewAnswerResult>(`/interview/${sessionId}/answer`, {
+    method: 'POST',
+    body: JSON.stringify({ answer_text, code }),
+  })
+}
+
+export interface InterviewReport {
+  session_id: number
+  status: string
+  questions_attempted: number
+  average_score: number
+  domain_breakdown: Record<string, number>
+  weak_concepts: string[]
+  duration_seconds: number | null
+}
+
+export function getInterviewReport(sessionId: number) {
+  return request<InterviewReport>(`/interview/${sessionId}/report`)
+}
