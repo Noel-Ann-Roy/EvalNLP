@@ -6,7 +6,10 @@ from app.core.security import hash_password, verify_password, create_access_toke
 from app.core.dependencies import get_current_user
 from app.models.user import User
 from app.models.evaluation import Evaluation
-from app.schemas.auth import UserRegister, UserLogin, UserOut, Token, ChangePasswordRequest, UpdateProfileRequest
+from app.schemas.auth import (
+    UserRegister, UserLogin, UserOut, Token,
+    ChangePasswordRequest, ChangeEmailRequest, UpdateProfileRequest, DeleteAccountRequest,
+)
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -49,8 +52,12 @@ def update_profile(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    if payload.full_name is not None:
-        current_user.full_name = payload.full_name
+    update_data = payload.model_dump(exclude_unset=True)
+    for field, value in update_data.items():
+        if field in ("work_experience", "education") and value is not None:
+            value = [item if isinstance(item, dict) else item.model_dump() for item in value]
+        setattr(current_user, field, value)
+
     db.commit()
     db.refresh(current_user)
     return current_user
@@ -68,6 +75,40 @@ def change_password(
     current_user.hashed_password = hash_password(payload.new_password)
     db.commit()
     return {"detail": "Password updated successfully"}
+
+
+@router.post("/change-email", response_model=UserOut)
+def change_email(
+    payload: ChangeEmailRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    if not verify_password(payload.current_password, current_user.hashed_password):
+        raise HTTPException(status_code=401, detail="Current password is incorrect")
+
+    existing = db.query(User).filter(User.email == payload.new_email).first()
+    if existing:
+        raise HTTPException(status_code=400, detail="Email already in use")
+
+    current_user.email = payload.new_email
+    db.commit()
+    db.refresh(current_user)
+    return current_user
+
+
+@router.delete("/me")
+def delete_account(
+    payload: DeleteAccountRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    if not verify_password(payload.current_password, current_user.hashed_password):
+        raise HTTPException(status_code=401, detail="Current password is incorrect")
+
+    db.query(Evaluation).filter(Evaluation.user_id == current_user.id).delete()
+    db.delete(current_user)
+    db.commit()
+    return {"detail": "Account deleted"}
 
 
 @router.get("/stats")

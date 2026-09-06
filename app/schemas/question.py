@@ -134,3 +134,59 @@ class InterviewStartRequest(BaseModel):
 class InterviewAnswerSubmit(BaseModel):
     answer_text: Optional[str] = None
     code: Optional[str] = None
+
+class EvaluationDetail(BaseModel):
+    evaluation_id: int
+    question_id: int
+    question_title: str
+    question_type: str
+    domain: str
+    prompt_text: str
+    score: float
+    created_at: str
+    answer_text: Optional[str] = None
+    submitted_code: Optional[str] = None
+    concept_results: Optional[List[Dict[str, Any]]] = None
+
+class HeatmapResponse(BaseModel):
+    heatmap: Dict[str, int]
+
+
+class StreakResponse(BaseModel):
+    current_streak: int
+    max_streak: int
+    total_active_days: int
+
+
+class BadgeItem(BaseModel):
+    id: str
+    name: str
+    description: str
+    earned: bool
+
+
+class BadgesResponse(BaseModel):
+    badges: List[BadgeItem]
+
+class FlagSubmit(BaseModel):
+    flag_type: str
+
+
+class QuestionResultItem(BaseModel):
+    question_title: str
+    question_type: str
+    domain: str
+    score: float
+
+
+class InterviewReportOut(BaseModel):
+    session_id: int
+    status: str
+    questions_attempted: int
+    average_score: float
+    domain_breakdown: Dict[str, float]
+    weak_concepts: List[str]
+    duration_seconds: Optional[float] = None
+    question_results: List[QuestionResultItem]
+    flag_counts: Dict[str, int]
+    total_flags: int

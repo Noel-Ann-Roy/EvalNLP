@@ -62,11 +62,11 @@ export default function Questions() {
         <select
           value={domainFilter}
           onChange={(e) => setDomainFilter(e.target.value)}
-          className="px-3 py-1.5 rounded-lg border border-ink/15 dark:border-paper/15 bg-transparent text-ink dark:text-paper font-sans text-sm focus:outline-none focus:border-accent"
+          className="px-3 py-1.5 rounded-lg border border-ink/15 dark:border-paper/15 bg-paper dark:bg-ink text-ink dark:text-paper font-sans text-sm focus:outline-none focus:border-accent"
         >
-          <option value="all">All domains</option>
+          <option value="all" className="bg-paper dark:bg-ink text-ink dark:text-paper">All domains</option>
           {domains.map((d) => (
-            <option key={d} value={d}>
+            <option key={d} value={d} className="bg-paper dark:bg-ink text-ink dark:text-paper">
               {d}
             </option>
           ))}
@@ -75,12 +75,12 @@ export default function Questions() {
         <select
           value={typeFilter}
           onChange={(e) => setTypeFilter(e.target.value)}
-          className="px-3 py-1.5 rounded-lg border border-ink/15 dark:border-paper/15 bg-transparent text-ink dark:text-paper font-sans text-sm focus:outline-none focus:border-accent"
+          className="px-3 py-1.5 rounded-lg border border-ink/15 dark:border-paper/15 bg-paper dark:bg-ink text-ink dark:text-paper font-sans text-sm focus:outline-none focus:border-accent"
         >
-          <option value="all">All types</option>
-          <option value="definition">Definition</option>
-          <option value="compare">Compare</option>
-          <option value="coding">Coding</option>
+          <option value="all" className="bg-paper dark:bg-ink text-ink dark:text-paper">All types</option>
+          <option value="definition" className="bg-paper dark:bg-ink text-ink dark:text-paper">Definition</option>
+          <option value="compare" className="bg-paper dark:bg-ink text-ink dark:text-paper">Compare</option>
+          <option value="coding" className="bg-paper dark:bg-ink text-ink dark:text-paper">Coding</option>
         </select>
       </div>
 

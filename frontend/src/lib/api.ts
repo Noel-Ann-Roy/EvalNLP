@@ -18,6 +18,7 @@ export function isLoggedIn(): boolean {
 
 class ApiError extends Error {
   status: number
+
   constructor(status: number, message: string) {
     super(message)
     this.status = status
@@ -26,36 +27,73 @@ class ApiError extends Error {
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const token = getToken()
+
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     ...(options.headers as Record<string, string>),
   }
+
   if (token) {
     headers['Authorization'] = `Bearer ${token}`
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, { ...options, headers })
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    ...options,
+    headers,
+  })
 
   if (!response.ok) {
     let detail = `Request failed (${response.status})`
+
     try {
       const body = await response.json()
-      detail = body.detail ? (typeof body.detail === 'string' ? body.detail : JSON.stringify(body.detail)) : detail
+      detail = body.detail
+        ? typeof body.detail === 'string'
+          ? body.detail
+          : JSON.stringify(body.detail)
+        : detail
     } catch {
       // response wasn't JSON - keep the default message
     }
+
     throw new ApiError(response.status, detail)
   }
 
   if (response.status === 204) return undefined as T
+
   return response.json()
 }
 
 // --- Auth ---
+
+export interface WorkExperienceItem {
+  title: string
+  company: string
+  start?: string | null
+  end?: string | null
+}
+
+export interface EducationItem {
+  school: string
+  degree?: string | null
+  start?: string | null
+  end?: string | null
+}
+
 export interface UserOut {
   id: number
   email: string
   full_name: string | null
+  date_of_birth: string | null
+  gender: string | null
+  avatar_data: string | null
+  github_url: string | null
+  linkedin_url: string | null
+  x_url: string | null
+  website_url: string | null
+  work_experience: WorkExperienceItem[] | null
+  education: EducationItem[] | null
+  skills: string[] | null
 }
 
 export function register(email: string, password: string, full_name?: string) {
@@ -66,10 +104,14 @@ export function register(email: string, password: string, full_name?: string) {
 }
 
 export async function login(email: string, password: string) {
-  const result = await request<{ access_token: string; token_type: string }>('/auth/login', {
+  const result = await request<{
+    access_token: string
+    token_type: string
+  }>('/auth/login', {
     method: 'POST',
     body: JSON.stringify({ email, password }),
   })
+
   setToken(result.access_token)
   return result
 }
@@ -97,14 +139,43 @@ export function changePassword(current_password: string, new_password: string) {
   })
 }
 
-export function updateProfile(full_name: string) {
+export function updateProfile(
+  payload: Partial<{
+    full_name: string
+    date_of_birth: string
+    gender: string
+    avatar_data: string
+    github_url: string
+    linkedin_url: string
+    x_url: string
+    website_url: string
+    work_experience: WorkExperienceItem[]
+    education: EducationItem[]
+    skills: string[]
+  }>
+) {
   return request<UserOut>('/auth/me', {
     method: 'PATCH',
-    body: JSON.stringify({ full_name }),
+    body: JSON.stringify(payload),
+  })
+}
+
+export function changeEmail(current_password: string, new_email: string) {
+  return request<UserOut>('/auth/change-email', {
+    method: 'POST',
+    body: JSON.stringify({ current_password, new_email }),
+  })
+}
+
+export function deleteAccount(current_password: string) {
+  return request<{ detail: string }>('/auth/me', {
+    method: 'DELETE',
+    body: JSON.stringify({ current_password }),
   })
 }
 
 // --- Questions ---
+
 export interface ConceptRubricItem {
   concept: string
   claim: string
@@ -144,6 +215,7 @@ export function createQuestion(payload: Omit<Question, 'id'>) {
 }
 
 // --- Evaluate ---
+
 export interface ConceptResultOut {
   concept: string
   status: string
@@ -190,6 +262,7 @@ export function submitCode(question_id: number, code: string) {
 }
 
 // --- History / Skill graph / Gaps / Roadmap / Recommend ---
+
 export interface EvaluationHistoryItem {
   evaluation_id: number
   question_id: number
@@ -233,7 +306,11 @@ export interface RoadmapWeek {
     concept: string
     domain: string
     reason: string
-    resources: { title: string; url: string; type: string }[]
+    resources: {
+      title: string
+      url: string
+      type: string
+    }[]
   }[]
 }
 
@@ -246,6 +323,7 @@ export function getRecommendedQuestion() {
 }
 
 // --- Follow-up ---
+
 export interface FollowUpItem {
   concept: string
   domain: string
@@ -254,17 +332,33 @@ export interface FollowUpItem {
 }
 
 export function getFollowUps(evaluationId: number) {
-  return request<{ follow_ups: FollowUpItem[] }>(`/follow-up/${evaluationId}`)
-}
-
-export function answerFollowUp(evaluation_id: number, concept: string, answer_text: string) {
-  return request<{ concept: string; resolved: boolean; nli_label: string; scores: Record<string, number> }>(
-    '/follow-up/answer',
-    { method: 'POST', body: JSON.stringify({ evaluation_id, concept, answer_text }) }
+  return request<{ follow_ups: FollowUpItem[] }>(
+    `/follow-up/${evaluationId}`
   )
 }
 
+export function answerFollowUp(
+  evaluation_id: number,
+  concept: string,
+  answer_text: string
+) {
+  return request<{
+    concept: string
+    resolved: boolean
+    nli_label: string
+    scores: Record<string, number>
+  }>('/follow-up/answer', {
+    method: 'POST',
+    body: JSON.stringify({
+      evaluation_id,
+      concept,
+      answer_text,
+    }),
+  })
+}
+
 // --- Interview ---
+
 export interface InterviewStartResponse {
   session_id: number
   total_questions: number
@@ -272,15 +366,26 @@ export interface InterviewStartResponse {
   current_question: Question | null
 }
 
-export function startInterview(num_questions: number, domain?: string, time_limit_seconds?: number) {
+export function startInterview(
+  num_questions: number,
+  domain?: string,
+  time_limit_seconds?: number
+) {
   return request<InterviewStartResponse>('/interview/start', {
     method: 'POST',
-    body: JSON.stringify({ num_questions, domain, time_limit_seconds }),
+    body: JSON.stringify({
+      num_questions,
+      domain,
+      time_limit_seconds,
+    }),
   })
 }
 
 export function getInterviewCurrent(sessionId: number) {
-  return request<{ session_status: string; current_question: Question | null }>(`/interview/${sessionId}/current`)
+  return request<{
+    session_status: string
+    current_question: Question | null
+  }>(`/interview/${sessionId}/current`)
 }
 
 export interface InterviewAnswerResult {
@@ -292,11 +397,18 @@ export interface InterviewAnswerResult {
   questions_remaining: number
 }
 
-export function answerInterviewQuestion(sessionId: number, answer_text?: string, code?: string) {
-  return request<InterviewAnswerResult>(`/interview/${sessionId}/answer`, {
-    method: 'POST',
-    body: JSON.stringify({ answer_text, code }),
-  })
+export function answerInterviewQuestion(
+  sessionId: number,
+  answer_text?: string,
+  code?: string
+) {
+  return request<InterviewAnswerResult>(
+    `/interview/${sessionId}/answer`,
+    {
+      method: 'POST',
+      body: JSON.stringify({ answer_text, code }),
+    }
+  )
 }
 
 export interface InterviewReport {
@@ -310,5 +422,44 @@ export interface InterviewReport {
 }
 
 export function getInterviewReport(sessionId: number) {
-  return request<InterviewReport>(`/interview/${sessionId}/report`)
+  return request<InterviewReport>(
+    `/interview/${sessionId}/report`
+  )
+}
+
+export interface EvaluationDetail {
+  evaluation_id: number
+  question_id: number
+  question_title: string
+  question_type: string
+  domain: string
+  prompt_text: string
+  score: number
+  created_at: string
+  answer_text: string | null
+  submitted_code: string | null
+  concept_results: { concept: string; status: string }[] | null
+}
+
+export function getHistoryDetail(evaluationId: number) {
+  return request<EvaluationDetail>(`/history/${evaluationId}`)
+}
+
+export function getActivityHeatmap() {
+  return request<{ heatmap: Record<string, number> }>('/activity/heatmap')
+}
+
+export function getActivityStreak() {
+  return request<{ current_streak: number; max_streak: number; total_active_days: number }>('/activity/streak')
+}
+
+export interface Badge {
+  id: string
+  name: string
+  description: string
+  earned: boolean
+}
+
+export function getActivityBadges() {
+  return request<{ badges: Badge[] }>('/activity/badges')
 }

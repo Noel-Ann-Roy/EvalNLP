@@ -1,32 +1,45 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
+import { ThemeProvider } from './context/ThemeContext'
 import ProtectedRoute from './components/ProtectedRoute'
 import AppShell from './components/AppShell'
 import Dashboard from './pages/Dashboard'
 import Questions from './pages/Questions'
 import QuestionDetail from './pages/QuestionDetail'
 import CodingQuestion from './pages/CodingQuestion'
+import History from './pages/History'
+import HistoryDetail from './pages/HistoryDetail'
+import Roadmap from './pages/Roadmap'
+import Profile from './pages/Profile'
+import Stats from './pages/Stats'
 import Login from './pages/Login'
 import Register from './pages/Register'
 
 function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          <Route element={<ProtectedRoute />}>
-            <Route element={<AppShell />}>
-              <Route path="/" element={<Dashboard />} />
-              <Route path="/questions" element={<Questions />} />
-              <Route path="/questions/:id" element={<QuestionDetail />} />
-              <Route path="/questions/:id/code" element={<CodingQuestion />} />
+    <ThemeProvider>
+      <AuthProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route element={<ProtectedRoute />}>
+              <Route element={<AppShell />}>
+                <Route path="/" element={<Dashboard />} />
+                <Route path="/questions" element={<Questions />} />
+                <Route path="/questions/:id" element={<QuestionDetail />} />
+                <Route path="/questions/:id/code" element={<CodingQuestion />} />
+                <Route path="/history" element={<History />} />
+                <Route path="/history/:id" element={<HistoryDetail />} />
+                <Route path="/roadmap" element={<Roadmap />} />
+                <Route path="/profile" element={<Profile />} />
+                <Route path="/stats" element={<Stats />} />
+              </Route>
             </Route>
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </AuthProvider>
+          </Routes>
+        </BrowserRouter>
+      </AuthProvider>
+    </ThemeProvider>
   )
 }
 

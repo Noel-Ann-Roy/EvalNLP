@@ -1,5 +1,8 @@
-import { NavLink, Outlet } from 'react-router-dom'
-import { useTheme } from '../hooks/useTheme'
+import { useEffect, useState } from 'react'
+import { NavLink, Link, Outlet } from 'react-router-dom'
+import { useTheme } from '../context/ThemeContext'
+import { getMe, type UserOut } from '../lib/api'
+import { generateDefaultAvatar } from '../lib/avatar'
 import iconBoxedDark from '../assets/logo/icon-boxed-dark.svg'
 import iconBoxedLight from '../assets/logo/icon-boxed-light.svg'
 
@@ -9,11 +12,19 @@ const navItems = [
   { to: '/interview', label: 'Mock interview' },
   { to: '/history', label: 'History' },
   { to: '/roadmap', label: 'Roadmap' },
+  { to: '/stats', label: 'Stats' },
   { to: '/profile', label: 'Profile' },
 ]
 
 export default function AppShell() {
   const { theme, toggleTheme } = useTheme()
+  const [user, setUser] = useState<UserOut | null>(null)
+
+  useEffect(() => {
+    getMe()
+      .then(setUser)
+      .catch(() => setUser(null))
+  }, [])
 
   return (
     <div className="h-screen flex bg-paper dark:bg-ink text-ink dark:text-paper transition-colors overflow-hidden">
@@ -46,10 +57,25 @@ export default function AppShell() {
           ))}
         </nav>
 
-        <div className="px-5 py-4 border-t border-ink/10 dark:border-paper/10">
+        <div className="px-5 py-4 border-t border-ink/10 dark:border-paper/10 flex flex-col gap-3">
+          {user && (
+            <Link
+              to="/profile"
+              className="flex items-center gap-3 rounded-lg p-1.5 -mx-1.5 hover:bg-ink/5 dark:hover:bg-paper/5 transition-colors group"
+            >
+              <img
+                src={user.avatar_data ?? generateDefaultAvatar(user.full_name, user.email)}
+                alt="avatar"
+                className="w-8 h-8 rounded-full object-cover border border-ink/10 dark:border-paper/10 shrink-0"
+              />
+              <span className="font-sans text-sm text-ink/80 dark:text-paper/80 group-hover:text-ink dark:group-hover:text-paper truncate">
+                {user.full_name || user.email}
+              </span>
+            </Link>
+          )}
           <button
             onClick={toggleTheme}
-            className="text-sm font-sans text-ink/60 dark:text-paper/60 hover:text-ink dark:hover:text-paper transition-colors"
+            className="text-sm font-sans text-ink/60 dark:text-paper/60 hover:text-ink dark:hover:text-paper transition-colors text-left"
           >
             {theme === 'dark' ? 'Light mode' : 'Dark mode'}
           </button>

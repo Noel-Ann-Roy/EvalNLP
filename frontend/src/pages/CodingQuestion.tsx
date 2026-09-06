@@ -2,9 +2,16 @@ import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import Editor from '@monaco-editor/react'
 import { getQuestion, submitCode, type Question, type CodeEvaluationResult } from '../lib/api'
-import { useTheme } from '../hooks/useTheme'
+import { useTheme } from '../context/ThemeContext'
 
 const STARTER_CODE = '# Read input with input(), print output with print()\n\n'
+
+const LANGUAGES = [
+  { id: 'python', label: 'Python', available: true },
+  { id: 'javascript', label: 'JavaScript', available: false },
+  { id: 'java', label: 'Java', available: false },
+  { id: 'cpp', label: 'C++', available: false },
+]
 
 export default function CodingQuestion() {
   const { id } = useParams<{ id: string }>()
@@ -16,6 +23,7 @@ export default function CodingQuestion() {
   const [loading, setLoading] = useState(true)
   const [running, setRunning] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [comingSoonMsg, setComingSoonMsg] = useState<string | null>(null)
 
   useEffect(() => {
     if (!id) return
@@ -30,6 +38,13 @@ export default function CodingQuestion() {
       .catch((err) => setError(err instanceof Error ? err.message : 'Failed to load question'))
       .finally(() => setLoading(false))
   }, [id, navigate])
+
+  function handleLanguageClick(lang: (typeof LANGUAGES)[number]) {
+    if (!lang.available) {
+      setComingSoonMsg(`${lang.label} — available in a future update`)
+      setTimeout(() => setComingSoonMsg(null), 2500)
+    }
+  }
 
   async function handleRun() {
     if (!question) return
@@ -91,6 +106,28 @@ export default function CodingQuestion() {
 
       {/* Right: editor + results */}
       <div className="flex-1 flex flex-col min-w-0">
+        <div className="flex items-center gap-1 px-4 py-2 border-b border-ink/10 dark:border-paper/10 shrink-0 relative">
+          {LANGUAGES.map((lang) => (
+            <button
+              key={lang.id}
+              onClick={() => handleLanguageClick(lang)}
+              className={`px-3 py-1 rounded-md font-sans text-xs font-medium transition-colors ${
+                lang.available
+                  ? 'bg-accent/10 text-accent'
+                  : 'text-ink/30 dark:text-paper/30 hover:text-ink/50 dark:hover:text-paper/50 cursor-default'
+              }`}
+            >
+              {lang.label}
+            </button>
+          ))}
+
+          {comingSoonMsg && (
+            <span className="ml-2 font-sans text-xs text-ink/50 dark:text-paper/50">
+              {comingSoonMsg}
+            </span>
+          )}
+        </div>
+
         <div className="flex-1 min-h-0">
           <Editor
             height="100%"
@@ -162,3 +199,4 @@ export default function CodingQuestion() {
     </div>
   )
 }
+

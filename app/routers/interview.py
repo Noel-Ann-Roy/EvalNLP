@@ -4,13 +4,14 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.dependencies import get_current_user
 from app.models.user import User
-from app.schemas.question import InterviewStartRequest, InterviewAnswerSubmit, QuestionOut
+from app.schemas.question import InterviewStartRequest, InterviewAnswerSubmit, QuestionOut, FlagSubmit, InterviewReportOut
 from app.services.interview import (
     start_interview, get_session, get_current_question,
-    submit_interview_answer, get_interview_report,
+    submit_interview_answer, get_interview_report, record_flag,
 )
 
 router = APIRouter(prefix="/interview", tags=["interview"])
+
 
 @router.post("/start")
 def start(payload: InterviewStartRequest, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
@@ -56,7 +57,15 @@ def answer(session_id: int, payload: InterviewAnswerSubmit, db: Session = Depend
     return result
 
 
-@router.get("/{session_id}/report")
+@router.post("/{session_id}/flag")
+def flag(session_id: int, payload: FlagSubmit, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    try:
+        return record_flag(session_id, current_user.id, payload.flag_type, db)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@router.get("/{session_id}/report", response_model=InterviewReportOut)
 def report(session_id: int, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
     try:
         return get_interview_report(session_id, current_user.id, db)
