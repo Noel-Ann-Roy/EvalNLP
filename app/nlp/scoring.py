@@ -13,7 +13,6 @@ NEUTRAL_OR_OMITTED_SCORE = 0.0
 # borderline/uncertain cases.
 CONTRADICTION_CONFIDENCE_THRESHOLD = 0.5
 
-
 def score_answer(answer_text: str, rubric: list[dict]) -> dict:
     """
     rubric: list of {"concept": str, "claim": str, "weight": float}
@@ -26,6 +25,7 @@ def score_answer(answer_text: str, rubric: list[dict]) -> dict:
 
     # Group aligned sentences by which claim they matched
     sentences_by_claim = {claim: [] for claim in claims}
+
     for item in aligned:
         if item["concept"] is not None:
             sentences_by_claim[item["concept"]].append(item["sentence"])
@@ -38,6 +38,9 @@ def score_answer(answer_text: str, rubric: list[dict]) -> dict:
         weight = rubric_item["weight"]
         matched_sentences = sentences_by_claim[claim]
 
+        # ---------------------------------------------------------
+        # No evidence for this concept
+        # ---------------------------------------------------------
         if not matched_sentences:
             concept_results.append({
                 "concept": rubric_item["concept"],
@@ -45,34 +48,39 @@ def score_answer(answer_text: str, rubric: list[dict]) -> dict:
                 "matched_sentence": None,
                 "nli": None,
             })
+
             total_score += weight * NEUTRAL_OR_OMITTED_SCORE
             continue
 
-        # If multiple sentences aligned to this concept, check all of them -
-        # a contradiction in ANY of them is treated as a contradiction of the concept.
-        best_result = None
-        has_contradiction = False
-        has_entailment = False
+        # ---------------------------------------------------------
+        # Combine all sentences that support this concept.
+        #
+        # A concept can be explained across multiple sentences.
+        # Therefore, NLI should see the complete evidence rather
+        # than evaluating each sentence independently.
+        # ---------------------------------------------------------
+        combined_evidence = " ".join(matched_sentences)
 
-        for sentence in matched_sentences:
-            nli_result = verify_claim(premise=sentence, hypothesis=claim)
+        nli_result = verify_claim(
+            premise=combined_evidence,
+            hypothesis=claim,
+        )
 
-            if (nli_result["label"] == "contradiction"
-                    and nli_result["scores"]["contradiction"] >= CONTRADICTION_CONFIDENCE_THRESHOLD):
-                has_contradiction = True
-                best_result = (sentence, nli_result)
-            elif nli_result["label"] == "entailment" and not has_contradiction:
-                has_entailment = True
-                best_result = (sentence, nli_result)
-            elif best_result is None:
-                best_result = (sentence, nli_result)
-
-        if has_contradiction:
+        # ---------------------------------------------------------
+        # Determine the concept status
+        # ---------------------------------------------------------
+        if (
+            nli_result["label"] == "contradiction"
+            and nli_result["scores"]["contradiction"]
+            >= CONTRADICTION_CONFIDENCE_THRESHOLD
+        ):
             status = "contradicted"
             concept_score = CONTRADICTION_PENALTY
-        elif has_entailment:
+
+        elif nli_result["label"] == "entailment":
             status = "entailed"
             concept_score = ENTAILMENT_SCORE
+
         else:
             status = "neutral"
             concept_score = NEUTRAL_OR_OMITTED_SCORE
@@ -82,12 +90,11 @@ def score_answer(answer_text: str, rubric: list[dict]) -> dict:
         concept_results.append({
             "concept": rubric_item["concept"],
             "status": status,
-            "matched_sentence": best_result[0],
-            "nli": best_result[1],
+            "matched_sentence": combined_evidence,
+            "nli": nli_result,
         })
 
-    # Clamp final score between 0 and 1 (a very contradiction-heavy answer
-    # shouldn't go negative in the score displayed to the user)
+    # Clamp final score between 0 and 1
     final_score = max(0.0, min(1.0, total_score))
 
     feedback = _generate_feedback(concept_results)
@@ -98,18 +105,31 @@ def score_answer(answer_text: str, rubric: list[dict]) -> dict:
         "feedback": feedback,
     }
 
-
 def _generate_feedback(concept_results: list[dict]) -> list[str]:
     """Template-based feedback - no LLM generation, to avoid hallucination."""
     feedback = []
+
     for result in concept_results:
         concept = result["concept"]
+
         if result["status"] == "entailed":
-            feedback.append(f"✔ Correctly addressed: {concept}")
+            feedback.append(
+                f"✔ Correctly addressed: {concept}"
+            )
+
         elif result["status"] == "contradicted":
-            feedback.append(f"✘ Contradicted / factually incorrect on: {concept}")
+            feedback.append(
+                f"✘ Contradicted / factually incorrect on: {concept}"
+            )
+
         elif result["status"] == "omitted":
-            feedback.append(f"— Missing: {concept} (not mentioned in your answer)")
+            feedback.append(
+                f"— Missing: {concept} (not mentioned in your answer)"
+            )
+
         else:  # neutral
-            feedback.append(f"? Unclear / insufficient detail on: {concept}")
+            feedback.append(
+                f"? Unclear / insufficient detail on: {concept}"
+            )
+
     return feedback

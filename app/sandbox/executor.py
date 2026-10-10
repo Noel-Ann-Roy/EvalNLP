@@ -4,9 +4,10 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+import os
 
 DEFAULT_TIMEOUT_SECONDS = 5
-DEFAULT_MEMORY_LIMIT_MB = 100
+DEFAULT_MEMORY_LIMIT_MB = 512
 
 # --- Windows Job Object bindings (via ctypes) --------------------------------
 # We enforce memory limits using a Windows Job Object instead of external
@@ -103,12 +104,18 @@ def _run_single(code: str, stdin_input: str, timeout_seconds: float, memory_limi
         f.write(code)
         script_path = f.name
 
+    env = os.environ.copy()
+    env["OPENBLAS_NUM_THREADS"] = "1"
+    env["OMP_NUM_THREADS"] = "1"
+    env["MKL_NUM_THREADS"] = "1"
+
     process = subprocess.Popen(
-        [sys.executable, script_path],
-        stdin=subprocess.PIPE,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
+    [sys.executable, script_path],
+    stdin=subprocess.PIPE,
+    stdout=subprocess.PIPE,
+    stderr=subprocess.PIPE,
+    text=True,
+    env=env,
     )
 
     try:

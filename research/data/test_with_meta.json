@@ -1,0 +1,4457 @@
+[
+  {
+    "premise": "IP addresses work at the network layer, whereas MAC addresses belong to the data link layer.",
+    "hypothesis": "A MAC address identifies a network interface at the data link layer, while an IP address identifies a host at the network layer.",
+    "label": "entailment",
+    "domain": "Networking",
+    "claim_id": "NET_005",
+    "cluster_id": "NET-TRANSPORT-NETWORK",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A relation in third normal form has non-key attributes that depend directly on the key, not through another non-key attribute.",
+    "hypothesis": "Third normal form requires that non-key attributes depend only on the key and not on other non-key attributes.",
+    "label": "entailment",
+    "domain": "DBMS",
+    "claim_id": "DBMS_015",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Decryption in symmetric encryption never uses the same key that was used for encryption.",
+    "hypothesis": "Symmetric encryption uses the same key for both encryption and decryption of data.",
+    "label": "contradiction",
+    "domain": "Security",
+    "claim_id": "LEG_008",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Code in kernel mode can execute privileged instructions and access hardware directly; user-mode code cannot.",
+    "hypothesis": "User-mode programs can execute privileged instructions directly.",
+    "label": "contradiction",
+    "domain": "Operating Systems",
+    "claim_id": "OS_011",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "An AVL tree can degrade to O(n) lookups when keys are inserted in sorted order.",
+    "hypothesis": "A balanced binary search tree such as an AVL tree guarantees O(log n) lookup, insertion, and deletion.",
+    "label": "contradiction",
+    "domain": "DSA",
+    "claim_id": "DSA_009",
+    "cluster_id": "DSA-ALGO-COMPLEXITY",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Code coverage measures how much of the code is executed by tests, but high coverage does not guarantee the absence of bugs.",
+    "hypothesis": "Regression tests check that recent changes did not break previously working features.",
+    "label": "neutral",
+    "domain": "Software Engineering",
+    "claim_id": "SE_003",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "The data rows are not rearranged by a non-clustered index, which is a separate lookup structure pointing to them.",
+    "hypothesis": "A non-clustered index physically reorders the table rows to match the index key.",
+    "label": "contradiction",
+    "domain": "DBMS",
+    "claim_id": "DBMS_005",
+    "cluster_id": "DBMS-KEYS-INDEXES",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Objects cannot be created directly from an abstract class; a concrete subclass is needed.",
+    "hypothesis": "Composition models a has-a relationship, whereas inheritance models an is-a relationship.",
+    "label": "neutral",
+    "domain": "OOP",
+    "claim_id": "OOP_008",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Searching a sorted array with binary search is logarithmic in n.",
+    "hypothesis": "A balanced binary search tree such as an AVL tree guarantees O(log n) lookup, insertion, and deletion.",
+    "label": "neutral",
+    "domain": "DSA",
+    "claim_id": "DSA_009",
+    "cluster_id": "DSA-ALGO-COMPLEXITY",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Each object has its own copy of a static method.",
+    "hypothesis": "A static method belongs to the class rather than to any particular instance.",
+    "label": "contradiction",
+    "domain": "OOP",
+    "claim_id": "OOP_010",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Grouping several statements into a transaction means they either all take effect on commit or none do.",
+    "hypothesis": "A transaction applies only the first operation and ignores the rest unless they are committed separately.",
+    "label": "contradiction",
+    "domain": "DBMS",
+    "claim_id": "DBMS_014",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "A min-heap keeps its smallest element at the top of the tree.",
+    "hypothesis": "A min-heap places no constraint on the root, so the minimum can be at any node.",
+    "label": "contradiction",
+    "domain": "DSA",
+    "claim_id": "DSA_004",
+    "cluster_id": "DSA-LINEAR",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Direct instantiation of an abstract class is not allowed.",
+    "hypothesis": "Instantiating an abstract class directly is the only way to use it.",
+    "label": "contradiction",
+    "domain": "OOP",
+    "claim_id": "OOP_007",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Signing a message shows it is authentic and unaltered, but the message itself is not encrypted.",
+    "hypothesis": "A digital signature encrypts the message so that only the recipient can read it.",
+    "label": "contradiction",
+    "domain": "Security",
+    "claim_id": "SEC_007",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Higher-order functions take other functions as arguments or return them as results.",
+    "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
+    "label": "neutral",
+    "domain": "Out-of-scope (legacy)",
+    "claim_id": "LEG_015",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "User mode limits what a program can do, while kernel mode gives full access to hardware and privileged instructions.",
+    "hypothesis": "Kernel mode is the restricted mode that application code runs in.",
+    "label": "contradiction",
+    "domain": "Operating Systems",
+    "claim_id": "OS_011",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "A primary key uniquely identifies each row in a table and cannot contain NULL values.",
+    "hypothesis": "A non-clustered index is a separate structure that stores key values together with pointers to the table rows.",
+    "label": "neutral",
+    "domain": "DBMS",
+    "claim_id": "DBMS_005",
+    "cluster_id": "DBMS-KEYS-INDEXES",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "The goal of regression testing is to confirm that old features have been removed.",
+    "hypothesis": "Regression testing re-runs tests after changes to ensure that existing functionality has not broken.",
+    "label": "contradiction",
+    "domain": "Software Engineering",
+    "claim_id": "SE_003",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "3NF allows transitive dependencies as long as there are no partial dependencies.",
+    "hypothesis": "Third normal form requires that non-key attributes depend only on the key and not on other non-key attributes.",
+    "label": "contradiction",
+    "domain": "DBMS",
+    "claim_id": "DBMS_015",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "In HTTP, PUT is idempotent while POST is generally not.",
+    "hypothesis": "HTTP/2 multiplexes multiple requests and responses over a single TCP connection.",
+    "label": "neutral",
+    "domain": "Networking",
+    "claim_id": "NET_015",
+    "cluster_id": "NET-HTTP-WEB",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Privileged instructions are available in kernel mode but not to ordinary user-mode code.",
+    "hypothesis": "Kernel mode allows unrestricted access to hardware and privileged instructions, whereas user mode is restricted.",
+    "label": "entailment",
+    "domain": "Operating Systems",
+    "claim_id": "OS_011",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Tests expose failures; debugging diagnoses and repairs the underlying fault.",
+    "hypothesis": "Testing detects the presence of defects, whereas debugging is the process of locating and fixing their cause.",
+    "label": "entailment",
+    "domain": "Software Engineering",
+    "claim_id": "SE_005",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "HTTP/2 runs over UDP instead of TCP.",
+    "hypothesis": "HTTP/2 multiplexes multiple requests and responses over a single TCP connection.",
+    "label": "contradiction",
+    "domain": "Networking",
+    "claim_id": "NET_015",
+    "cluster_id": "NET-HTTP-WEB",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "HTTP/2 requires a separate TCP connection for every request.",
+    "hypothesis": "HTTP/2 multiplexes multiple requests and responses over a single TCP connection.",
+    "label": "contradiction",
+    "domain": "Networking",
+    "claim_id": "NET_015",
+    "cluster_id": "NET-HTTP-WEB",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Inheritance expresses 'is-a' and composition expresses 'has-a'.",
+    "hypothesis": "Composition models a has-a relationship, whereas inheritance models an is-a relationship.",
+    "label": "entailment",
+    "domain": "OOP",
+    "claim_id": "OOP_008",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A CA vouches for the link between an identity and a public key by issuing a certificate.",
+    "hypothesis": "A certificate authority's job is to encrypt traffic between client and server.",
+    "label": "contradiction",
+    "domain": "Security",
+    "claim_id": "SEC_008",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Certificates signed by a CA tie a public key to the identity of its owner.",
+    "hypothesis": "The binding of a public key to an identity is attested by certificates issued by a certificate authority.",
+    "label": "entailment",
+    "domain": "Security",
+    "claim_id": "SEC_008",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Agile discourages iterative development in favor of a single long phase.",
+    "hypothesis": "Agile development delivers software in short iterations and welcomes changing requirements.",
+    "label": "contradiction",
+    "domain": "Software Engineering",
+    "claim_id": "SE_011",
+    "cluster_id": "SE-PROCESS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Layer 3 routers route by destination IP; layer 2 switches forward by destination MAC.",
+    "hypothesis": "A subnet mask separates the network portion of an IP address from the host portion.",
+    "label": "neutral",
+    "domain": "Networking",
+    "claim_id": "NET_009",
+    "cluster_id": "NET-ADDRESSING",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Adding or removing the top element of a stack takes O(1) time.",
+    "hypothesis": "A min-heap guarantees that its smallest element is stored at the root.",
+    "label": "neutral",
+    "domain": "DSA",
+    "claim_id": "DSA_004",
+    "cluster_id": "DSA-LINEAR",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Scheduler aging boosts the priority of long-waiting processes so they eventually run.",
+    "hypothesis": "To avoid starvation, a scheduler can use aging, increasing waiting processes' priority over time.",
+    "label": "entailment",
+    "domain": "Operating Systems",
+    "claim_id": "OS_006",
+    "cluster_id": "OS-PROCESS-THREAD",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Non-clustered indexes keep indexed keys in a separate structure along with references to the actual rows.",
+    "hypothesis": "A non-clustered index is a separate structure that stores key values together with pointers to the table rows.",
+    "label": "entailment",
+    "domain": "DBMS",
+    "claim_id": "DBMS_005",
+    "cluster_id": "DBMS-KEYS-INDEXES",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Re-running existing tests after modifications to catch newly introduced breakages is regression testing.",
+    "hypothesis": "Regression testing validates only brand-new features and never re-checks existing ones.",
+    "label": "contradiction",
+    "domain": "Software Engineering",
+    "claim_id": "SE_003",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "A counting semaphore maintains a count that allows up to N threads to access a resource concurrently.",
+    "hypothesis": "Kernel mode allows unrestricted access to hardware and privileged instructions, whereas user mode is restricted.",
+    "label": "neutral",
+    "domain": "Operating Systems",
+    "claim_id": "OS_011",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "LEFT JOIN preserves all rows of the left table, pairing them with matching right rows or NULLs.",
+    "hypothesis": "A LEFT OUTER JOIN returns all rows from the left table and matching rows from the right table, with NULLs where there is no match.",
+    "label": "entailment",
+    "domain": "DBMS",
+    "claim_id": "DBMS_010",
+    "cluster_id": "DBMS-SQL-STATEMENTS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "The Internet Protocol is best-effort: packets may be lost, duplicated, or reordered.",
+    "hypothesis": "A MAC address identifies a network interface at the data link layer, while an IP address identifies a host at the network layer.",
+    "label": "neutral",
+    "domain": "Networking",
+    "claim_id": "NET_005",
+    "cluster_id": "NET-TRANSPORT-NETWORK",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "PKI relies on encrypting with a public key and decrypting with a matching private key.",
+    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
+    "label": "entailment",
+    "domain": "Security",
+    "claim_id": "LEG_026",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "A steady stream of short jobs can indefinitely postpone a long process in SJF.",
+    "hypothesis": "Because SJF always prefers the shortest job, long jobs risk starvation.",
+    "label": "entailment",
+    "domain": "Operating Systems",
+    "claim_id": "OS_010",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Using the subnet mask, an address is split into network bits and host bits.",
+    "hypothesis": "A subnet mask marks where the network part of an IP address ends and the host part begins.",
+    "label": "entailment",
+    "domain": "Networking",
+    "claim_id": "NET_009",
+    "cluster_id": "NET-ADDRESSING",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "A subnet mask converts an IP address into the MAC address of the host.",
+    "hypothesis": "A subnet mask separates the network portion of an IP address from the host portion.",
+    "label": "contradiction",
+    "domain": "Networking",
+    "claim_id": "NET_009",
+    "cluster_id": "NET-ADDRESSING",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A certificate authority issues digital certificates that bind a public key to an identity.",
+    "hypothesis": "A digital signature provides integrity and authenticity but does not encrypt the message.",
+    "label": "neutral",
+    "domain": "Security",
+    "claim_id": "SEC_007",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "100% code coverage guarantees that the software contains no bugs.",
+    "hypothesis": "Code coverage measures how much of the code is executed by tests, but high coverage does not guarantee the absence of bugs.",
+    "label": "contradiction",
+    "domain": "Software Engineering",
+    "claim_id": "SE_007",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Abstract classes must be instantiated before their subclasses can be used.",
+    "hypothesis": "An abstract class cannot be instantiated directly.",
+    "label": "contradiction",
+    "domain": "OOP",
+    "claim_id": "OOP_007",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Requiring a secret token the attacker cannot guess in requests prevents CSRF.",
+    "hypothesis": "CSRF tokens work because a malicious site cannot obtain the secret value the server expects.",
+    "label": "entailment",
+    "domain": "Security",
+    "claim_id": "SEC_013",
+    "cluster_id": "SEC-WEB-ATTACKS",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Prepared statements with bound parameters treat input as data, not as SQL, which prevents injection.",
+    "hypothesis": "Anti-CSRF tokens defend against CSRF by requiring a secret value in requests that an attacker's site cannot know.",
+    "label": "neutral",
+    "domain": "Security",
+    "claim_id": "SEC_013",
+    "cluster_id": "SEC-WEB-ATTACKS",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Debugging is done only to show that no defects exist in the software.",
+    "hypothesis": "Testing detects the presence of defects, whereas debugging is the process of locating and fixing their cause.",
+    "label": "contradiction",
+    "domain": "Software Engineering",
+    "claim_id": "SE_005",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "The element that has waited longest in a queue is dequeued next.",
+    "hypothesis": "A min-heap guarantees that its smallest element is stored at the root.",
+    "label": "neutral",
+    "domain": "DSA",
+    "claim_id": "DSA_004",
+    "cluster_id": "DSA-LINEAR",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "DFS may use the call stack through recursion or an explicit stack data structure.",
+    "hypothesis": "Depth-first search can be implemented either recursively or with an explicit stack.",
+    "label": "entailment",
+    "domain": "DSA",
+    "claim_id": "DSA_012",
+    "cluster_id": "DSA-GRAPH-PARADIGM",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Finding and fixing the cause of a defect is debugging, while testing is what exposes defects.",
+    "hypothesis": "Testing reveals that a defect exists; debugging finds the root cause and corrects it.",
+    "label": "entailment",
+    "domain": "Software Engineering",
+    "claim_id": "SE_005",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Objects cannot be created directly from an abstract class; a concrete subclass is needed.",
+    "hypothesis": "Abstract classes must be instantiated before their subclasses can be used.",
+    "label": "contradiction",
+    "domain": "OOP",
+    "claim_id": "OOP_007",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "A static method is associated with the class, not with individual objects.",
+    "hypothesis": "Static methods are called on the class itself and do not need an object instance.",
+    "label": "entailment",
+    "domain": "OOP",
+    "claim_id": "OOP_010",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "To avoid starvation, a scheduler can use aging, increasing waiting processes' priority over time.",
+    "hypothesis": "Aging gradually increases the priority of processes that have been waiting a long time, to prevent starvation.",
+    "label": "entailment",
+    "domain": "Operating Systems",
+    "claim_id": "OS_006",
+    "cluster_id": "OS-PROCESS-THREAD",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Code in kernel mode can execute privileged instructions and access hardware directly; user-mode code cannot.",
+    "hypothesis": "Shortest Job First scheduling can starve long processes if short jobs keep arriving.",
+    "label": "neutral",
+    "domain": "Operating Systems",
+    "claim_id": "OS_010",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Third normal form requires that non-key attributes depend on other non-key attributes.",
+    "hypothesis": "Third normal form requires that non-key attributes depend only on the key and not on other non-key attributes.",
+    "label": "contradiction",
+    "domain": "DBMS",
+    "claim_id": "DBMS_015",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Unlike an interface, an abstract class may contain instance fields along with concrete methods.",
+    "hypothesis": "Composition models a has-a relationship, whereas inheritance models an is-a relationship.",
+    "label": "neutral",
+    "domain": "OOP",
+    "claim_id": "OOP_008",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Thread creation costs less than process creation.",
+    "hypothesis": "Aging gradually increases the priority of processes that have been waiting a long time, to prevent starvation.",
+    "label": "neutral",
+    "domain": "Operating Systems",
+    "claim_id": "OS_006",
+    "cluster_id": "OS-PROCESS-THREAD",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Operations on a balanced BST like an AVL tree cost logarithmic time in the worst case.",
+    "hypothesis": "Insertion into an AVL tree takes O(n) time because the whole tree must be rebalanced.",
+    "label": "contradiction",
+    "domain": "DSA",
+    "claim_id": "DSA_009",
+    "cluster_id": "DSA-ALGO-COMPLEXITY",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Digital signatures verify the authenticity and integrity of a message.",
+    "hypothesis": "Symmetric encryption uses the same key for both encryption and decryption of data.",
+    "label": "neutral",
+    "domain": "Security",
+    "claim_id": "LEG_008",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Starvation means some process never gets its turn even though others proceed.",
+    "hypothesis": "Scheduler aging boosts the priority of long-waiting processes so they eventually run.",
+    "label": "neutral",
+    "domain": "Operating Systems",
+    "claim_id": "OS_006",
+    "cluster_id": "OS-PROCESS-THREAD",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "A MAC address is tied to a network interface at layer 2; an IP address is a layer 3 address.",
+    "hypothesis": "IP addresses are burned into the network card at manufacture and operate at layer 2.",
+    "label": "contradiction",
+    "domain": "Networking",
+    "claim_id": "NET_005",
+    "cluster_id": "NET-TRANSPORT-NETWORK",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Grouping several statements into a transaction means they either all take effect on commit or none do.",
+    "hypothesis": "A transaction treats a set of operations as one unit that can be committed or rolled back as a whole.",
+    "label": "entailment",
+    "domain": "DBMS",
+    "claim_id": "DBMS_014",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "The subnet mask tells you which bits of an IP address identify the network and which identify the host.",
+    "hypothesis": "A subnet mask converts an IP address into the MAC address of the host.",
+    "label": "contradiction",
+    "domain": "Networking",
+    "claim_id": "NET_009",
+    "cluster_id": "NET-ADDRESSING",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Third normal form requires every table to store all attributes in a single wide table.",
+    "hypothesis": "Third normal form requires that non-key attributes depend only on the key and not on other non-key attributes.",
+    "label": "contradiction",
+    "domain": "DBMS",
+    "claim_id": "DBMS_015",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Under Agile, working software is produced in brief iterations while requirements are allowed to change.",
+    "hypothesis": "Agile teams work in short cycles and adapt to changing requirements.",
+    "label": "entailment",
+    "domain": "Software Engineering",
+    "claim_id": "SE_011",
+    "cluster_id": "SE-PROCESS",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "System testing validates the complete, integrated application against its specified requirements.",
+    "hypothesis": "Re-running existing tests after modifications to catch newly introduced breakages is regression testing.",
+    "label": "neutral",
+    "domain": "Software Engineering",
+    "claim_id": "SE_003",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "With a counting semaphore, up to N concurrent accessors are allowed.",
+    "hypothesis": "A counting semaphore maintains a count that allows up to N threads to access a resource concurrently.",
+    "label": "entailment",
+    "domain": "Operating Systems",
+    "claim_id": "OS_008",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "You can write depth-first search recursively, or iteratively by managing your own stack.",
+    "hypothesis": "Either recursion or a manual stack can drive a depth-first traversal.",
+    "label": "entailment",
+    "domain": "DSA",
+    "claim_id": "DSA_012",
+    "cluster_id": "DSA-GRAPH-PARADIGM",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Accessing the k-th element of a singly linked list takes O(k) time because nodes must be traversed from the head.",
+    "hypothesis": "A min-heap keeps its smallest element at the top of the tree.",
+    "label": "neutral",
+    "domain": "DSA",
+    "claim_id": "DSA_004",
+    "cluster_id": "DSA-LINEAR",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Semaphores keep a counter so that at most N threads can use a resource at once.",
+    "hypothesis": "A counting semaphore permits only one thread at a time, exactly like a mutex.",
+    "label": "contradiction",
+    "domain": "Operating Systems",
+    "claim_id": "OS_008",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "In round robin, processes take turns on the CPU, each running for at most one time slice.",
+    "hypothesis": "A counting semaphore initialized to N lets N threads hold the resource simultaneously.",
+    "label": "neutral",
+    "domain": "Operating Systems",
+    "claim_id": "OS_008",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Regression testing re-runs tests after changes to ensure that existing functionality has not broken.",
+    "hypothesis": "Code coverage measures how much of the code is executed by tests, but high coverage does not guarantee the absence of bugs.",
+    "label": "neutral",
+    "domain": "Software Engineering",
+    "claim_id": "SE_007",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "The same secret key encrypts and decrypts data in a symmetric encryption scheme.",
+    "hypothesis": "Symmetric encryption uses the same key for both encryption and decryption of data.",
+    "label": "entailment",
+    "domain": "Security",
+    "claim_id": "LEG_008",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Certificates signed by a CA tie a public key to the identity of its owner.",
+    "hypothesis": "A certificate authority issues digital certificates that bind a public key to an identity.",
+    "label": "entailment",
+    "domain": "Security",
+    "claim_id": "SEC_008",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Scrum assigns ownership of the product backlog and prioritization to the Product Owner.",
+    "hypothesis": "Iterative delivery in small increments with openness to requirement changes characterizes Agile.",
+    "label": "neutral",
+    "domain": "Software Engineering",
+    "claim_id": "SE_011",
+    "cluster_id": "SE-PROCESS",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "TCP retransmits lost packets and reorders them to guarantee correct delivery.",
+    "hypothesis": "TCP guarantees reliable, ordered delivery of data between two hosts.",
+    "label": "entailment",
+    "domain": "Networking",
+    "claim_id": "LEG_001",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "In a min-heap the root always holds the minimum value.",
+    "hypothesis": "A min-heap places no constraint on the root, so the minimum can be at any node.",
+    "label": "contradiction",
+    "domain": "DSA",
+    "claim_id": "DSA_004",
+    "cluster_id": "DSA-LINEAR",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Operations on a balanced BST like an AVL tree cost logarithmic time in the worst case.",
+    "hypothesis": "A balanced binary search tree such as an AVL tree guarantees O(log n) lookup, insertion, and deletion.",
+    "label": "entailment",
+    "domain": "DSA",
+    "claim_id": "DSA_009",
+    "cluster_id": "DSA-ALGO-COMPLEXITY",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A min-heap keeps its smallest element at the top of the tree.",
+    "hypothesis": "In a min-heap the root always holds the minimum value.",
+    "label": "entailment",
+    "domain": "DSA",
+    "claim_id": "DSA_004",
+    "cluster_id": "DSA-LINEAR",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "A table can only have one clustered index since rows can be physically sorted in only one way.",
+    "hypothesis": "A non-clustered index is a separate structure that stores key values together with pointers to the table rows.",
+    "label": "neutral",
+    "domain": "DBMS",
+    "claim_id": "DBMS_005",
+    "cluster_id": "DBMS-KEYS-INDEXES",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Salted hashing means two users with the same password end up with different stored hashes.",
+    "hypothesis": "A certificate authority issues digital certificates that bind a public key to an identity.",
+    "label": "neutral",
+    "domain": "Security",
+    "claim_id": "SEC_008",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "A constructor initializes a newly created object and has no return type.",
+    "hypothesis": "An abstract class cannot be instantiated directly.",
+    "label": "neutral",
+    "domain": "OOP",
+    "claim_id": "OOP_007",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "A materialized view stores its query result physically, so its data can become stale relative to the base tables.",
+    "hypothesis": "Third normal form requires that non-key attributes depend only on the key and not on other non-key attributes.",
+    "label": "neutral",
+    "domain": "DBMS",
+    "claim_id": "DBMS_015",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Hashing converts data into a fixed-size digest that cannot be reversed.",
+    "hypothesis": "Symmetric encryption uses the same key for both encryption and decryption of data.",
+    "label": "neutral",
+    "domain": "Security",
+    "claim_id": "LEG_008",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "In HTTP/2, several requests and responses can be in flight at once on one TCP connection.",
+    "hypothesis": "HTTP/2 runs over UDP instead of TCP.",
+    "label": "contradiction",
+    "domain": "Networking",
+    "claim_id": "NET_015",
+    "cluster_id": "NET-HTTP-WEB",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "TCP ensures that data arrives reliably and in the correct order.",
+    "hypothesis": "TCP guarantees reliable, ordered delivery of data between two hosts.",
+    "label": "entailment",
+    "domain": "Networking",
+    "claim_id": "LEG_001",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Direct instantiation of an abstract class is not allowed.",
+    "hypothesis": "An abstract class cannot be instantiated directly.",
+    "label": "entailment",
+    "domain": "OOP",
+    "claim_id": "OOP_007",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Backlog management and priority decisions belong to the Product Owner in Scrum.",
+    "hypothesis": "Agile development delivers software in short iterations and welcomes changing requirements.",
+    "label": "neutral",
+    "domain": "Software Engineering",
+    "claim_id": "SE_011",
+    "cluster_id": "SE-PROCESS",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "System testing validates the complete, integrated application against its specified requirements.",
+    "hypothesis": "Coverage measures executed code, and it is possible to have high coverage and still have bugs.",
+    "label": "neutral",
+    "domain": "Software Engineering",
+    "claim_id": "SE_007",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "A common approach to encapsulation hides fields behind public accessor methods.",
+    "hypothesis": "An abstract class cannot be instantiated directly.",
+    "label": "neutral",
+    "domain": "OOP",
+    "claim_id": "OOP_007",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "A hash table offers O(1) average-case lookup but O(n) worst-case lookup.",
+    "hypothesis": "Self-balancing BSTs keep their height logarithmic, giving O(log n) lookup, insertion, and deletion.",
+    "label": "neutral",
+    "domain": "DSA",
+    "claim_id": "DSA_009",
+    "cluster_id": "DSA-ALGO-COMPLEXITY",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Inheritance expresses has-a relationships such as a car having an engine.",
+    "hypothesis": "Composition models a has-a relationship, whereas inheritance models an is-a relationship.",
+    "label": "contradiction",
+    "domain": "OOP",
+    "claim_id": "OOP_008",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Waterfall is a linear, phase-by-phase model in which one stage finishes before the next starts.",
+    "hypothesis": "Agile development delivers software in short iterations and welcomes changing requirements.",
+    "label": "neutral",
+    "domain": "Software Engineering",
+    "claim_id": "SE_011",
+    "cluster_id": "SE-PROCESS",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "LEFT JOIN preserves all rows of the left table, pairing them with matching right rows or NULLs.",
+    "hypothesis": "A left outer join returns only the rows that match in both tables.",
+    "label": "contradiction",
+    "domain": "DBMS",
+    "claim_id": "DBMS_010",
+    "cluster_id": "DBMS-SQL-STATEMENTS",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Non-clustered indexes keep indexed keys in a separate structure along with references to the actual rows.",
+    "hypothesis": "A non-clustered index contains the table rows themselves in sorted order.",
+    "label": "contradiction",
+    "domain": "DBMS",
+    "claim_id": "DBMS_005",
+    "cluster_id": "DBMS-KEYS-INDEXES",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "With a counting semaphore, up to N concurrent accessors are allowed.",
+    "hypothesis": "Semaphores keep a counter so that at most N threads can use a resource at once.",
+    "label": "entailment",
+    "domain": "Operating Systems",
+    "claim_id": "OS_008",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "A counting semaphore initialized to N lets N threads hold the resource simultaneously.",
+    "hypothesis": "A counting semaphore permits only one thread at a time, exactly like a mutex.",
+    "label": "contradiction",
+    "domain": "Operating Systems",
+    "claim_id": "OS_008",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "You can invoke a static method without creating an instance of the class.",
+    "hypothesis": "A static method belongs to the class rather than to any particular instance.",
+    "label": "entailment",
+    "domain": "OOP",
+    "claim_id": "OOP_010",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Pure functions are defined by having side effects like writing to a file or database.",
+    "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
+    "label": "contradiction",
+    "domain": "Out-of-scope (legacy)",
+    "claim_id": "LEG_015",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Peeking at the minimum of a min-heap just means reading the root node.",
+    "hypothesis": "A min-heap guarantees that its smallest element is stored at the root.",
+    "label": "entailment",
+    "domain": "DSA",
+    "claim_id": "DSA_004",
+    "cluster_id": "DSA-LINEAR",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Operations on a balanced BST like an AVL tree cost logarithmic time in the worst case.",
+    "hypothesis": "AVL trees give O(1) lookup because they are balanced.",
+    "label": "contradiction",
+    "domain": "DSA",
+    "claim_id": "DSA_009",
+    "cluster_id": "DSA-ALGO-COMPLEXITY",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Signing a message shows it is authentic and unaltered, but the message itself is not encrypted.",
+    "hypothesis": "A signed message can still be read by anyone because a digital signature does not encrypt it.",
+    "label": "entailment",
+    "domain": "Security",
+    "claim_id": "SEC_007",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Digital signatures provide confidentiality but cannot detect modification of the message.",
+    "hypothesis": "A digital signature provides integrity and authenticity but does not encrypt the message.",
+    "label": "contradiction",
+    "domain": "Security",
+    "claim_id": "SEC_007",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A static method belongs to the class rather than to any particular instance.",
+    "hypothesis": "Objects cannot be created directly from an abstract class; a concrete subclass is needed.",
+    "label": "neutral",
+    "domain": "OOP",
+    "claim_id": "OOP_007",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Layer 2 uses interface MAC addresses, and layer 3 uses IP addresses.",
+    "hypothesis": "A MAC address identifies a network interface at the data link layer, while an IP address identifies a host at the network layer.",
+    "label": "entailment",
+    "domain": "Networking",
+    "claim_id": "NET_005",
+    "cluster_id": "NET-TRANSPORT-NETWORK",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A transaction treats a set of operations as one unit that can be committed or rolled back as a whole.",
+    "hypothesis": "Grouping several statements into a transaction means they either all take effect on commit or none do.",
+    "label": "entailment",
+    "domain": "DBMS",
+    "claim_id": "DBMS_014",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "A left outer join returns only the rows that match in both tables.",
+    "hypothesis": "A LEFT OUTER JOIN returns all rows from the left table and matching rows from the right table, with NULLs where there is no match.",
+    "label": "contradiction",
+    "domain": "DBMS",
+    "claim_id": "DBMS_010",
+    "cluster_id": "DBMS-SQL-STATEMENTS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Using parameterized queries stops input from being interpreted as SQL commands.",
+    "hypothesis": "CSRF tokens work because a malicious site cannot obtain the secret value the server expects.",
+    "label": "neutral",
+    "domain": "Security",
+    "claim_id": "SEC_013",
+    "cluster_id": "SEC-WEB-ATTACKS",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Routers use IP addresses to move packets between networks, and switches use MAC addresses to move frames inside a network.",
+    "hypothesis": "Using the subnet mask, an address is split into network bits and host bits.",
+    "label": "neutral",
+    "domain": "Networking",
+    "claim_id": "NET_009",
+    "cluster_id": "NET-ADDRESSING",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "A digital signature provides neither integrity nor authenticity.",
+    "hypothesis": "A digital signature provides integrity and authenticity but does not encrypt the message.",
+    "label": "contradiction",
+    "domain": "Security",
+    "claim_id": "SEC_007",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "The Bellman-Ford algorithm can handle negative edge weights and can detect negative-weight cycles.",
+    "hypothesis": "DFS may use the call stack through recursion or an explicit stack data structure.",
+    "label": "neutral",
+    "domain": "DSA",
+    "claim_id": "DSA_012",
+    "cluster_id": "DSA-GRAPH-PARADIGM",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Instantiating an abstract class directly is the only way to use it.",
+    "hypothesis": "An abstract class cannot be instantiated directly.",
+    "label": "contradiction",
+    "domain": "OOP",
+    "claim_id": "OOP_007",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Reliability is not provided at the IP layer; delivery is best-effort.",
+    "hypothesis": "A MAC address is tied to a network interface at layer 2; an IP address is a layer 3 address.",
+    "label": "neutral",
+    "domain": "Networking",
+    "claim_id": "NET_005",
+    "cluster_id": "NET-TRANSPORT-NETWORK",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Testing reveals that a defect exists; debugging finds the root cause and corrects it.",
+    "hypothesis": "Debugging is the activity of designing test cases, while testing is fixing the cause of defects.",
+    "label": "contradiction",
+    "domain": "Software Engineering",
+    "claim_id": "SE_005",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "A high coverage figure tells you how much code ran during tests, not that the code is bug-free.",
+    "hypothesis": "Code coverage measures how much of the code is executed by tests, but high coverage does not guarantee the absence of bugs.",
+    "label": "entailment",
+    "domain": "Software Engineering",
+    "claim_id": "SE_007",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "By mixing a unique random salt into each password before hashing, equal passwords end up with different digests.",
+    "hypothesis": "A digital signature provides integrity and authenticity but does not encrypt the message.",
+    "label": "neutral",
+    "domain": "Security",
+    "claim_id": "SEC_007",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "A static method is associated with the class, not with individual objects.",
+    "hypothesis": "A static method belongs to the class rather than to any particular instance.",
+    "label": "entailment",
+    "domain": "OOP",
+    "claim_id": "OOP_010",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "AVL trees stay height-balanced, so search, insert, and delete all take O(log n).",
+    "hypothesis": "Self-balancing BSTs keep their height logarithmic, giving O(log n) lookup, insertion, and deletion.",
+    "label": "entailment",
+    "domain": "DSA",
+    "claim_id": "DSA_009",
+    "cluster_id": "DSA-ALGO-COMPLEXITY",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "You can write depth-first search recursively, or iteratively by managing your own stack.",
+    "hypothesis": "Depth-first search can be implemented either recursively or with an explicit stack.",
+    "label": "entailment",
+    "domain": "DSA",
+    "claim_id": "DSA_012",
+    "cluster_id": "DSA-GRAPH-PARADIGM",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A hash function produces a fixed-size output regardless of input size.",
+    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
+    "label": "neutral",
+    "domain": "Security",
+    "claim_id": "LEG_026",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Inheritance expresses 'is-a' and composition expresses 'has-a'.",
+    "hypothesis": "Is-a relationships come from inheritance, and has-a relationships come from composition.",
+    "label": "entailment",
+    "domain": "OOP",
+    "claim_id": "OOP_008",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "LEFT JOIN preserves all rows of the left table, pairing them with matching right rows or NULLs.",
+    "hypothesis": "In a left outer join every left-table row appears in the result, and right-side columns are NULL when no match exists.",
+    "label": "entailment",
+    "domain": "DBMS",
+    "claim_id": "DBMS_010",
+    "cluster_id": "DBMS-SQL-STATEMENTS",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Threads in one process see the same heap and code, while processes are isolated from each other in memory.",
+    "hypothesis": "Aging gradually increases the priority of processes that have been waiting a long time, to prevent starvation.",
+    "label": "neutral",
+    "domain": "Operating Systems",
+    "claim_id": "OS_006",
+    "cluster_id": "OS-PROCESS-THREAD",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Signing a message shows it is authentic and unaltered, but the message itself is not encrypted.",
+    "hypothesis": "A digital signature provides neither integrity nor authenticity.",
+    "label": "contradiction",
+    "domain": "Security",
+    "claim_id": "SEC_007",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "A non-clustered index does not reorder the table; it holds keys plus pointers to the data.",
+    "hypothesis": "A non-clustered index is a separate structure that stores key values together with pointers to the table rows.",
+    "label": "entailment",
+    "domain": "DBMS",
+    "claim_id": "DBMS_005",
+    "cluster_id": "DBMS-KEYS-INDEXES",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A pure function can modify global variables and produce different outputs for the same input.",
+    "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
+    "label": "contradiction",
+    "domain": "Out-of-scope (legacy)",
+    "claim_id": "LEG_015",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "A topological sort orders nodes in a directed acyclic graph based on dependencies.",
+    "hypothesis": "Breadth-first search explores all neighbors of a node before moving to the next level, using a queue.",
+    "label": "neutral",
+    "domain": "DSA",
+    "claim_id": "LEG_013",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "User-mode programs can execute privileged instructions directly.",
+    "hypothesis": "Kernel mode allows unrestricted access to hardware and privileged instructions, whereas user mode is restricted.",
+    "label": "contradiction",
+    "domain": "Operating Systems",
+    "claim_id": "OS_011",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A counting semaphore initialized to N lets N threads hold the resource simultaneously.",
+    "hypothesis": "With a counting semaphore, up to N concurrent accessors are allowed.",
+    "label": "entailment",
+    "domain": "Operating Systems",
+    "claim_id": "OS_008",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "The Product Owner orders and manages the Scrum product backlog.",
+    "hypothesis": "Agile development delivers software in short iterations and welcomes changing requirements.",
+    "label": "neutral",
+    "domain": "Software Engineering",
+    "claim_id": "SE_011",
+    "cluster_id": "SE-PROCESS",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Peeking at the minimum of a min-heap just means reading the root node.",
+    "hypothesis": "A min-heap keeps its smallest element at the top of the tree.",
+    "label": "entailment",
+    "domain": "DSA",
+    "claim_id": "DSA_004",
+    "cluster_id": "DSA-LINEAR",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "The binding of a public key to an identity is attested by certificates issued by a certificate authority.",
+    "hypothesis": "A certificate authority's job is to encrypt traffic between client and server.",
+    "label": "contradiction",
+    "domain": "Security",
+    "claim_id": "SEC_008",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Unlike an interface, an abstract class may contain instance fields along with concrete methods.",
+    "hypothesis": "An abstract class cannot be instantiated directly.",
+    "label": "neutral",
+    "domain": "OOP",
+    "claim_id": "OOP_007",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "In 3NF there are no transitive dependencies of non-key attributes on the primary key.",
+    "hypothesis": "Third normal form requires that non-key attributes depend on other non-key attributes.",
+    "label": "contradiction",
+    "domain": "DBMS",
+    "claim_id": "DBMS_015",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Requiring a secret token the attacker cannot guess in requests prevents CSRF.",
+    "hypothesis": "A per-session unpredictable token that must accompany state-changing requests defeats forged cross-site requests.",
+    "label": "entailment",
+    "domain": "Security",
+    "claim_id": "SEC_013",
+    "cluster_id": "SEC-WEB-ATTACKS",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "A relation in third normal form has non-key attributes that depend directly on the key, not through another non-key attribute.",
+    "hypothesis": "In 3NF there are no transitive dependencies of non-key attributes on the primary key.",
+    "label": "entailment",
+    "domain": "DBMS",
+    "claim_id": "DBMS_015",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Asymmetric encryption uses a public key and a private key pair.",
+    "hypothesis": "Symmetric encryption uses the same key for both encryption and decryption of data.",
+    "label": "neutral",
+    "domain": "Security",
+    "claim_id": "LEG_008",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "AVL trees give O(1) lookup because they are balanced.",
+    "hypothesis": "A balanced binary search tree such as an AVL tree guarantees O(log n) lookup, insertion, and deletion.",
+    "label": "contradiction",
+    "domain": "DSA",
+    "claim_id": "DSA_009",
+    "cluster_id": "DSA-ALGO-COMPLEXITY",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "The output of a pure function changes unpredictably even when given the same input repeatedly.",
+    "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
+    "label": "contradiction",
+    "domain": "Out-of-scope (legacy)",
+    "claim_id": "LEG_015",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Because SJF always prefers the shortest job, long jobs risk starvation.",
+    "hypothesis": "SJF favors the longest job first, so short jobs starve.",
+    "label": "contradiction",
+    "domain": "Operating Systems",
+    "claim_id": "OS_010",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "A digital certificate binds a public key to an identity, verified by a certificate authority.",
+    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
+    "label": "neutral",
+    "domain": "Security",
+    "claim_id": "LEG_026",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "In HTTP/2, several requests and responses can be in flight at once on one TCP connection.",
+    "hypothesis": "HTTP/2 multiplexes multiple requests and responses over a single TCP connection.",
+    "label": "entailment",
+    "domain": "Networking",
+    "claim_id": "NET_015",
+    "cluster_id": "NET-HTTP-WEB",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Rolling back a transaction undoes only its last statement.",
+    "hypothesis": "A database transaction groups multiple operations so they are committed together or rolled back together.",
+    "label": "contradiction",
+    "domain": "DBMS",
+    "claim_id": "DBMS_014",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A counting semaphore allows an unlimited number of threads regardless of its count.",
+    "hypothesis": "A counting semaphore maintains a count that allows up to N threads to access a resource concurrently.",
+    "label": "contradiction",
+    "domain": "Operating Systems",
+    "claim_id": "OS_008",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "TCP never retransmits lost packets, so delivery is not reliable.",
+    "hypothesis": "TCP guarantees reliable, ordered delivery of data between two hosts.",
+    "label": "contradiction",
+    "domain": "Networking",
+    "claim_id": "LEG_001",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Under SJF, a long job may wait forever when shorter jobs continually arrive.",
+    "hypothesis": "Shortest Job First scheduling can starve long processes if short jobs keep arriving.",
+    "label": "entailment",
+    "domain": "Operating Systems",
+    "claim_id": "OS_010",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A steady stream of short jobs can indefinitely postpone a long process in SJF.",
+    "hypothesis": "Shortest Job First guarantees that every process gets served in arrival order.",
+    "label": "contradiction",
+    "domain": "Operating Systems",
+    "claim_id": "OS_010",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Multiple HTTP/2 streams share one TCP connection.",
+    "hypothesis": "In HTTP/2, several requests and responses can be in flight at once on one TCP connection.",
+    "label": "entailment",
+    "domain": "Networking",
+    "claim_id": "NET_015",
+    "cluster_id": "NET-HTTP-WEB",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Testing reveals that a defect exists; debugging finds the root cause and corrects it.",
+    "hypothesis": "Testing both finds and fixes defects, so debugging is unnecessary.",
+    "label": "contradiction",
+    "domain": "Software Engineering",
+    "claim_id": "SE_005",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Raising the priority of a process the longer it waits is called aging, and it is used to prevent starvation.",
+    "hypothesis": "Scheduler aging boosts the priority of long-waiting processes so they eventually run.",
+    "label": "entailment",
+    "domain": "Operating Systems",
+    "claim_id": "OS_006",
+    "cluster_id": "OS-PROCESS-THREAD",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "A transaction treats a set of operations as one unit that can be committed or rolled back as a whole.",
+    "hypothesis": "A database transaction groups multiple operations so they are committed together or rolled back together.",
+    "label": "entailment",
+    "domain": "DBMS",
+    "claim_id": "DBMS_014",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "BFS visits all neighboring nodes at the current depth before going deeper, using a queue data structure.",
+    "hypothesis": "Breadth-first search explores all neighbors of a node before moving to the next level, using a queue.",
+    "label": "entailment",
+    "domain": "DSA",
+    "claim_id": "LEG_013",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "UDP is a connectionless protocol used for fast, low-overhead transmission.",
+    "hypothesis": "TCP guarantees reliable, ordered delivery of data between two hosts.",
+    "label": "neutral",
+    "domain": "Networking",
+    "claim_id": "LEG_001",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Code in kernel mode can execute privileged instructions and access hardware directly; user-mode code cannot.",
+    "hypothesis": "Kernel mode allows unrestricted access to hardware and privileged instructions, whereas user mode is restricted.",
+    "label": "entailment",
+    "domain": "Operating Systems",
+    "claim_id": "OS_011",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "With NAT, many internal hosts can reach the internet through one public IP.",
+    "hypothesis": "The subnet mask tells you which bits of an IP address identify the network and which identify the host.",
+    "label": "neutral",
+    "domain": "Networking",
+    "claim_id": "NET_009",
+    "cluster_id": "NET-ADDRESSING",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Re-running existing tests after modifications to catch newly introduced breakages is regression testing.",
+    "hypothesis": "Regression testing re-runs tests after changes to ensure that existing functionality has not broken.",
+    "label": "entailment",
+    "domain": "Software Engineering",
+    "claim_id": "SE_003",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Testing how separate components cooperate when combined is integration testing.",
+    "hypothesis": "Testing detects the presence of defects, whereas debugging is the process of locating and fixing their cause.",
+    "label": "neutral",
+    "domain": "Software Engineering",
+    "claim_id": "SE_005",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "A counting semaphore permits only one thread at a time, exactly like a mutex.",
+    "hypothesis": "A counting semaphore maintains a count that allows up to N threads to access a resource concurrently.",
+    "label": "contradiction",
+    "domain": "Operating Systems",
+    "claim_id": "OS_008",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Breadth-first search visits nodes in a completely random order with no level-based structure.",
+    "hypothesis": "Breadth-first search explores all neighbors of a node before moving to the next level, using a queue.",
+    "label": "contradiction",
+    "domain": "DSA",
+    "claim_id": "LEG_013",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Re-running existing tests after modifications to catch newly introduced breakages is regression testing.",
+    "hypothesis": "Regression tests check that recent changes did not break previously working features.",
+    "label": "entailment",
+    "domain": "Software Engineering",
+    "claim_id": "SE_003",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "In black-box testing the tester looks at inputs and outputs, whereas white-box testing relies on the code's internals.",
+    "hypothesis": "Regression testing re-runs tests after changes to ensure that existing functionality has not broken.",
+    "label": "neutral",
+    "domain": "Software Engineering",
+    "claim_id": "SE_003",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "A steady stream of short jobs can indefinitely postpone a long process in SJF.",
+    "hypothesis": "A counting semaphore maintains a count that allows up to N threads to access a resource concurrently.",
+    "label": "neutral",
+    "domain": "Operating Systems",
+    "claim_id": "OS_008",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "System tests exercise the whole integrated product to check it meets its requirements.",
+    "hypothesis": "Testing detects the presence of defects, whereas debugging is the process of locating and fixing their cause.",
+    "label": "neutral",
+    "domain": "Software Engineering",
+    "claim_id": "SE_005",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "DFS may use the call stack through recursion or an explicit stack data structure.",
+    "hypothesis": "Depth-first search can only be implemented with a queue.",
+    "label": "contradiction",
+    "domain": "DSA",
+    "claim_id": "DSA_012",
+    "cluster_id": "DSA-GRAPH-PARADIGM",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Agile delivers the entire product in one release at the end of the project.",
+    "hypothesis": "Agile development delivers software in short iterations and welcomes changing requirements.",
+    "label": "contradiction",
+    "domain": "Software Engineering",
+    "claim_id": "SE_011",
+    "cluster_id": "SE-PROCESS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "In symmetric encryption, one shared key is used to both encrypt and decrypt the data.",
+    "hypothesis": "Symmetric encryption uses the same key for both encryption and decryption of data.",
+    "label": "entailment",
+    "domain": "Security",
+    "claim_id": "LEG_008",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "White-box tests are designed from the internal code structure; black-box tests are not.",
+    "hypothesis": "Code coverage measures how much of the code is executed by tests, but high coverage does not guarantee the absence of bugs.",
+    "label": "neutral",
+    "domain": "Software Engineering",
+    "claim_id": "SE_007",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Round-robin scheduling gives each process a fixed time quantum in turn.",
+    "hypothesis": "Kernel mode allows unrestricted access to hardware and privileged instructions, whereas user mode is restricted.",
+    "label": "neutral",
+    "domain": "Operating Systems",
+    "claim_id": "OS_011",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "A static method can only be called through an instance of the class.",
+    "hypothesis": "A static method belongs to the class rather than to any particular instance.",
+    "label": "contradiction",
+    "domain": "OOP",
+    "claim_id": "OOP_010",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A subnet mask is used to translate private IP addresses into public ones.",
+    "hypothesis": "A subnet mask separates the network portion of an IP address from the host portion.",
+    "label": "contradiction",
+    "domain": "Networking",
+    "claim_id": "NET_009",
+    "cluster_id": "NET-ADDRESSING",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Symmetric encryption requires a public key and a private key like asymmetric encryption does.",
+    "hypothesis": "Symmetric encryption uses the same key for both encryption and decryption of data.",
+    "label": "contradiction",
+    "domain": "Security",
+    "claim_id": "LEG_008",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "An object's constructor runs on creation to initialize it, and it has no return type, not even void.",
+    "hypothesis": "A static method belongs to the class rather than to any particular instance.",
+    "label": "neutral",
+    "domain": "OOP",
+    "claim_id": "OOP_010",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "A class that contains another object as a member is using composition, a has-a relationship, whereas subclassing models is-a.",
+    "hypothesis": "Composition models a has-a relationship, whereas inheritance models an is-a relationship.",
+    "label": "entailment",
+    "domain": "OOP",
+    "claim_id": "OOP_008",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A subnet mask splits an IP address into a public half and a private half.",
+    "hypothesis": "A subnet mask separates the network portion of an IP address from the host portion.",
+    "label": "contradiction",
+    "domain": "Networking",
+    "claim_id": "NET_009",
+    "cluster_id": "NET-ADDRESSING",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Inheritance allows a class to reuse fields and methods from a parent class.",
+    "hypothesis": "Polymorphism allows objects of different classes to be treated through a common interface.",
+    "label": "neutral",
+    "domain": "OOP",
+    "claim_id": "LEG_005",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "A high coverage figure tells you how much code ran during tests, not that the code is bug-free.",
+    "hypothesis": "Coverage measures executed code, and it is possible to have high coverage and still have bugs.",
+    "label": "entailment",
+    "domain": "Software Engineering",
+    "claim_id": "SE_007",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "A mutex enforces mutual exclusion over a critical section so only one thread executes it at a time.",
+    "hypothesis": "Kernel mode allows unrestricted access to hardware and privileged instructions, whereas user mode is restricted.",
+    "label": "neutral",
+    "domain": "Operating Systems",
+    "claim_id": "OS_011",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "A mutex enforces mutual exclusion over a critical section so only one thread executes it at a time.",
+    "hypothesis": "A counting semaphore maintains a count that allows up to N threads to access a resource concurrently.",
+    "label": "neutral",
+    "domain": "Operating Systems",
+    "claim_id": "OS_008",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "The defining property of a pure function is deterministic output with zero side effects.",
+    "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
+    "label": "entailment",
+    "domain": "Out-of-scope (legacy)",
+    "claim_id": "LEG_015",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Is-a relationships come from inheritance, and has-a relationships come from composition.",
+    "hypothesis": "Objects cannot be created directly from an abstract class; a concrete subclass is needed.",
+    "label": "neutral",
+    "domain": "OOP",
+    "claim_id": "OOP_007",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "A high coverage figure tells you how much code ran during tests, not that the code is bug-free.",
+    "hypothesis": "Coverage is irrelevant to test suites since it measures nothing about the code.",
+    "label": "contradiction",
+    "domain": "Software Engineering",
+    "claim_id": "SE_007",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "A min-heap places no constraint on the root, so the minimum can be at any node.",
+    "hypothesis": "A min-heap guarantees that its smallest element is stored at the root.",
+    "label": "contradiction",
+    "domain": "DSA",
+    "claim_id": "DSA_004",
+    "cluster_id": "DSA-LINEAR",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A min-heap keeps its smallest element at the top of the tree.",
+    "hypothesis": "Peeking at the minimum of a min-heap just means reading the root node.",
+    "label": "entailment",
+    "domain": "DSA",
+    "claim_id": "DSA_004",
+    "cluster_id": "DSA-LINEAR",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Greedy algorithms commit to locally optimal choices, and for some problems the result is not the global optimum.",
+    "hypothesis": "DFS may use the call stack through recursion or an explicit stack data structure.",
+    "label": "neutral",
+    "domain": "DSA",
+    "claim_id": "DSA_012",
+    "cluster_id": "DSA-GRAPH-PARADIGM",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Digital signatures give integrity and authentication without providing confidentiality.",
+    "hypothesis": "A signed message can still be read by anyone because a digital signature does not encrypt it.",
+    "label": "entailment",
+    "domain": "Security",
+    "claim_id": "SEC_007",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "In PKI, the private key is used to encrypt data and the public key is used to decrypt it, reversing the actual roles.",
+    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
+    "label": "contradiction",
+    "domain": "Security",
+    "claim_id": "LEG_026",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Load balancing sends all incoming traffic to a single server regardless of its current load.",
+    "hypothesis": "Load balancing distributes incoming network traffic across multiple servers to prevent any single server from being overwhelmed.",
+    "label": "contradiction",
+    "domain": "Networking",
+    "claim_id": "LEG_024",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "A min-heap keeps its smallest element at the top of the tree.",
+    "hypothesis": "A min-heap guarantees that its smallest element is stored at the root.",
+    "label": "entailment",
+    "domain": "DSA",
+    "claim_id": "DSA_004",
+    "cluster_id": "DSA-LINEAR",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Dijkstra's algorithm finds the shortest path in a weighted graph using a priority queue.",
+    "hypothesis": "Breadth-first search explores all neighbors of a node before moving to the next level, using a queue.",
+    "label": "neutral",
+    "domain": "DSA",
+    "claim_id": "LEG_013",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "CSRF tokens work because a malicious site cannot obtain the secret value the server expects.",
+    "hypothesis": "Requiring a secret token the attacker cannot guess in requests prevents CSRF.",
+    "label": "entailment",
+    "domain": "Security",
+    "claim_id": "SEC_013",
+    "cluster_id": "SEC-WEB-ATTACKS",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Agile teams work in short cycles and adapt to changing requirements.",
+    "hypothesis": "Agile development delivers software in short iterations and welcomes changing requirements.",
+    "label": "entailment",
+    "domain": "Software Engineering",
+    "claim_id": "SE_011",
+    "cluster_id": "SE-PROCESS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Under SJF, a long job may wait forever when shorter jobs continually arrive.",
+    "hypothesis": "A steady stream of short jobs can indefinitely postpone a long process in SJF.",
+    "label": "entailment",
+    "domain": "Operating Systems",
+    "claim_id": "OS_010",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "An ordinary view holds only the SQL query, and the data is read from the underlying tables when queried.",
+    "hypothesis": "A database transaction groups multiple operations so they are committed together or rolled back together.",
+    "label": "neutral",
+    "domain": "DBMS",
+    "claim_id": "DBMS_014",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Scheduler aging boosts the priority of long-waiting processes so they eventually run.",
+    "hypothesis": "Aging gradually increases the priority of processes that have been waiting a long time, to prevent starvation.",
+    "label": "entailment",
+    "domain": "Operating Systems",
+    "claim_id": "OS_006",
+    "cluster_id": "OS-PROCESS-THREAD",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Either recursion or a manual stack can drive a depth-first traversal.",
+    "hypothesis": "Depth-first search can be implemented either recursively or with an explicit stack.",
+    "label": "entailment",
+    "domain": "DSA",
+    "claim_id": "DSA_012",
+    "cluster_id": "DSA-GRAPH-PARADIGM",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Hash table lookups are constant time on average, though they can degrade to linear time in the worst case.",
+    "hypothesis": "A balanced binary search tree such as an AVL tree guarantees O(log n) lookup, insertion, and deletion.",
+    "label": "neutral",
+    "domain": "DSA",
+    "claim_id": "DSA_009",
+    "cluster_id": "DSA-ALGO-COMPLEXITY",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Digital signatures give integrity and authentication without providing confidentiality.",
+    "hypothesis": "Signing a message shows it is authentic and unaltered, but the message itself is not encrypted.",
+    "label": "entailment",
+    "domain": "Security",
+    "claim_id": "SEC_007",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Layer 2 uses interface MAC addresses, and layer 3 uses IP addresses.",
+    "hypothesis": "IP addresses work at the network layer, whereas MAC addresses belong to the data link layer.",
+    "label": "entailment",
+    "domain": "Networking",
+    "claim_id": "NET_005",
+    "cluster_id": "NET-TRANSPORT-NETWORK",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Objects of different subclasses can respond to the same method call in their own way due to polymorphism.",
+    "hypothesis": "Polymorphism allows objects of different classes to be treated through a common interface.",
+    "label": "entailment",
+    "domain": "OOP",
+    "claim_id": "LEG_005",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "3NF eliminates transitive dependencies among non-key attributes.",
+    "hypothesis": "In 3NF there are no transitive dependencies of non-key attributes on the primary key.",
+    "label": "entailment",
+    "domain": "DBMS",
+    "claim_id": "DBMS_015",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Either recursion or a manual stack can drive a depth-first traversal.",
+    "hypothesis": "Depth-first search can only be implemented with a queue.",
+    "label": "contradiction",
+    "domain": "DSA",
+    "claim_id": "DSA_012",
+    "cluster_id": "DSA-GRAPH-PARADIGM",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "In a left outer join every left-table row appears in the result, and right-side columns are NULL when no match exists.",
+    "hypothesis": "Unmatched left-table rows are kept by a LEFT OUTER JOIN, with NULLs in the right table's columns.",
+    "label": "entailment",
+    "domain": "DBMS",
+    "claim_id": "DBMS_010",
+    "cluster_id": "DBMS-SQL-STATEMENTS",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "In 3NF there are no transitive dependencies of non-key attributes on the primary key.",
+    "hypothesis": "A transaction treats a set of operations as one unit that can be committed or rolled back as a whole.",
+    "label": "neutral",
+    "domain": "DBMS",
+    "claim_id": "DBMS_014",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Coverage measures executed code, and it is possible to have high coverage and still have bugs.",
+    "hypothesis": "Code coverage measures how much of the code is executed by tests, but high coverage does not guarantee the absence of bugs.",
+    "label": "entailment",
+    "domain": "Software Engineering",
+    "claim_id": "SE_007",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Immutability means data cannot be changed once it has been created.",
+    "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
+    "label": "neutral",
+    "domain": "Out-of-scope (legacy)",
+    "claim_id": "LEG_015",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Objects cannot be created directly from an abstract class; a concrete subclass is needed.",
+    "hypothesis": "An abstract class cannot be instantiated directly.",
+    "label": "entailment",
+    "domain": "OOP",
+    "claim_id": "OOP_007",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A LEFT OUTER JOIN drops left-table rows that lack a match on the right.",
+    "hypothesis": "A LEFT OUTER JOIN returns all rows from the left table and matching rows from the right table, with NULLs where there is no match.",
+    "label": "contradiction",
+    "domain": "DBMS",
+    "claim_id": "DBMS_010",
+    "cluster_id": "DBMS-SQL-STATEMENTS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Bellman-Ford supports graphs with negative edges and is able to report negative cycles.",
+    "hypothesis": "Depth-first search can be implemented either recursively or with an explicit stack.",
+    "label": "neutral",
+    "domain": "DSA",
+    "claim_id": "DSA_012",
+    "cluster_id": "DSA-GRAPH-PARADIGM",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "In a CSRF attack, a user's logged-in browser is made to issue a request they did not intend.",
+    "hypothesis": "Requiring a secret token the attacker cannot guess in requests prevents CSRF.",
+    "label": "neutral",
+    "domain": "Security",
+    "claim_id": "SEC_013",
+    "cluster_id": "SEC-WEB-ATTACKS",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Is-a relationships come from inheritance, and has-a relationships come from composition.",
+    "hypothesis": "Inheritance expresses has-a relationships such as a car having an engine.",
+    "label": "contradiction",
+    "domain": "OOP",
+    "claim_id": "OOP_008",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Encapsulation hides internal implementation details behind a public interface.",
+    "hypothesis": "Polymorphism allows objects of different classes to be treated through a common interface.",
+    "label": "neutral",
+    "domain": "OOP",
+    "claim_id": "LEG_005",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "A high coverage figure tells you how much code ran during tests, not that the code is bug-free.",
+    "hypothesis": "Code coverage measures how many bugs have been fixed rather than how much code is executed.",
+    "label": "contradiction",
+    "domain": "Software Engineering",
+    "claim_id": "SE_007",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "CSRF tokens work because a malicious site cannot obtain the secret value the server expects.",
+    "hypothesis": "Anti-CSRF tokens defend against CSRF by requiring a secret value in requests that an attacker's site cannot know.",
+    "label": "entailment",
+    "domain": "Security",
+    "claim_id": "SEC_013",
+    "cluster_id": "SEC-WEB-ATTACKS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Semaphores keep a counter so that at most N threads can use a resource at once.",
+    "hypothesis": "A counting semaphore maintains a count that allows up to N threads to access a resource concurrently.",
+    "label": "entailment",
+    "domain": "Operating Systems",
+    "claim_id": "OS_008",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Re-running existing tests after modifications to catch newly introduced breakages is regression testing.",
+    "hypothesis": "The goal of regression testing is to confirm that old features have been removed.",
+    "label": "contradiction",
+    "domain": "Software Engineering",
+    "claim_id": "SE_003",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Shortest Job First scheduling can starve long processes if short jobs keep arriving.",
+    "hypothesis": "Kernel mode allows unrestricted access to hardware and privileged instructions, whereas user mode is restricted.",
+    "label": "neutral",
+    "domain": "Operating Systems",
+    "claim_id": "OS_011",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Agile requires all requirements to be fixed up front and forbids change during development.",
+    "hypothesis": "Agile development delivers software in short iterations and welcomes changing requirements.",
+    "label": "contradiction",
+    "domain": "Software Engineering",
+    "claim_id": "SE_011",
+    "cluster_id": "SE-PROCESS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Testing both finds and fixes defects, so debugging is unnecessary.",
+    "hypothesis": "Testing detects the presence of defects, whereas debugging is the process of locating and fixing their cause.",
+    "label": "contradiction",
+    "domain": "Software Engineering",
+    "claim_id": "SE_005",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A MAC address operates at the network layer and an IP address at the data link layer.",
+    "hypothesis": "A MAC address identifies a network interface at the data link layer, while an IP address identifies a host at the network layer.",
+    "label": "contradiction",
+    "domain": "Networking",
+    "claim_id": "NET_005",
+    "cluster_id": "NET-TRANSPORT-NETWORK",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Creating a thread is generally cheaper than creating a process.",
+    "hypothesis": "To avoid starvation, a scheduler can use aging, increasing waiting processes' priority over time.",
+    "label": "neutral",
+    "domain": "Operating Systems",
+    "claim_id": "OS_006",
+    "cluster_id": "OS-PROCESS-THREAD",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Symmetric encryption is typically much faster than asymmetric encryption, so it is used for bulk data.",
+    "hypothesis": "A signed message can still be read by anyone because a digital signature does not encrypt it.",
+    "label": "neutral",
+    "domain": "Security",
+    "claim_id": "SEC_007",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Load balancers spread incoming requests across servers to avoid overwhelming any one of them.",
+    "hypothesis": "Load balancing distributes incoming network traffic across multiple servers to prevent any single server from being overwhelmed.",
+    "label": "entailment",
+    "domain": "Networking",
+    "claim_id": "LEG_024",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Operations on a balanced BST like an AVL tree cost logarithmic time in the worst case.",
+    "hypothesis": "AVL trees stay height-balanced, so search, insert, and delete all take O(log n).",
+    "label": "entailment",
+    "domain": "DSA",
+    "claim_id": "DSA_009",
+    "cluster_id": "DSA-ALGO-COMPLEXITY",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "A CA vouches for the link between an identity and a public key by issuing a certificate.",
+    "hypothesis": "Certificates signed by a CA tie a public key to the identity of its owner.",
+    "label": "entailment",
+    "domain": "Security",
+    "claim_id": "SEC_008",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Raising the priority of a process the longer it waits is called aging, and it is used to prevent starvation.",
+    "hypothesis": "Aging lowers the priority of processes the longer they wait.",
+    "label": "contradiction",
+    "domain": "Operating Systems",
+    "claim_id": "OS_006",
+    "cluster_id": "OS-PROCESS-THREAD",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Hashing is a one-way function, so the original input cannot be feasibly recovered from the hash.",
+    "hypothesis": "Digital signatures give integrity and authentication without providing confidentiality.",
+    "label": "neutral",
+    "domain": "Security",
+    "claim_id": "SEC_007",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "With HTTPS, HTTP traffic is protected by TLS, so it is encrypted and the server's identity is verified.",
+    "hypothesis": "HTTP/2 multiplexes multiple requests and responses over a single TCP connection.",
+    "label": "neutral",
+    "domain": "Networking",
+    "claim_id": "NET_015",
+    "cluster_id": "NET-HTTP-WEB",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Context switching between processes costs more than between threads of one process.",
+    "hypothesis": "Aging gradually increases the priority of processes that have been waiting a long time, to prevent starvation.",
+    "label": "neutral",
+    "domain": "Operating Systems",
+    "claim_id": "OS_006",
+    "cluster_id": "OS-PROCESS-THREAD",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "A counting semaphore maintains a count that allows up to N threads to access a resource concurrently.",
+    "hypothesis": "Shortest Job First scheduling can starve long processes if short jobs keep arriving.",
+    "label": "neutral",
+    "domain": "Operating Systems",
+    "claim_id": "OS_010",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Coverage measures executed code, and it is possible to have high coverage and still have bugs.",
+    "hypothesis": "100% code coverage guarantees that the software contains no bugs.",
+    "label": "contradiction",
+    "domain": "Software Engineering",
+    "claim_id": "SE_007",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "A steady stream of short jobs can indefinitely postpone a long process in SJF.",
+    "hypothesis": "Shortest Job First scheduling can starve long processes if short jobs keep arriving.",
+    "label": "entailment",
+    "domain": "Operating Systems",
+    "claim_id": "OS_010",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Public key infrastructure does not require any key pairing between public and private keys.",
+    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
+    "label": "contradiction",
+    "domain": "Security",
+    "claim_id": "LEG_026",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "A non-clustered index does not reorder the table; it holds keys plus pointers to the data.",
+    "hypothesis": "Non-clustered indexes keep indexed keys in a separate structure along with references to the actual rows.",
+    "label": "entailment",
+    "domain": "DBMS",
+    "claim_id": "DBMS_005",
+    "cluster_id": "DBMS-KEYS-INDEXES",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Pushing and popping the top of a stack are constant-time operations.",
+    "hypothesis": "Peeking at the minimum of a min-heap just means reading the root node.",
+    "label": "neutral",
+    "domain": "DSA",
+    "claim_id": "DSA_004",
+    "cluster_id": "DSA-LINEAR",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "A CA vouches for the link between an identity and a public key by issuing a certificate.",
+    "hypothesis": "A certificate authority issues digital certificates that bind a public key to an identity.",
+    "label": "entailment",
+    "domain": "Security",
+    "claim_id": "SEC_008",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "User mode limits what a program can do, while kernel mode gives full access to hardware and privileged instructions.",
+    "hypothesis": "Code in kernel mode can execute privileged instructions and access hardware directly; user-mode code cannot.",
+    "label": "entailment",
+    "domain": "Operating Systems",
+    "claim_id": "OS_011",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Aging is used to detect deadlocks by timing out waiting processes.",
+    "hypothesis": "Aging gradually increases the priority of processes that have been waiting a long time, to prevent starvation.",
+    "label": "contradiction",
+    "domain": "Operating Systems",
+    "claim_id": "OS_006",
+    "cluster_id": "OS-PROCESS-THREAD",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "3NF eliminates transitive dependencies among non-key attributes.",
+    "hypothesis": "A database transaction groups multiple operations so they are committed together or rolled back together.",
+    "label": "neutral",
+    "domain": "DBMS",
+    "claim_id": "DBMS_014",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Only one primary key is allowed per table, whereas several unique constraints may exist.",
+    "hypothesis": "A non-clustered index is a separate structure that stores key values together with pointers to the table rows.",
+    "label": "neutral",
+    "domain": "DBMS",
+    "claim_id": "DBMS_005",
+    "cluster_id": "DBMS-KEYS-INDEXES",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Either recursion or a manual stack can drive a depth-first traversal.",
+    "hypothesis": "You can write depth-first search recursively, or iteratively by managing your own stack.",
+    "label": "entailment",
+    "domain": "DSA",
+    "claim_id": "DSA_012",
+    "cluster_id": "DSA-GRAPH-PARADIGM",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Given the same input, a pure function always yields the same result and causes no side effects.",
+    "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
+    "label": "entailment",
+    "domain": "Out-of-scope (legacy)",
+    "claim_id": "LEG_015",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "TLS underneath HTTPS gives confidentiality and server authentication.",
+    "hypothesis": "HTTP/2 multiplexes multiple requests and responses over a single TCP connection.",
+    "label": "neutral",
+    "domain": "Networking",
+    "claim_id": "NET_015",
+    "cluster_id": "NET-HTTP-WEB",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Because SJF always prefers the shortest job, long jobs risk starvation.",
+    "hypothesis": "Code in kernel mode can execute privileged instructions and access hardware directly; user-mode code cannot.",
+    "label": "neutral",
+    "domain": "Operating Systems",
+    "claim_id": "OS_011",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "A CA vouches for the link between an identity and a public key by issuing a certificate.",
+    "hypothesis": "The binding of a public key to an identity is attested by certificates issued by a certificate authority.",
+    "label": "entailment",
+    "domain": "Security",
+    "claim_id": "SEC_008",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "In a left outer join every left-table row appears in the result, and right-side columns are NULL when no match exists.",
+    "hypothesis": "A LEFT OUTER JOIN returns all rows from the left table and matching rows from the right table, with NULLs where there is no match.",
+    "label": "entailment",
+    "domain": "DBMS",
+    "claim_id": "DBMS_010",
+    "cluster_id": "DBMS-SQL-STATEMENTS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "In black-box testing the tester looks at inputs and outputs, whereas white-box testing relies on the code's internals.",
+    "hypothesis": "Testing detects the presence of defects, whereas debugging is the process of locating and fixing their cause.",
+    "label": "neutral",
+    "domain": "Software Engineering",
+    "claim_id": "SE_005",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "User mode limits what a program can do, while kernel mode gives full access to hardware and privileged instructions.",
+    "hypothesis": "Kernel mode allows unrestricted access to hardware and privileged instructions, whereas user mode is restricted.",
+    "label": "entailment",
+    "domain": "Operating Systems",
+    "claim_id": "OS_011",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Rows without a match in the other table are excluded by an inner join.",
+    "hypothesis": "A LEFT OUTER JOIN returns all rows from the left table and matching rows from the right table, with NULLs where there is no match.",
+    "label": "neutral",
+    "domain": "DBMS",
+    "claim_id": "DBMS_010",
+    "cluster_id": "DBMS-SQL-STATEMENTS",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Symmetric encryption relies on a single key that both parties use for encrypting and decrypting.",
+    "hypothesis": "Symmetric encryption uses the same key for both encryption and decryption of data.",
+    "label": "entailment",
+    "domain": "Security",
+    "claim_id": "LEG_008",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Using TRUNCATE clears every row but the table itself remains.",
+    "hypothesis": "A LEFT OUTER JOIN returns all rows from the left table and matching rows from the right table, with NULLs where there is no match.",
+    "label": "neutral",
+    "domain": "DBMS",
+    "claim_id": "DBMS_010",
+    "cluster_id": "DBMS-SQL-STATEMENTS",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "ACID databases emphasize strong consistency, whereas BASE systems favor availability and eventual consistency.",
+    "hypothesis": "A database transaction groups multiple operations so they are committed together or rolled back together.",
+    "label": "neutral",
+    "domain": "DBMS",
+    "claim_id": "DBMS_014",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "IP addresses work at the network layer, whereas MAC addresses belong to the data link layer.",
+    "hypothesis": "A MAC address is tied to a network interface at layer 2; an IP address is a layer 3 address.",
+    "label": "entailment",
+    "domain": "Networking",
+    "claim_id": "NET_005",
+    "cluster_id": "NET-TRANSPORT-NETWORK",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Abstraction focuses on essential features while hiding unnecessary implementation detail.",
+    "hypothesis": "Polymorphism allows objects of different classes to be treated through a common interface.",
+    "label": "neutral",
+    "domain": "OOP",
+    "claim_id": "LEG_005",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "In a min-heap the root always holds the minimum value.",
+    "hypothesis": "A min-heap guarantees that its smallest element is stored at the root.",
+    "label": "entailment",
+    "domain": "DSA",
+    "claim_id": "DSA_004",
+    "cluster_id": "DSA-LINEAR",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Correctness of Dijkstra's algorithm depends on all edge weights being non-negative.",
+    "hypothesis": "Depth-first search can be implemented either recursively or with an explicit stack.",
+    "label": "neutral",
+    "domain": "DSA",
+    "claim_id": "DSA_012",
+    "cluster_id": "DSA-GRAPH-PARADIGM",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "A class that contains another object as a member is using composition, a has-a relationship, whereas subclassing models is-a.",
+    "hypothesis": "Is-a relationships come from inheritance, and has-a relationships come from composition.",
+    "label": "entailment",
+    "domain": "OOP",
+    "claim_id": "OOP_008",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Agile teams work in short cycles and adapt to changing requirements.",
+    "hypothesis": "Agile requires all requirements to be fixed up front and forbids change during development.",
+    "label": "contradiction",
+    "domain": "Software Engineering",
+    "claim_id": "SE_011",
+    "cluster_id": "SE-PROCESS",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Coverage is irrelevant to test suites since it measures nothing about the code.",
+    "hypothesis": "Code coverage measures how much of the code is executed by tests, but high coverage does not guarantee the absence of bugs.",
+    "label": "contradiction",
+    "domain": "Software Engineering",
+    "claim_id": "SE_007",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "LEFT JOIN returns all rows from the right table and only matching rows from the left.",
+    "hypothesis": "A LEFT OUTER JOIN returns all rows from the left table and matching rows from the right table, with NULLs where there is no match.",
+    "label": "contradiction",
+    "domain": "DBMS",
+    "claim_id": "DBMS_010",
+    "cluster_id": "DBMS-SQL-STATEMENTS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "You can write depth-first search recursively, or iteratively by managing your own stack.",
+    "hypothesis": "Depth-first search can only be implemented with a queue.",
+    "label": "contradiction",
+    "domain": "DSA",
+    "claim_id": "DSA_012",
+    "cluster_id": "DSA-GRAPH-PARADIGM",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "A MAC address is tied to a network interface at layer 2; an IP address is a layer 3 address.",
+    "hypothesis": "Layer 2 uses interface MAC addresses, and layer 3 uses IP addresses.",
+    "label": "entailment",
+    "domain": "Networking",
+    "claim_id": "NET_005",
+    "cluster_id": "NET-TRANSPORT-NETWORK",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "IP addresses uniquely identify devices on a network.",
+    "hypothesis": "TCP guarantees reliable, ordered delivery of data between two hosts.",
+    "label": "neutral",
+    "domain": "Networking",
+    "claim_id": "LEG_001",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "A steady stream of short jobs can indefinitely postpone a long process in SJF.",
+    "hypothesis": "SJF favors the longest job first, so short jobs starve.",
+    "label": "contradiction",
+    "domain": "Operating Systems",
+    "claim_id": "OS_010",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Aging lowers the priority of processes the longer they wait.",
+    "hypothesis": "Aging gradually increases the priority of processes that have been waiting a long time, to prevent starvation.",
+    "label": "contradiction",
+    "domain": "Operating Systems",
+    "claim_id": "OS_006",
+    "cluster_id": "OS-PROCESS-THREAD",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Debugging is the activity of designing test cases, while testing is fixing the cause of defects.",
+    "hypothesis": "Testing detects the presence of defects, whereas debugging is the process of locating and fixing their cause.",
+    "label": "contradiction",
+    "domain": "Software Engineering",
+    "claim_id": "SE_005",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A non-clustered index physically reorders the table rows to match the index key.",
+    "hypothesis": "A non-clustered index is a separate structure that stores key values together with pointers to the table rows.",
+    "label": "contradiction",
+    "domain": "DBMS",
+    "claim_id": "DBMS_005",
+    "cluster_id": "DBMS-KEYS-INDEXES",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Both modes have identical privileges; the distinction is only a naming convention.",
+    "hypothesis": "Kernel mode allows unrestricted access to hardware and privileged instructions, whereas user mode is restricted.",
+    "label": "contradiction",
+    "domain": "Operating Systems",
+    "claim_id": "OS_011",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Verification asks 'are we building the product right?' and validation asks 'are we building the right product?'.",
+    "hypothesis": "Regression testing re-runs tests after changes to ensure that existing functionality has not broken.",
+    "label": "neutral",
+    "domain": "Software Engineering",
+    "claim_id": "SE_003",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "The subnet mask tells you which bits of an IP address identify the network and which identify the host.",
+    "hypothesis": "A subnet mask separates the network portion of an IP address from the host portion.",
+    "label": "entailment",
+    "domain": "Networking",
+    "claim_id": "NET_009",
+    "cluster_id": "NET-ADDRESSING",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Coverage reports the share of code exercised by tests, yet a high percentage still cannot guarantee freedom from defects.",
+    "hypothesis": "Coverage measures executed code, and it is possible to have high coverage and still have bugs.",
+    "label": "entailment",
+    "domain": "Software Engineering",
+    "claim_id": "SE_007",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Depth-first search explores as far as possible along a branch before backtracking, using a stack.",
+    "hypothesis": "Breadth-first search explores all neighbors of a node before moving to the next level, using a queue.",
+    "label": "neutral",
+    "domain": "DSA",
+    "claim_id": "LEG_013",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Because materialized views persist their results, they may lag behind changes in the underlying tables.",
+    "hypothesis": "In 3NF there are no transitive dependencies of non-key attributes on the primary key.",
+    "label": "neutral",
+    "domain": "DBMS",
+    "claim_id": "DBMS_015",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "The subnet mask tells you which bits of an IP address identify the network and which identify the host.",
+    "hypothesis": "Using the subnet mask, an address is split into network bits and host bits.",
+    "label": "entailment",
+    "domain": "Networking",
+    "claim_id": "NET_009",
+    "cluster_id": "NET-ADDRESSING",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Distributing traffic across servers has nothing to do with preventing server overload.",
+    "hypothesis": "Load balancing distributes incoming network traffic across multiple servers to prevent any single server from being overwhelmed.",
+    "label": "contradiction",
+    "domain": "Networking",
+    "claim_id": "LEG_024",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Horizontal scaling adds more servers to handle increased load.",
+    "hypothesis": "Load balancing distributes incoming network traffic across multiple servers to prevent any single server from being overwhelmed.",
+    "label": "neutral",
+    "domain": "Networking",
+    "claim_id": "LEG_024",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Code coverage measures how much of the code is executed by tests, but high coverage does not guarantee the absence of bugs.",
+    "hypothesis": "Tests expose failures; debugging diagnoses and repairs the underlying fault.",
+    "label": "neutral",
+    "domain": "Software Engineering",
+    "claim_id": "SE_005",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Tests expose failures; debugging diagnoses and repairs the underlying fault.",
+    "hypothesis": "Testing reveals that a defect exists; debugging finds the root cause and corrects it.",
+    "label": "entailment",
+    "domain": "Software Engineering",
+    "claim_id": "SE_005",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "In a left outer join every left-table row appears in the result, and right-side columns are NULL when no match exists.",
+    "hypothesis": "A left outer join returns only the rows that match in both tables.",
+    "label": "contradiction",
+    "domain": "DBMS",
+    "claim_id": "DBMS_010",
+    "cluster_id": "DBMS-SQL-STATEMENTS",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "A transaction treats a set of operations as one unit that can be committed or rolled back as a whole.",
+    "hypothesis": "In 3NF there are no transitive dependencies of non-key attributes on the primary key.",
+    "label": "neutral",
+    "domain": "DBMS",
+    "claim_id": "DBMS_015",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Is-a relationships come from inheritance, and has-a relationships come from composition.",
+    "hypothesis": "You can invoke a static method without creating an instance of the class.",
+    "label": "neutral",
+    "domain": "OOP",
+    "claim_id": "OOP_010",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Requiring a secret token the attacker cannot guess in requests prevents CSRF.",
+    "hypothesis": "Anti-CSRF tokens are public values that attackers can read and add to forged requests easily.",
+    "label": "contradiction",
+    "domain": "Security",
+    "claim_id": "SEC_013",
+    "cluster_id": "SEC-WEB-ATTACKS",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "ACID emphasizes strict consistency; BASE trades that for availability and eventual consistency.",
+    "hypothesis": "Third normal form requires that non-key attributes depend only on the key and not on other non-key attributes.",
+    "label": "neutral",
+    "domain": "DBMS",
+    "claim_id": "DBMS_015",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "AVL trees stay height-balanced, so search, insert, and delete all take O(log n).",
+    "hypothesis": "A balanced binary search tree such as an AVL tree guarantees O(log n) lookup, insertion, and deletion.",
+    "label": "entailment",
+    "domain": "DSA",
+    "claim_id": "DSA_009",
+    "cluster_id": "DSA-ALGO-COMPLEXITY",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Testing how separate components cooperate when combined is integration testing.",
+    "hypothesis": "A high coverage figure tells you how much code ran during tests, not that the code is bug-free.",
+    "label": "neutral",
+    "domain": "Software Engineering",
+    "claim_id": "SE_007",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "A content delivery network caches content closer to users to reduce latency.",
+    "hypothesis": "Load balancing distributes incoming network traffic across multiple servers to prevent any single server from being overwhelmed.",
+    "label": "neutral",
+    "domain": "Networking",
+    "claim_id": "LEG_024",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Static methods are called on the class itself and do not need an object instance.",
+    "hypothesis": "A static method belongs to the class rather than to any particular instance.",
+    "label": "entailment",
+    "domain": "OOP",
+    "claim_id": "OOP_010",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "The data rows are not rearranged by a non-clustered index, which is a separate lookup structure pointing to them.",
+    "hypothesis": "A non-clustered index is a separate structure that stores key values together with pointers to the table rows.",
+    "label": "entailment",
+    "domain": "DBMS",
+    "claim_id": "DBMS_005",
+    "cluster_id": "DBMS-KEYS-INDEXES",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Operations in a transaction succeed together or are undone together.",
+    "hypothesis": "Rolling back a transaction undoes only its last statement.",
+    "label": "contradiction",
+    "domain": "DBMS",
+    "claim_id": "DBMS_014",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "MAC addresses are used for routing packets across the internet between different networks.",
+    "hypothesis": "A MAC address identifies a network interface at the data link layer, while an IP address identifies a host at the network layer.",
+    "label": "contradiction",
+    "domain": "Networking",
+    "claim_id": "NET_005",
+    "cluster_id": "NET-TRANSPORT-NETWORK",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A common approach to encapsulation hides fields behind public accessor methods.",
+    "hypothesis": "A static method belongs to the class rather than to any particular instance.",
+    "label": "neutral",
+    "domain": "OOP",
+    "claim_id": "OOP_010",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "A CA issues certificates that bind a password to a user's identity.",
+    "hypothesis": "A certificate authority issues digital certificates that bind a public key to an identity.",
+    "label": "contradiction",
+    "domain": "Security",
+    "claim_id": "SEC_008",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A mutex enforces mutual exclusion over a critical section so only one thread executes it at a time.",
+    "hypothesis": "Shortest Job First scheduling can starve long processes if short jobs keep arriving.",
+    "label": "neutral",
+    "domain": "Operating Systems",
+    "claim_id": "OS_010",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Code in kernel mode can execute privileged instructions and access hardware directly; user-mode code cannot.",
+    "hypothesis": "User mode limits what a program can do, while kernel mode gives full access to hardware and privileged instructions.",
+    "label": "entailment",
+    "domain": "Operating Systems",
+    "claim_id": "OS_011",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "When a server answers with 404, the resource that was requested could not be found.",
+    "hypothesis": "Multiple HTTP/2 streams share one TCP connection.",
+    "label": "neutral",
+    "domain": "Networking",
+    "claim_id": "NET_015",
+    "cluster_id": "NET-HTTP-WEB",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "A common interface allows different object types to be treated uniformly through polymorphism.",
+    "hypothesis": "Polymorphism allows objects of different classes to be treated through a common interface.",
+    "label": "entailment",
+    "domain": "OOP",
+    "claim_id": "LEG_005",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Insertion into an AVL tree takes O(n) time because the whole tree must be rebalanced.",
+    "hypothesis": "A balanced binary search tree such as an AVL tree guarantees O(log n) lookup, insertion, and deletion.",
+    "label": "contradiction",
+    "domain": "DSA",
+    "claim_id": "DSA_009",
+    "cluster_id": "DSA-ALGO-COMPLEXITY",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Static methods are called on the class itself and do not need an object instance.",
+    "hypothesis": "A static method can only be called through an instance of the class.",
+    "label": "contradiction",
+    "domain": "OOP",
+    "claim_id": "OOP_010",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Polymorphism requires every object to have exactly the same implementation of a method.",
+    "hypothesis": "Polymorphism allows objects of different classes to be treated through a common interface.",
+    "label": "contradiction",
+    "domain": "OOP",
+    "claim_id": "LEG_005",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "TCP does not guarantee delivery order since it is a connectionless protocol.",
+    "hypothesis": "TCP guarantees reliable, ordered delivery of data between two hosts.",
+    "label": "contradiction",
+    "domain": "Networking",
+    "claim_id": "LEG_001",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "A minimal TCP header is 20 bytes, and UDP's header is just 8.",
+    "hypothesis": "Layer 2 uses interface MAC addresses, and layer 3 uses IP addresses.",
+    "label": "neutral",
+    "domain": "Networking",
+    "claim_id": "NET_005",
+    "cluster_id": "NET-TRANSPORT-NETWORK",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "HTTP/2 removed multiplexing in favor of strictly sequential request handling.",
+    "hypothesis": "HTTP/2 multiplexes multiple requests and responses over a single TCP connection.",
+    "label": "contradiction",
+    "domain": "Networking",
+    "claim_id": "NET_015",
+    "cluster_id": "NET-HTTP-WEB",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A counting semaphore initialized to N lets N threads hold the resource simultaneously.",
+    "hypothesis": "A counting semaphore maintains a count that allows up to N threads to access a resource concurrently.",
+    "label": "entailment",
+    "domain": "Operating Systems",
+    "claim_id": "OS_008",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Regression tests check that recent changes did not break previously working features.",
+    "hypothesis": "Regression testing is run only once, before the first release, and not after changes.",
+    "label": "contradiction",
+    "domain": "Software Engineering",
+    "claim_id": "SE_003",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Multiple HTTP/2 streams share one TCP connection.",
+    "hypothesis": "HTTP/2 multiplexes multiple requests and responses over a single TCP connection.",
+    "label": "entailment",
+    "domain": "Networking",
+    "claim_id": "NET_015",
+    "cluster_id": "NET-HTTP-WEB",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Only one thread can be inside the critical section guarded by a mutex at any moment.",
+    "hypothesis": "Because SJF always prefers the shortest job, long jobs risk starvation.",
+    "label": "neutral",
+    "domain": "Operating Systems",
+    "claim_id": "OS_010",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "A certificate authority generates and stores everyone's private keys.",
+    "hypothesis": "A certificate authority issues digital certificates that bind a public key to an identity.",
+    "label": "contradiction",
+    "domain": "Security",
+    "claim_id": "SEC_008",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Self-balancing BSTs keep their height logarithmic, giving O(log n) lookup, insertion, and deletion.",
+    "hypothesis": "An AVL tree can degrade to O(n) lookups when keys are inserted in sorted order.",
+    "label": "contradiction",
+    "domain": "DSA",
+    "claim_id": "DSA_009",
+    "cluster_id": "DSA-ALGO-COMPLEXITY",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Objects cannot be created directly from an abstract class; a concrete subclass is needed.",
+    "hypothesis": "A static method belongs to the class rather than to any particular instance.",
+    "label": "neutral",
+    "domain": "OOP",
+    "claim_id": "OOP_010",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Agile teams work in short cycles and adapt to changing requirements.",
+    "hypothesis": "Iterative delivery in small increments with openness to requirement changes characterizes Agile.",
+    "label": "entailment",
+    "domain": "Software Engineering",
+    "claim_id": "SE_011",
+    "cluster_id": "SE-PROCESS",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "A static method is associated with the class, not with individual objects.",
+    "hypothesis": "Static methods always have access to the instance fields of the current object.",
+    "label": "contradiction",
+    "domain": "OOP",
+    "claim_id": "OOP_010",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Regression testing is run only once, before the first release, and not after changes.",
+    "hypothesis": "Regression testing re-runs tests after changes to ensure that existing functionality has not broken.",
+    "label": "contradiction",
+    "domain": "Software Engineering",
+    "claim_id": "SE_003",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A MAC address is tied to a network interface at layer 2; an IP address is a layer 3 address.",
+    "hypothesis": "A MAC address identifies a network interface at the data link layer, while an IP address identifies a host at the network layer.",
+    "label": "entailment",
+    "domain": "Networking",
+    "claim_id": "NET_005",
+    "cluster_id": "NET-TRANSPORT-NETWORK",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "An object's constructor runs on creation to initialize it, and it has no return type, not even void.",
+    "hypothesis": "Composition models a has-a relationship, whereas inheritance models an is-a relationship.",
+    "label": "neutral",
+    "domain": "OOP",
+    "claim_id": "OOP_008",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Regression tests check that recent changes did not break previously working features.",
+    "hypothesis": "After a code change, regression testing confirms old behavior still works.",
+    "label": "entailment",
+    "domain": "Software Engineering",
+    "claim_id": "SE_003",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "CSRF tokens are effective because they encrypt the user's password in each request.",
+    "hypothesis": "Anti-CSRF tokens defend against CSRF by requiring a secret value in requests that an attacker's site cannot know.",
+    "label": "contradiction",
+    "domain": "Security",
+    "claim_id": "SEC_013",
+    "cluster_id": "SEC-WEB-ATTACKS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Is-a relationships come from inheritance, and has-a relationships come from composition.",
+    "hypothesis": "Composition models a has-a relationship, whereas inheritance models an is-a relationship.",
+    "label": "entailment",
+    "domain": "OOP",
+    "claim_id": "OOP_008",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A per-session unpredictable token that must accompany state-changing requests defeats forged cross-site requests.",
+    "hypothesis": "Anti-CSRF tokens defend against CSRF by requiring a secret value in requests that an attacker's site cannot know.",
+    "label": "entailment",
+    "domain": "Security",
+    "claim_id": "SEC_013",
+    "cluster_id": "SEC-WEB-ATTACKS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "The binding of a public key to an identity is attested by certificates issued by a certificate authority.",
+    "hypothesis": "A certificate authority issues digital certificates that bind a public key to an identity.",
+    "label": "entailment",
+    "domain": "Security",
+    "claim_id": "SEC_008",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "After a code change, regression testing confirms old behavior still works.",
+    "hypothesis": "Finding and fixing the cause of a defect is debugging, while testing is what exposes defects.",
+    "label": "neutral",
+    "domain": "Software Engineering",
+    "claim_id": "SE_005",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Polymorphism lets different classes be used interchangeably through a shared interface.",
+    "hypothesis": "Polymorphism allows objects of different classes to be treated through a common interface.",
+    "label": "entailment",
+    "domain": "OOP",
+    "claim_id": "LEG_005",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "A DHCP server dynamically provides hosts with an IP address and related settings such as the gateway.",
+    "hypothesis": "A subnet mask separates the network portion of an IP address from the host portion.",
+    "label": "neutral",
+    "domain": "Networking",
+    "claim_id": "NET_009",
+    "cluster_id": "NET-ADDRESSING",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Verifying means conformance to specs; validating means fitness for the user's real needs.",
+    "hypothesis": "Code coverage measures how much of the code is executed by tests, but high coverage does not guarantee the absence of bugs.",
+    "label": "neutral",
+    "domain": "Software Engineering",
+    "claim_id": "SE_007",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "A reverse proxy forwards client requests to backend servers on their behalf.",
+    "hypothesis": "Load balancing distributes incoming network traffic across multiple servers to prevent any single server from being overwhelmed.",
+    "label": "neutral",
+    "domain": "Networking",
+    "claim_id": "LEG_024",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Re-running existing tests after modifications to catch newly introduced breakages is regression testing.",
+    "hypothesis": "After a code change, regression testing confirms old behavior still works.",
+    "label": "entailment",
+    "domain": "Software Engineering",
+    "claim_id": "SE_003",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "The purpose of integration tests is to confirm that modules work correctly together.",
+    "hypothesis": "Regression testing re-runs tests after changes to ensure that existing functionality has not broken.",
+    "label": "neutral",
+    "domain": "Software Engineering",
+    "claim_id": "SE_003",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "HTTP/2 uses multiplexing so a single connection carries many concurrent streams.",
+    "hypothesis": "In HTTP/2, several requests and responses can be in flight at once on one TCP connection.",
+    "label": "entailment",
+    "domain": "Networking",
+    "claim_id": "NET_015",
+    "cluster_id": "NET-HTTP-WEB",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Signing a message shows it is authentic and unaltered, but the message itself is not encrypted.",
+    "hypothesis": "Digital signatures provide confidentiality but cannot detect modification of the message.",
+    "label": "contradiction",
+    "domain": "Security",
+    "claim_id": "SEC_007",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Deliberately slow password hashing functions such as bcrypt and Argon2 are better for storing passwords than plain fast hashes.",
+    "hypothesis": "A certificate authority issues digital certificates that bind a public key to an identity.",
+    "label": "neutral",
+    "domain": "Security",
+    "claim_id": "SEC_008",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Finding and fixing the cause of a defect is debugging, while testing is what exposes defects.",
+    "hypothesis": "Testing detects the presence of defects, whereas debugging is the process of locating and fixing their cause.",
+    "label": "entailment",
+    "domain": "Software Engineering",
+    "claim_id": "SE_005",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Merge sort has no bad input: it always takes O(n log n) time.",
+    "hypothesis": "Operations on a balanced BST like an AVL tree cost logarithmic time in the worst case.",
+    "label": "neutral",
+    "domain": "DSA",
+    "claim_id": "DSA_009",
+    "cluster_id": "DSA-ALGO-COMPLEXITY",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Symmetric encryption uses a single shared key for both encryption and decryption.",
+    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
+    "label": "neutral",
+    "domain": "Security",
+    "claim_id": "LEG_026",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "The private key signs and the public key verifies in a digital signature scheme.",
+    "hypothesis": "The binding of a public key to an identity is attested by certificates issued by a certificate authority.",
+    "label": "neutral",
+    "domain": "Security",
+    "claim_id": "SEC_008",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Objects cannot be created directly from an abstract class; a concrete subclass is needed.",
+    "hypothesis": "You cannot create an object of an abstract class with new.",
+    "label": "entailment",
+    "domain": "OOP",
+    "claim_id": "OOP_007",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "A public-private key pair is used in PKI, where the public key handles encryption and the private key handles decryption.",
+    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
+    "label": "entailment",
+    "domain": "Security",
+    "claim_id": "LEG_026",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "ARP resolves an IP address to a MAC address on a local network.",
+    "hypothesis": "A subnet mask separates the network portion of an IP address from the host portion.",
+    "label": "neutral",
+    "domain": "Networking",
+    "claim_id": "NET_009",
+    "cluster_id": "NET-ADDRESSING",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "CSRF tricks a victim's authenticated browser into sending an unwanted request to a site where the victim is logged in.",
+    "hypothesis": "Anti-CSRF tokens defend against CSRF by requiring a secret value in requests that an attacker's site cannot know.",
+    "label": "neutral",
+    "domain": "Security",
+    "claim_id": "SEC_013",
+    "cluster_id": "SEC-WEB-ATTACKS",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "TCP behaves exactly like UDP and provides no delivery guarantees.",
+    "hypothesis": "TCP guarantees reliable, ordered delivery of data between two hosts.",
+    "label": "contradiction",
+    "domain": "Networking",
+    "claim_id": "LEG_001",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "DNS translates domain names into IP addresses.",
+    "hypothesis": "TCP guarantees reliable, ordered delivery of data between two hosts.",
+    "label": "neutral",
+    "domain": "Networking",
+    "claim_id": "LEG_001",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Each statement in a transaction commits independently and cannot be rolled back with the others.",
+    "hypothesis": "A database transaction groups multiple operations so they are committed together or rolled back together.",
+    "label": "contradiction",
+    "domain": "DBMS",
+    "claim_id": "DBMS_014",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A min-heap keeps its largest element at the root.",
+    "hypothesis": "A min-heap guarantees that its smallest element is stored at the root.",
+    "label": "contradiction",
+    "domain": "DSA",
+    "claim_id": "DSA_004",
+    "cluster_id": "DSA-LINEAR",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "In Waterfall, requirements, design, implementation, and testing happen in order rather than in repeating cycles.",
+    "hypothesis": "Under Agile, working software is produced in brief iterations while requirements are allowed to change.",
+    "label": "neutral",
+    "domain": "Software Engineering",
+    "claim_id": "SE_011",
+    "cluster_id": "SE-PROCESS",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "In a min-heap the smallest element sits at a leaf and is found only by scanning the leaves.",
+    "hypothesis": "A min-heap guarantees that its smallest element is stored at the root.",
+    "label": "contradiction",
+    "domain": "DSA",
+    "claim_id": "DSA_004",
+    "cluster_id": "DSA-LINEAR",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A TCP connection begins with a three-step handshake between client and server.",
+    "hypothesis": "A MAC address identifies a network interface at the data link layer, while an IP address identifies a host at the network layer.",
+    "label": "neutral",
+    "domain": "Networking",
+    "claim_id": "NET_005",
+    "cluster_id": "NET-TRANSPORT-NETWORK",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Operations in a transaction succeed together or are undone together.",
+    "hypothesis": "A database transaction groups multiple operations so they are committed together or rolled back together.",
+    "label": "entailment",
+    "domain": "DBMS",
+    "claim_id": "DBMS_014",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A digital signature encrypts the message so that only the recipient can read it.",
+    "hypothesis": "A digital signature provides integrity and authenticity but does not encrypt the message.",
+    "label": "contradiction",
+    "domain": "Security",
+    "claim_id": "SEC_007",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A signed message can still be read by anyone because a digital signature does not encrypt it.",
+    "hypothesis": "A digital signature provides integrity and authenticity but does not encrypt the message.",
+    "label": "entailment",
+    "domain": "Security",
+    "claim_id": "SEC_007",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "DROP TABLE removes the table definition along with its data, while DELETE only removes rows and leaves the table in place.",
+    "hypothesis": "A LEFT OUTER JOIN returns all rows from the left table and matching rows from the right table, with NULLs where there is no match.",
+    "label": "neutral",
+    "domain": "DBMS",
+    "claim_id": "DBMS_010",
+    "cluster_id": "DBMS-SQL-STATEMENTS",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Whether the input is sorted, reversed, or random, merge sort needs O(n log n) time.",
+    "hypothesis": "A balanced binary search tree such as an AVL tree guarantees O(log n) lookup, insertion, and deletion.",
+    "label": "neutral",
+    "domain": "DSA",
+    "claim_id": "DSA_009",
+    "cluster_id": "DSA-ALGO-COMPLEXITY",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "SQL injection happens when untrusted input is concatenated into a SQL query so that it is interpreted as SQL code.",
+    "hypothesis": "Anti-CSRF tokens defend against CSRF by requiring a secret value in requests that an attacker's site cannot know.",
+    "label": "neutral",
+    "domain": "Security",
+    "claim_id": "SEC_013",
+    "cluster_id": "SEC-WEB-ATTACKS",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "You cannot create an object of an abstract class with new.",
+    "hypothesis": "An abstract class can be instantiated directly with new.",
+    "label": "contradiction",
+    "domain": "OOP",
+    "claim_id": "OOP_007",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "An abstract class can be instantiated directly with new.",
+    "hypothesis": "An abstract class cannot be instantiated directly.",
+    "label": "contradiction",
+    "domain": "OOP",
+    "claim_id": "OOP_007",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Function composition combines multiple functions to build more complex behavior.",
+    "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
+    "label": "neutral",
+    "domain": "Out-of-scope (legacy)",
+    "claim_id": "LEG_015",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Self-balancing BSTs keep their height logarithmic, giving O(log n) lookup, insertion, and deletion.",
+    "hypothesis": "Operations on a balanced BST like an AVL tree cost logarithmic time in the worst case.",
+    "label": "entailment",
+    "domain": "DSA",
+    "claim_id": "DSA_009",
+    "cluster_id": "DSA-ALGO-COMPLEXITY",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Shortest Job First guarantees that every process gets served in arrival order.",
+    "hypothesis": "Shortest Job First scheduling can starve long processes if short jobs keep arriving.",
+    "label": "contradiction",
+    "domain": "Operating Systems",
+    "claim_id": "OS_010",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "HTTP/2 uses multiplexing so a single connection carries many concurrent streams.",
+    "hypothesis": "HTTP/2 requires a separate TCP connection for every request.",
+    "label": "contradiction",
+    "domain": "Networking",
+    "claim_id": "NET_015",
+    "cluster_id": "NET-HTTP-WEB",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Raising the priority of a process the longer it waits is called aging, and it is used to prevent starvation.",
+    "hypothesis": "Aging is a technique that causes starvation by favoring long-running processes.",
+    "label": "contradiction",
+    "domain": "Operating Systems",
+    "claim_id": "OS_006",
+    "cluster_id": "OS-PROCESS-THREAD",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Anti-CSRF tokens protect against SQL injection, not forged requests.",
+    "hypothesis": "Anti-CSRF tokens defend against CSRF by requiring a secret value in requests that an attacker's site cannot know.",
+    "label": "contradiction",
+    "domain": "Security",
+    "claim_id": "SEC_013",
+    "cluster_id": "SEC-WEB-ATTACKS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Testing reveals that a defect exists; debugging finds the root cause and corrects it.",
+    "hypothesis": "Testing detects the presence of defects, whereas debugging is the process of locating and fixing their cause.",
+    "label": "entailment",
+    "domain": "Software Engineering",
+    "claim_id": "SE_005",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "You use WHERE to restrict rows prior to GROUP BY and HAVING to restrict the groups it produces.",
+    "hypothesis": "A LEFT OUTER JOIN returns all rows from the left table and matching rows from the right table, with NULLs where there is no match.",
+    "label": "neutral",
+    "domain": "DBMS",
+    "claim_id": "DBMS_010",
+    "cluster_id": "DBMS-SQL-STATEMENTS",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "In HTTP/2, several requests and responses can be in flight at once on one TCP connection.",
+    "hypothesis": "Multiple HTTP/2 streams share one TCP connection.",
+    "label": "entailment",
+    "domain": "Networking",
+    "claim_id": "NET_015",
+    "cluster_id": "NET-HTTP-WEB",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Privileged instructions are available in kernel mode but not to ordinary user-mode code.",
+    "hypothesis": "Both modes have identical privileges; the distinction is only a naming convention.",
+    "label": "contradiction",
+    "domain": "Operating Systems",
+    "claim_id": "OS_011",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "A clustered index determines the physical ordering of rows in a table, so a table can have only one.",
+    "hypothesis": "The data rows are not rearranged by a non-clustered index, which is a separate lookup structure pointing to them.",
+    "label": "neutral",
+    "domain": "DBMS",
+    "claim_id": "DBMS_005",
+    "cluster_id": "DBMS-KEYS-INDEXES",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Privileged instructions are available in kernel mode but not to ordinary user-mode code.",
+    "hypothesis": "A counting semaphore maintains a count that allows up to N threads to access a resource concurrently.",
+    "label": "neutral",
+    "domain": "Operating Systems",
+    "claim_id": "OS_008",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Round-robin scheduling gives each process a fixed time quantum in turn.",
+    "hypothesis": "Shortest Job First scheduling can starve long processes if short jobs keep arriving.",
+    "label": "neutral",
+    "domain": "Operating Systems",
+    "claim_id": "OS_010",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Regression testing validates only brand-new features and never re-checks existing ones.",
+    "hypothesis": "Regression testing re-runs tests after changes to ensure that existing functionality has not broken.",
+    "label": "contradiction",
+    "domain": "Software Engineering",
+    "claim_id": "SE_003",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A 404 response indicates the server cannot find what was asked for.",
+    "hypothesis": "HTTP/2 multiplexes multiple requests and responses over a single TCP connection.",
+    "label": "neutral",
+    "domain": "Networking",
+    "claim_id": "NET_015",
+    "cluster_id": "NET-HTTP-WEB",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Public key infrastructure uses the same single key for both encryption and decryption.",
+    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
+    "label": "contradiction",
+    "domain": "Security",
+    "claim_id": "LEG_026",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Preventing a single server from bearing all the traffic is achieved through load balancing across multiple servers.",
+    "hypothesis": "Load balancing distributes incoming network traffic across multiple servers to prevent any single server from being overwhelmed.",
+    "label": "entailment",
+    "domain": "Networking",
+    "claim_id": "LEG_024",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "XSS vulnerabilities allow malicious JavaScript to be executed in the browsers of visitors.",
+    "hypothesis": "Anti-CSRF tokens defend against CSRF by requiring a secret value in requests that an attacker's site cannot know.",
+    "label": "neutral",
+    "domain": "Security",
+    "claim_id": "SEC_013",
+    "cluster_id": "SEC-WEB-ATTACKS",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Dijkstra's algorithm requires non-negative edge weights for its shortest-path results to be correct.",
+    "hypothesis": "Depth-first search can be implemented either recursively or with an explicit stack.",
+    "label": "neutral",
+    "domain": "DSA",
+    "claim_id": "DSA_012",
+    "cluster_id": "DSA-GRAPH-PARADIGM",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Checking against the specification is verification, and checking against what users actually need is validation.",
+    "hypothesis": "Testing detects the presence of defects, whereas debugging is the process of locating and fixing their cause.",
+    "label": "neutral",
+    "domain": "Software Engineering",
+    "claim_id": "SE_005",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "A subnet mask marks where the network part of an IP address ends and the host part begins.",
+    "hypothesis": "A subnet mask is used to translate private IP addresses into public ones.",
+    "label": "contradiction",
+    "domain": "Networking",
+    "claim_id": "NET_009",
+    "cluster_id": "NET-ADDRESSING",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Because SJF always prefers the shortest job, long jobs risk starvation.",
+    "hypothesis": "Shortest Job First scheduling can starve long processes if short jobs keep arriving.",
+    "label": "entailment",
+    "domain": "Operating Systems",
+    "claim_id": "OS_010",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A transaction applies only the first operation and ignores the rest unless they are committed separately.",
+    "hypothesis": "A database transaction groups multiple operations so they are committed together or rolled back together.",
+    "label": "contradiction",
+    "domain": "DBMS",
+    "claim_id": "DBMS_014",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Iterative delivery in small increments with openness to requirement changes characterizes Agile.",
+    "hypothesis": "Agile delivers the entire product in one release at the end of the project.",
+    "label": "contradiction",
+    "domain": "Software Engineering",
+    "claim_id": "SE_011",
+    "cluster_id": "SE-PROCESS",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "A subnet mask marks where the network part of an IP address ends and the host part begins.",
+    "hypothesis": "A subnet mask splits an IP address into a public half and a private half.",
+    "label": "contradiction",
+    "domain": "Networking",
+    "claim_id": "NET_009",
+    "cluster_id": "NET-ADDRESSING",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "3NF eliminates transitive dependencies among non-key attributes.",
+    "hypothesis": "3NF allows transitive dependencies as long as there are no partial dependencies.",
+    "label": "contradiction",
+    "domain": "DBMS",
+    "claim_id": "DBMS_015",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Finding and fixing the cause of a defect is debugging, while testing is what exposes defects.",
+    "hypothesis": "Regression testing re-runs tests after changes to ensure that existing functionality has not broken.",
+    "label": "neutral",
+    "domain": "Software Engineering",
+    "claim_id": "SE_003",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "In PKI, data encrypted with the public key can only be decrypted using the corresponding private key.",
+    "hypothesis": "Public key infrastructure uses a pair of keys, where the public key encrypts data and the private key decrypts it.",
+    "label": "entailment",
+    "domain": "Security",
+    "claim_id": "LEG_026",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Is-a relationships come from inheritance, and has-a relationships come from composition.",
+    "hypothesis": "Inheritance expresses 'is-a' and composition expresses 'has-a'.",
+    "label": "entailment",
+    "domain": "OOP",
+    "claim_id": "OOP_008",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "To avoid starvation, a scheduler can use aging, increasing waiting processes' priority over time.",
+    "hypothesis": "Scheduler aging boosts the priority of long-waiting processes so they eventually run.",
+    "label": "entailment",
+    "domain": "Operating Systems",
+    "claim_id": "OS_006",
+    "cluster_id": "OS-PROCESS-THREAD",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Keeping fields private and providing public getters and setters is a common way to implement encapsulation.",
+    "hypothesis": "A class that contains another object as a member is using composition, a has-a relationship, whereas subclassing models is-a.",
+    "label": "neutral",
+    "domain": "OOP",
+    "claim_id": "OOP_008",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "BASE systems accept eventual consistency to remain available, while ACID databases prioritize strong consistency.",
+    "hypothesis": "Operations in a transaction succeed together or are undone together.",
+    "label": "neutral",
+    "domain": "DBMS",
+    "claim_id": "DBMS_014",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Load balancers have no effect on how traffic is distributed among servers.",
+    "hypothesis": "Load balancing distributes incoming network traffic across multiple servers to prevent any single server from being overwhelmed.",
+    "label": "contradiction",
+    "domain": "Networking",
+    "claim_id": "LEG_024",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "You can invoke a static method without creating an instance of the class.",
+    "hypothesis": "Inheritance expresses 'is-a' and composition expresses 'has-a'.",
+    "label": "neutral",
+    "domain": "OOP",
+    "claim_id": "OOP_008",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Non-clustered indexes keep indexed keys in a separate structure along with references to the actual rows.",
+    "hypothesis": "A non-clustered index does not reorder the table; it holds keys plus pointers to the data.",
+    "label": "entailment",
+    "domain": "DBMS",
+    "claim_id": "DBMS_005",
+    "cluster_id": "DBMS-KEYS-INDEXES",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Pure functions return identical output for identical input and never modify external state.",
+    "hypothesis": "A pure function always produces the same output for the same input and has no side effects.",
+    "label": "entailment",
+    "domain": "Out-of-scope (legacy)",
+    "claim_id": "LEG_015",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Round-robin cycles through ready processes, giving each one a time quantum.",
+    "hypothesis": "Because SJF always prefers the shortest job, long jobs risk starvation.",
+    "label": "neutral",
+    "domain": "Operating Systems",
+    "claim_id": "OS_010",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Quicksort is quadratic in the worst case, which happens when partitions are highly unbalanced.",
+    "hypothesis": "A balanced binary search tree such as an AVL tree guarantees O(log n) lookup, insertion, and deletion.",
+    "label": "neutral",
+    "domain": "DSA",
+    "claim_id": "DSA_009",
+    "cluster_id": "DSA-ALGO-COMPLEXITY",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "You can invoke a static method without creating an instance of the class.",
+    "hypothesis": "Static methods are called on the class itself and do not need an object instance.",
+    "label": "entailment",
+    "domain": "OOP",
+    "claim_id": "OOP_010",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Kernel mode is the restricted mode that application code runs in.",
+    "hypothesis": "Kernel mode allows unrestricted access to hardware and privileged instructions, whereas user mode is restricted.",
+    "label": "contradiction",
+    "domain": "Operating Systems",
+    "claim_id": "OS_011",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Requiring a secret token the attacker cannot guess in requests prevents CSRF.",
+    "hypothesis": "Anti-CSRF tokens protect against SQL injection, not forged requests.",
+    "label": "contradiction",
+    "domain": "Security",
+    "claim_id": "SEC_013",
+    "cluster_id": "SEC-WEB-ATTACKS",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Distributing traffic across multiple servers so no single one is overloaded is the purpose of load balancing.",
+    "hypothesis": "Load balancing distributes incoming network traffic across multiple servers to prevent any single server from being overwhelmed.",
+    "label": "entailment",
+    "domain": "Networking",
+    "claim_id": "LEG_024",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "With a counting semaphore, up to N concurrent accessors are allowed.",
+    "hypothesis": "A counting semaphore initialized to N lets N threads hold the resource simultaneously.",
+    "label": "entailment",
+    "domain": "Operating Systems",
+    "claim_id": "OS_008",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "In 3NF there are no transitive dependencies of non-key attributes on the primary key.",
+    "hypothesis": "Third normal form requires that non-key attributes depend only on the key and not on other non-key attributes.",
+    "label": "entailment",
+    "domain": "DBMS",
+    "claim_id": "DBMS_015",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Composition models a has-a relationship, whereas inheritance models an is-a relationship.",
+    "hypothesis": "A static method belongs to the class rather than to any particular instance.",
+    "label": "neutral",
+    "domain": "OOP",
+    "claim_id": "OOP_010",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "With TCP flow control, the receiver's window size limits how much data the sender may have outstanding.",
+    "hypothesis": "A MAC address identifies a network interface at the data link layer, while an IP address identifies a host at the network layer.",
+    "label": "neutral",
+    "domain": "Networking",
+    "claim_id": "NET_005",
+    "cluster_id": "NET-TRANSPORT-NETWORK",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "A queue-based traversal that explores level by level, visiting neighbors first, describes BFS.",
+    "hypothesis": "Breadth-first search explores all neighbors of a node before moving to the next level, using a queue.",
+    "label": "entailment",
+    "domain": "DSA",
+    "claim_id": "LEG_013",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "A shared session key is negotiated using asymmetric cryptography in TLS, and that key then encrypts the data symmetrically.",
+    "hypothesis": "A CA vouches for the link between an identity and a public key by issuing a certificate.",
+    "label": "neutral",
+    "domain": "Security",
+    "claim_id": "SEC_008",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "DFS may use the call stack through recursion or an explicit stack data structure.",
+    "hypothesis": "Either recursion or a manual stack can drive a depth-first traversal.",
+    "label": "entailment",
+    "domain": "DSA",
+    "claim_id": "DSA_012",
+    "cluster_id": "DSA-GRAPH-PARADIGM",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "User mode limits what a program can do, while kernel mode gives full access to hardware and privileged instructions.",
+    "hypothesis": "Privileged instructions are available in kernel mode but not to ordinary user-mode code.",
+    "label": "entailment",
+    "domain": "Operating Systems",
+    "claim_id": "OS_011",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Is-a relationships come from inheritance, and has-a relationships come from composition.",
+    "hypothesis": "Composition and inheritance both model is-a relationships.",
+    "label": "contradiction",
+    "domain": "OOP",
+    "claim_id": "OOP_008",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Because SJF always prefers the shortest job, long jobs risk starvation.",
+    "hypothesis": "With a counting semaphore, up to N concurrent accessors are allowed.",
+    "label": "neutral",
+    "domain": "Operating Systems",
+    "claim_id": "OS_008",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "A relation in third normal form has non-key attributes that depend directly on the key, not through another non-key attribute.",
+    "hypothesis": "3NF eliminates transitive dependencies among non-key attributes.",
+    "label": "entailment",
+    "domain": "DBMS",
+    "claim_id": "DBMS_015",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Aging is a technique that causes starvation by favoring long-running processes.",
+    "hypothesis": "Aging gradually increases the priority of processes that have been waiting a long time, to prevent starvation.",
+    "label": "contradiction",
+    "domain": "Operating Systems",
+    "claim_id": "OS_006",
+    "cluster_id": "OS-PROCESS-THREAD",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Semaphores keep a counter so that at most N threads can use a resource at once.",
+    "hypothesis": "User mode limits what a program can do, while kernel mode gives full access to hardware and privileged instructions.",
+    "label": "neutral",
+    "domain": "Operating Systems",
+    "claim_id": "OS_011",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Composition models an is-a relationship and inheritance models a has-a relationship.",
+    "hypothesis": "Composition models a has-a relationship, whereas inheritance models an is-a relationship.",
+    "label": "contradiction",
+    "domain": "OOP",
+    "claim_id": "OOP_008",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "The TLS handshake relies on asymmetric cryptography to set up a key, and the application data is encrypted symmetrically.",
+    "hypothesis": "A digital signature provides integrity and authenticity but does not encrypt the message.",
+    "label": "neutral",
+    "domain": "Security",
+    "claim_id": "SEC_007",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "A materialized view keeps a stored copy of its query result which can fall out of date.",
+    "hypothesis": "A database transaction groups multiple operations so they are committed together or rolled back together.",
+    "label": "neutral",
+    "domain": "DBMS",
+    "claim_id": "DBMS_014",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "You cannot create an object of an abstract class with new.",
+    "hypothesis": "An abstract class cannot be instantiated directly.",
+    "label": "entailment",
+    "domain": "OOP",
+    "claim_id": "OOP_007",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Each process gets the CPU for a fixed time slice in rotation under round-robin.",
+    "hypothesis": "A counting semaphore maintains a count that allows up to N threads to access a resource concurrently.",
+    "label": "neutral",
+    "domain": "Operating Systems",
+    "claim_id": "OS_008",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Digital signatures give integrity and authentication without providing confidentiality.",
+    "hypothesis": "A digital signature provides integrity and authenticity but does not encrypt the message.",
+    "label": "entailment",
+    "domain": "Security",
+    "claim_id": "SEC_007",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "SJF can never starve any process because every job eventually becomes the shortest.",
+    "hypothesis": "Shortest Job First scheduling can starve long processes if short jobs keep arriving.",
+    "label": "contradiction",
+    "domain": "Operating Systems",
+    "claim_id": "OS_010",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Static methods are called on the class itself and do not need an object instance.",
+    "hypothesis": "A static method is associated with the class, not with individual objects.",
+    "label": "entailment",
+    "domain": "OOP",
+    "claim_id": "OOP_010",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "An explicit stack cannot be used for DFS; only recursion can.",
+    "hypothesis": "Depth-first search can be implemented either recursively or with an explicit stack.",
+    "label": "contradiction",
+    "domain": "DSA",
+    "claim_id": "DSA_012",
+    "cluster_id": "DSA-GRAPH-PARADIGM",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A transaction treats a set of operations as one unit that can be committed or rolled back as a whole.",
+    "hypothesis": "Operations in a transaction succeed together or are undone together.",
+    "label": "entailment",
+    "domain": "DBMS",
+    "claim_id": "DBMS_014",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "In a left outer join every left-table row appears in the result, and right-side columns are NULL when no match exists.",
+    "hypothesis": "LEFT JOIN preserves all rows of the left table, pairing them with matching right rows or NULLs.",
+    "label": "entailment",
+    "domain": "DBMS",
+    "claim_id": "DBMS_010",
+    "cluster_id": "DBMS-SQL-STATEMENTS",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Reliable, ordered delivery between hosts is a core guarantee of TCP.",
+    "hypothesis": "TCP guarantees reliable, ordered delivery of data between two hosts.",
+    "label": "entailment",
+    "domain": "Networking",
+    "claim_id": "LEG_001",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "DFS is impossible to implement iteratively because it fundamentally depends on recursion.",
+    "hypothesis": "Depth-first search can be implemented either recursively or with an explicit stack.",
+    "label": "contradiction",
+    "domain": "DSA",
+    "claim_id": "DSA_012",
+    "cluster_id": "DSA-GRAPH-PARADIGM",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "UDP has a fixed 8-byte header, whereas a TCP header is at least 20 bytes.",
+    "hypothesis": "A MAC address identifies a network interface at the data link layer, while an IP address identifies a host at the network layer.",
+    "label": "neutral",
+    "domain": "Networking",
+    "claim_id": "NET_005",
+    "cluster_id": "NET-TRANSPORT-NETWORK",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "CSRF tokens work because a malicious site cannot obtain the secret value the server expects.",
+    "hypothesis": "Anti-CSRF tokens are public values that attackers can read and add to forged requests easily.",
+    "label": "contradiction",
+    "domain": "Security",
+    "claim_id": "SEC_013",
+    "cluster_id": "SEC-WEB-ATTACKS",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Unmatched left-table rows are kept by a LEFT OUTER JOIN, with NULLs in the right table's columns.",
+    "hypothesis": "A LEFT OUTER JOIN returns all rows from the left table and matching rows from the right table, with NULLs where there is no match.",
+    "label": "entailment",
+    "domain": "DBMS",
+    "claim_id": "DBMS_010",
+    "cluster_id": "DBMS-SQL-STATEMENTS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Static methods are called on the class itself and do not need an object instance.",
+    "hypothesis": "Each object has its own copy of a static method.",
+    "label": "contradiction",
+    "domain": "OOP",
+    "claim_id": "OOP_010",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Raising the priority of a process the longer it waits is called aging, and it is used to prevent starvation.",
+    "hypothesis": "Aging gradually increases the priority of processes that have been waiting a long time, to prevent starvation.",
+    "label": "entailment",
+    "domain": "Operating Systems",
+    "claim_id": "OS_006",
+    "cluster_id": "OS-PROCESS-THREAD",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "The counter in a semaphore has no effect on how many threads may proceed.",
+    "hypothesis": "A counting semaphore maintains a count that allows up to N threads to access a resource concurrently.",
+    "label": "contradiction",
+    "domain": "Operating Systems",
+    "claim_id": "OS_008",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Symmetric encryption always uses two different keys, one for encryption and one for decryption.",
+    "hypothesis": "Symmetric encryption uses the same key for both encryption and decryption of data.",
+    "label": "contradiction",
+    "domain": "Security",
+    "claim_id": "LEG_008",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "To avoid starvation, a scheduler can use aging, increasing waiting processes' priority over time.",
+    "hypothesis": "Aging is a technique that causes starvation by favoring long-running processes.",
+    "label": "contradiction",
+    "domain": "Operating Systems",
+    "claim_id": "OS_006",
+    "cluster_id": "OS-PROCESS-THREAD",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "BFS explores as deep as possible along one path before backtracking, just like DFS.",
+    "hypothesis": "Breadth-first search explores all neighbors of a node before moving to the next level, using a queue.",
+    "label": "contradiction",
+    "domain": "DSA",
+    "claim_id": "LEG_013",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Peeking at the minimum of a min-heap just means reading the root node.",
+    "hypothesis": "A min-heap keeps its largest element at the root.",
+    "label": "contradiction",
+    "domain": "DSA",
+    "claim_id": "DSA_004",
+    "cluster_id": "DSA-LINEAR",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Greedy algorithms make the locally optimal choice at each step and do not always yield a globally optimal solution.",
+    "hypothesis": "Depth-first search can be implemented either recursively or with an explicit stack.",
+    "label": "neutral",
+    "domain": "DSA",
+    "claim_id": "DSA_012",
+    "cluster_id": "DSA-GRAPH-PARADIGM",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "3NF eliminates transitive dependencies among non-key attributes.",
+    "hypothesis": "Third normal form requires that non-key attributes depend on other non-key attributes.",
+    "label": "contradiction",
+    "domain": "DBMS",
+    "claim_id": "DBMS_015",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "A non-clustered index contains the table rows themselves in sorted order.",
+    "hypothesis": "A non-clustered index is a separate structure that stores key values together with pointers to the table rows.",
+    "label": "contradiction",
+    "domain": "DBMS",
+    "claim_id": "DBMS_005",
+    "cluster_id": "DBMS-KEYS-INDEXES",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "3NF eliminates transitive dependencies among non-key attributes.",
+    "hypothesis": "Third normal form requires that non-key attributes depend only on the key and not on other non-key attributes.",
+    "label": "entailment",
+    "domain": "DBMS",
+    "claim_id": "DBMS_015",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A counting semaphore initialized to N lets N threads hold the resource simultaneously.",
+    "hypothesis": "A counting semaphore allows an unlimited number of threads regardless of its count.",
+    "label": "contradiction",
+    "domain": "Operating Systems",
+    "claim_id": "OS_008",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Different classes cannot share a common interface, so polymorphism does not apply to them.",
+    "hypothesis": "Polymorphism allows objects of different classes to be treated through a common interface.",
+    "label": "contradiction",
+    "domain": "OOP",
+    "claim_id": "LEG_005",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Objects cannot be created directly from an abstract class; a concrete subclass is needed.",
+    "hypothesis": "Direct instantiation of an abstract class is not allowed.",
+    "label": "entailment",
+    "domain": "OOP",
+    "claim_id": "OOP_007",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "A CA vouches for the link between an identity and a public key by issuing a certificate.",
+    "hypothesis": "A CA issues certificates that bind a password to a user's identity.",
+    "label": "contradiction",
+    "domain": "Security",
+    "claim_id": "SEC_008",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Requiring a secret token the attacker cannot guess in requests prevents CSRF.",
+    "hypothesis": "Anti-CSRF tokens defend against CSRF by requiring a secret value in requests that an attacker's site cannot know.",
+    "label": "entailment",
+    "domain": "Security",
+    "claim_id": "SEC_013",
+    "cluster_id": "SEC-WEB-ATTACKS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "TRUNCATE wipes all rows from a table at once and the table definition stays.",
+    "hypothesis": "In a left outer join every left-table row appears in the result, and right-side columns are NULL when no match exists.",
+    "label": "neutral",
+    "domain": "DBMS",
+    "claim_id": "DBMS_010",
+    "cluster_id": "DBMS-SQL-STATEMENTS",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Tests expose failures; debugging diagnoses and repairs the underlying fault.",
+    "hypothesis": "Code coverage measures how much of the code is executed by tests, but high coverage does not guarantee the absence of bugs.",
+    "label": "neutral",
+    "domain": "Software Engineering",
+    "claim_id": "SE_007",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "A certificate authority's job is to encrypt traffic between client and server.",
+    "hypothesis": "A certificate authority issues digital certificates that bind a public key to an identity.",
+    "label": "contradiction",
+    "domain": "Security",
+    "claim_id": "SEC_008",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "You cannot create an object of an abstract class with new.",
+    "hypothesis": "Direct instantiation of an abstract class is not allowed.",
+    "label": "entailment",
+    "domain": "OOP",
+    "claim_id": "OOP_007",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Iterative delivery in small increments with openness to requirement changes characterizes Agile.",
+    "hypothesis": "Agile development delivers software in short iterations and welcomes changing requirements.",
+    "label": "entailment",
+    "domain": "Software Engineering",
+    "claim_id": "SE_011",
+    "cluster_id": "SE-PROCESS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "IP addresses work at the network layer, whereas MAC addresses belong to the data link layer.",
+    "hypothesis": "A MAC address operates at the network layer and an IP address at the data link layer.",
+    "label": "contradiction",
+    "domain": "Networking",
+    "claim_id": "NET_005",
+    "cluster_id": "NET-TRANSPORT-NETWORK",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Grouping several statements into a transaction means they either all take effect on commit or none do.",
+    "hypothesis": "A database transaction groups multiple operations so they are committed together or rolled back together.",
+    "label": "entailment",
+    "domain": "DBMS",
+    "claim_id": "DBMS_014",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "The result of an inner join is limited to row combinations that satisfy the join condition on both sides.",
+    "hypothesis": "Unmatched left-table rows are kept by a LEFT OUTER JOIN, with NULLs in the right table's columns.",
+    "label": "neutral",
+    "domain": "DBMS",
+    "claim_id": "DBMS_010",
+    "cluster_id": "DBMS-SQL-STATEMENTS",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "BFS uses a queue to ensure nodes are explored level by level, neighbors before deeper nodes.",
+    "hypothesis": "Breadth-first search explores all neighbors of a node before moving to the next level, using a queue.",
+    "label": "entailment",
+    "domain": "DSA",
+    "claim_id": "LEG_013",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "Signing a message shows it is authentic and unaltered, but the message itself is not encrypted.",
+    "hypothesis": "A digital signature provides integrity and authenticity but does not encrypt the message.",
+    "label": "entailment",
+    "domain": "Security",
+    "claim_id": "SEC_007",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Multiple HTTP/2 streams share one TCP connection.",
+    "hypothesis": "HTTP/2 runs over UDP instead of TCP.",
+    "label": "contradiction",
+    "domain": "Networking",
+    "claim_id": "NET_015",
+    "cluster_id": "NET-HTTP-WEB",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Under SJF, a long job may wait forever when shorter jobs continually arrive.",
+    "hypothesis": "Because SJF always prefers the shortest job, long jobs risk starvation.",
+    "label": "entailment",
+    "domain": "Operating Systems",
+    "claim_id": "OS_010",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Hashing is a one-way function, so the original input cannot be feasibly recovered from the hash.",
+    "hypothesis": "A certificate authority issues digital certificates that bind a public key to an identity.",
+    "label": "neutral",
+    "domain": "Security",
+    "claim_id": "SEC_008",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Agile teams work in short cycles and adapt to changing requirements.",
+    "hypothesis": "Under Agile, working software is produced in brief iterations while requirements are allowed to change.",
+    "label": "entailment",
+    "domain": "Software Engineering",
+    "claim_id": "SE_011",
+    "cluster_id": "SE-PROCESS",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Referential integrity between two tables is enforced through a foreign key that points to a key in the other table.",
+    "hypothesis": "A non-clustered index is a separate structure that stores key values together with pointers to the table rows.",
+    "label": "neutral",
+    "domain": "DBMS",
+    "claim_id": "DBMS_005",
+    "cluster_id": "DBMS-KEYS-INDEXES",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "HTTP/2 uses multiplexing so a single connection carries many concurrent streams.",
+    "hypothesis": "HTTP/2 multiplexes multiple requests and responses over a single TCP connection.",
+    "label": "entailment",
+    "domain": "Networking",
+    "claim_id": "NET_015",
+    "cluster_id": "NET-HTTP-WEB",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "An ordinary view holds only the SQL query, and the data is read from the underlying tables when queried.",
+    "hypothesis": "Third normal form requires that non-key attributes depend only on the key and not on other non-key attributes.",
+    "label": "neutral",
+    "domain": "DBMS",
+    "claim_id": "DBMS_015",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Queue operations obey a first-come, first-served discipline.",
+    "hypothesis": "A min-heap guarantees that its smallest element is stored at the root.",
+    "label": "neutral",
+    "domain": "DSA",
+    "claim_id": "DSA_004",
+    "cluster_id": "DSA-LINEAR",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Coverage reports the share of code exercised by tests, yet a high percentage still cannot guarantee freedom from defects.",
+    "hypothesis": "Code coverage measures how much of the code is executed by tests, but high coverage does not guarantee the absence of bugs.",
+    "label": "entailment",
+    "domain": "Software Engineering",
+    "claim_id": "SE_007",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Non-clustered indexes store no pointers and cannot locate rows.",
+    "hypothesis": "A non-clustered index is a separate structure that stores key values together with pointers to the table rows.",
+    "label": "contradiction",
+    "domain": "DBMS",
+    "claim_id": "DBMS_005",
+    "cluster_id": "DBMS-KEYS-INDEXES",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A subnet mask marks where the network part of an IP address ends and the host part begins.",
+    "hypothesis": "Using the subnet mask, an address is split into network bits and host bits.",
+    "label": "entailment",
+    "domain": "Networking",
+    "claim_id": "NET_009",
+    "cluster_id": "NET-ADDRESSING",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "Depth-first search can only be implemented with a queue.",
+    "hypothesis": "Depth-first search can be implemented either recursively or with an explicit stack.",
+    "label": "contradiction",
+    "domain": "DSA",
+    "claim_id": "DSA_012",
+    "cluster_id": "DSA-GRAPH-PARADIGM",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A subnet mask marks where the network part of an IP address ends and the host part begins.",
+    "hypothesis": "A subnet mask separates the network portion of an IP address from the host portion.",
+    "label": "entailment",
+    "domain": "Networking",
+    "claim_id": "NET_009",
+    "cluster_id": "NET-ADDRESSING",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Composition and inheritance both model is-a relationships.",
+    "hypothesis": "Composition models a has-a relationship, whereas inheritance models an is-a relationship.",
+    "label": "contradiction",
+    "domain": "OOP",
+    "claim_id": "OOP_008",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "DNS resolves domain names to IP addresses.",
+    "hypothesis": "A subnet mask separates the network portion of an IP address from the host portion.",
+    "label": "neutral",
+    "domain": "Networking",
+    "claim_id": "NET_009",
+    "cluster_id": "NET-ADDRESSING",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "A transaction treats a set of operations as one unit that can be committed or rolled back as a whole.",
+    "hypothesis": "Rolling back a transaction undoes only its last statement.",
+    "label": "contradiction",
+    "domain": "DBMS",
+    "claim_id": "DBMS_014",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Static methods always have access to the instance fields of the current object.",
+    "hypothesis": "A static method belongs to the class rather than to any particular instance.",
+    "label": "contradiction",
+    "domain": "OOP",
+    "claim_id": "OOP_010",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "A database transaction groups multiple operations so they are committed together or rolled back together.",
+    "hypothesis": "Third normal form requires that non-key attributes depend only on the key and not on other non-key attributes.",
+    "label": "neutral",
+    "domain": "DBMS",
+    "claim_id": "DBMS_015",
+    "cluster_id": "DBMS-CONCEPTS",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Repeating the same PUT request has the same effect as sending it once, but repeating a POST may create additional resources.",
+    "hypothesis": "Multiple HTTP/2 streams share one TCP connection.",
+    "label": "neutral",
+    "domain": "Networking",
+    "claim_id": "NET_015",
+    "cluster_id": "NET-HTTP-WEB",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Tests expose failures; debugging diagnoses and repairs the underlying fault.",
+    "hypothesis": "Debugging is done only to show that no defects exist in the software.",
+    "label": "contradiction",
+    "domain": "Software Engineering",
+    "claim_id": "SE_005",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Regression tests check that recent changes did not break previously working features.",
+    "hypothesis": "Regression testing re-runs tests after changes to ensure that existing functionality has not broken.",
+    "label": "entailment",
+    "domain": "Software Engineering",
+    "claim_id": "SE_003",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Signatures are produced by the private key and checked with the public key.",
+    "hypothesis": "A digital signature provides integrity and authenticity but does not encrypt the message.",
+    "label": "neutral",
+    "domain": "Security",
+    "claim_id": "SEC_007",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "To get the k-th node of a singly linked list you must walk the pointers from the head.",
+    "hypothesis": "A min-heap guarantees that its smallest element is stored at the root.",
+    "label": "neutral",
+    "domain": "DSA",
+    "claim_id": "DSA_004",
+    "cluster_id": "DSA-LINEAR",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "A high coverage figure tells you how much code ran during tests, not that the code is bug-free.",
+    "hypothesis": "Coverage reports the share of code exercised by tests, yet a high percentage still cannot guarantee freedom from defects.",
+    "label": "entailment",
+    "domain": "Software Engineering",
+    "claim_id": "SE_007",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "The data rows are not rearranged by a non-clustered index, which is a separate lookup structure pointing to them.",
+    "hypothesis": "A non-clustered index contains the table rows themselves in sorted order.",
+    "label": "contradiction",
+    "domain": "DBMS",
+    "claim_id": "DBMS_005",
+    "cluster_id": "DBMS-KEYS-INDEXES",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Abstract classes may define instance variables and method bodies; interfaces may not have instance variables.",
+    "hypothesis": "A static method is associated with the class, not with individual objects.",
+    "label": "neutral",
+    "domain": "OOP",
+    "claim_id": "OOP_010",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "Under Agile, working software is produced in brief iterations while requirements are allowed to change.",
+    "hypothesis": "Agile development delivers software in short iterations and welcomes changing requirements.",
+    "label": "entailment",
+    "domain": "Software Engineering",
+    "claim_id": "SE_011",
+    "cluster_id": "SE-PROCESS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Breadth-first search always uses a stack instead of a queue to explore nodes.",
+    "hypothesis": "Breadth-first search explores all neighbors of a node before moving to the next level, using a queue.",
+    "label": "contradiction",
+    "domain": "DSA",
+    "claim_id": "LEG_013",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "A class that contains another object as a member is using composition, a has-a relationship, whereas subclassing models is-a.",
+    "hypothesis": "Composition and inheritance both model is-a relationships.",
+    "label": "contradiction",
+    "domain": "OOP",
+    "claim_id": "OOP_008",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Code coverage measures how many bugs have been fixed rather than how much code is executed.",
+    "hypothesis": "Code coverage measures how much of the code is executed by tests, but high coverage does not guarantee the absence of bugs.",
+    "label": "contradiction",
+    "domain": "Software Engineering",
+    "claim_id": "SE_007",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Polymorphism means each object must be handled with completely separate, unrelated code paths.",
+    "hypothesis": "Polymorphism allows objects of different classes to be treated through a common interface.",
+    "label": "contradiction",
+    "domain": "OOP",
+    "claim_id": "LEG_005",
+    "cluster_id": "LEGACY",
+    "pair_type": "legacy"
+  },
+  {
+    "premise": "IP addresses are burned into the network card at manufacture and operate at layer 2.",
+    "hypothesis": "A MAC address identifies a network interface at the data link layer, while an IP address identifies a host at the network layer.",
+    "label": "contradiction",
+    "domain": "Networking",
+    "claim_id": "NET_005",
+    "cluster_id": "NET-TRANSPORT-NETWORK",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Self-balancing BSTs keep their height logarithmic, giving O(log n) lookup, insertion, and deletion.",
+    "hypothesis": "A balanced binary search tree such as an AVL tree guarantees O(log n) lookup, insertion, and deletion.",
+    "label": "entailment",
+    "domain": "DSA",
+    "claim_id": "DSA_009",
+    "cluster_id": "DSA-ALGO-COMPLEXITY",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Anti-CSRF tokens are public values that attackers can read and add to forged requests easily.",
+    "hypothesis": "Anti-CSRF tokens defend against CSRF by requiring a secret value in requests that an attacker's site cannot know.",
+    "label": "contradiction",
+    "domain": "Security",
+    "claim_id": "SEC_013",
+    "cluster_id": "SEC-WEB-ATTACKS",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "The data rows are not rearranged by a non-clustered index, which is a separate lookup structure pointing to them.",
+    "hypothesis": "Non-clustered indexes keep indexed keys in a separate structure along with references to the actual rows.",
+    "label": "entailment",
+    "domain": "DBMS",
+    "claim_id": "DBMS_005",
+    "cluster_id": "DBMS-KEYS-INDEXES",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "IP addresses work at the network layer, whereas MAC addresses belong to the data link layer.",
+    "hypothesis": "MAC addresses are used for routing packets across the internet between different networks.",
+    "label": "contradiction",
+    "domain": "Networking",
+    "claim_id": "NET_005",
+    "cluster_id": "NET-TRANSPORT-NETWORK",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "LEFT JOIN preserves all rows of the left table, pairing them with matching right rows or NULLs.",
+    "hypothesis": "A LEFT OUTER JOIN drops left-table rows that lack a match on the right.",
+    "label": "contradiction",
+    "domain": "DBMS",
+    "claim_id": "DBMS_010",
+    "cluster_id": "DBMS-SQL-STATEMENTS",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "The Waterfall model proceeds through sequential phases, and each phase generally completes before the next begins.",
+    "hypothesis": "Agile development delivers software in short iterations and welcomes changing requirements.",
+    "label": "neutral",
+    "domain": "Software Engineering",
+    "claim_id": "SE_011",
+    "cluster_id": "SE-PROCESS",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "A common approach to encapsulation hides fields behind public accessor methods.",
+    "hypothesis": "Composition models a has-a relationship, whereas inheritance models an is-a relationship.",
+    "label": "neutral",
+    "domain": "OOP",
+    "claim_id": "OOP_008",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Iterative delivery in small increments with openness to requirement changes characterizes Agile.",
+    "hypothesis": "Agile discourages iterative development in favor of a single long phase.",
+    "label": "contradiction",
+    "domain": "Software Engineering",
+    "claim_id": "SE_011",
+    "cluster_id": "SE-PROCESS",
+    "pair_type": "para_to_false"
+  },
+  {
+    "premise": "Signing a message shows it is authentic and unaltered, but the message itself is not encrypted.",
+    "hypothesis": "A certificate authority issues digital certificates that bind a public key to an identity.",
+    "label": "neutral",
+    "domain": "Security",
+    "claim_id": "SEC_008",
+    "cluster_id": "SEC-CRYPTO",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Every row in a table is identified by its primary key, which must be unique and non-null.",
+    "hypothesis": "The data rows are not rearranged by a non-clustered index, which is a separate lookup structure pointing to them.",
+    "label": "neutral",
+    "domain": "DBMS",
+    "claim_id": "DBMS_005",
+    "cluster_id": "DBMS-KEYS-INDEXES",
+    "pair_type": "sibling_to_para"
+  },
+  {
+    "premise": "After a code change, regression testing confirms old behavior still works.",
+    "hypothesis": "Regression testing re-runs tests after changes to ensure that existing functionality has not broken.",
+    "label": "entailment",
+    "domain": "Software Engineering",
+    "claim_id": "SE_003",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Deadlock can occur only when mutual exclusion, hold-and-wait, no preemption, and circular wait are all present.",
+    "hypothesis": "Aging gradually increases the priority of processes that have been waiting a long time, to prevent starvation.",
+    "label": "neutral",
+    "domain": "Operating Systems",
+    "claim_id": "OS_006",
+    "cluster_id": "OS-PROCESS-THREAD",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "Using the subnet mask, an address is split into network bits and host bits.",
+    "hypothesis": "A subnet mask separates the network portion of an IP address from the host portion.",
+    "label": "entailment",
+    "domain": "Networking",
+    "claim_id": "NET_009",
+    "cluster_id": "NET-ADDRESSING",
+    "pair_type": "primary"
+  },
+  {
+    "premise": "Testing reveals that a defect exists; debugging finds the root cause and corrects it.",
+    "hypothesis": "Tests expose failures; debugging diagnoses and repairs the underlying fault.",
+    "label": "entailment",
+    "domain": "Software Engineering",
+    "claim_id": "SE_005",
+    "cluster_id": "SE-TESTING",
+    "pair_type": "para_to_para"
+  },
+  {
+    "premise": "A class that contains another object as a member is using composition, a has-a relationship, whereas subclassing models is-a.",
+    "hypothesis": "An abstract class cannot be instantiated directly.",
+    "label": "neutral",
+    "domain": "OOP",
+    "claim_id": "OOP_007",
+    "cluster_id": "OOP-CLASS-DESIGN",
+    "pair_type": "sibling_to_claim"
+  },
+  {
+    "premise": "SJF favors the longest job first, so short jobs starve.",
+    "hypothesis": "Shortest Job First scheduling can starve long processes if short jobs keep arriving.",
+    "label": "contradiction",
+    "domain": "Operating Systems",
+    "claim_id": "OS_010",
+    "cluster_id": "OS-SYNC-SCHED",
+    "pair_type": "primary"
+  }
+]

@@ -1,0 +1,73 @@
+{
+  "legacy_seed_claims": 31,
+  "new_seed_claims": 107,
+  "legacy_examples": 280,
+  "new_examples_before_cleaning": 1926,
+  "total_examples": 2206,
+  "train": 1711,
+  "test": 495,
+  "split_mode": "claim",
+  "labels": {
+    "entailment": 736,
+    "contradiction": 735,
+    "neutral": 735
+  },
+  "domains": {
+    "DSA": 306,
+    "Networking": 316,
+    "DBMS": 306,
+    "Operating Systems": 306,
+    "OOP": 306,
+    "Security": 324,
+    "Out-of-scope (legacy)": 27,
+    "Software Engineering": 315
+  },
+  "domain_label_counts": {
+    "DSA": {
+      "entailment": 102,
+      "contradiction": 102,
+      "neutral": 102
+    },
+    "Networking": {
+      "entailment": 106,
+      "contradiction": 105,
+      "neutral": 105
+    },
+    "DBMS": {
+      "entailment": 102,
+      "contradiction": 102,
+      "neutral": 102
+    },
+    "Operating Systems": {
+      "entailment": 102,
+      "contradiction": 102,
+      "neutral": 102
+    },
+    "OOP": {
+      "entailment": 102,
+      "contradiction": 102,
+      "neutral": 102
+    },
+    "Security": {
+      "entailment": 108,
+      "contradiction": 108,
+      "neutral": 108
+    },
+    "Out-of-scope (legacy)": {
+      "entailment": 9,
+      "contradiction": 9,
+      "neutral": 9
+    },
+    "Software Engineering": {
+      "entailment": 105,
+      "contradiction": 105,
+      "neutral": 105
+    }
+  },
+  "dropped_by_filters": {},
+  "legacy_label_counts": {
+    "entailment": 94,
+    "contradiction": 93,
+    "neutral": 93
+  }
+}

@@ -12,6 +12,9 @@ import HistoryDetail from './pages/HistoryDetail'
 import Roadmap from './pages/Roadmap'
 import Profile from './pages/Profile'
 import Stats from './pages/Stats'
+import InterviewSetup from './pages/InterviewSetup'
+import InterviewSession from './pages/InterviewSession'
+import InterviewReport from './pages/InterviewReport'
 import Login from './pages/Login'
 import Register from './pages/Register'
 
@@ -34,7 +37,10 @@ function App() {
                 <Route path="/roadmap" element={<Roadmap />} />
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/stats" element={<Stats />} />
+                <Route path="/interview" element={<InterviewSetup />} />
               </Route>
+              <Route path="/interview/:sessionId" element={<InterviewSession />} />
+              <Route path="/interview/:sessionId/report" element={<InterviewReport />} />
             </Route>
           </Routes>
         </BrowserRouter>

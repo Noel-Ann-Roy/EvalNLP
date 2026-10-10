@@ -8,3 +8,17 @@ __pycache__/
 .vscode/
 
 models/evalnlp_nli_finetuned/
+static/prompt_images/_calibration/
+
+code.py
+check_confusion_matrix.py
+check_test_performance.py
+check_test_performance2.py
+compare_base_finetuned.py
+inspect_dataset_types.py
+inspect_entailment_errors.py
+scripts/prompt_calibrate.py
+app/prompt_image/
+static/
+models/hf_cache
+models/evalnlp_nli_finetuned_v2_backup

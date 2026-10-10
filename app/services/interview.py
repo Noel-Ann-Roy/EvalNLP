@@ -11,7 +11,10 @@ from app.nlp.scoring_compare import score_compare_answer
 from app.sandbox.executor import run_code_against_tests
 from app.services.skill_graph import compute_skill_graph
 
-ALLOWED_FLAG_TYPES = {"tab_switch", "fullscreen_exit", "paste_attempt", "window_blur"}
+ALLOWED_FLAG_TYPES = {
+    "tab_switch", "fullscreen_exit", "paste_attempt", "window_blur",
+    "no_face", "multiple_faces", "looking_away", "phone_detected",
+}
 
 
 def start_interview(user_id: int, num_questions: int, domain: str | None, time_limit_seconds: int | None, db: Session) -> InterviewSession:

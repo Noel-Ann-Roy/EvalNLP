@@ -463,3 +463,34 @@ export interface Badge {
 export function getActivityBadges() {
   return request<{ badges: Badge[] }>('/activity/badges')
 }
+
+export function submitFlag(sessionId: number, flag_type: string) {
+  return request<{ total_flags: number }>(`/interview/${sessionId}/flag`, {
+    method: 'POST',
+    body: JSON.stringify({ flag_type }),
+  })
+}
+
+export interface QuestionResultItem {
+  question_title: string
+  question_type: string
+  domain: string
+  score: number
+}
+
+export interface InterviewReportFull {
+  session_id: number
+  status: string
+  questions_attempted: number
+  average_score: number
+  domain_breakdown: Record<string, number>
+  weak_concepts: string[]
+  duration_seconds: number | null
+  question_results: QuestionResultItem[]
+  flag_counts: Record<string, number>
+  total_flags: number
+}
+
+export function getInterviewReportFull(sessionId: number) {
+  return request<InterviewReportFull>(`/interview/${sessionId}/report`)
+}
