@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import {
@@ -28,6 +29,10 @@ export default function QuestionDetail() {
     if (!id) return
     getQuestion(Number(id))
       .then((q) => {
+        if (q.question_type === 'prompt_image') {
+          navigate(`/questions/${id}/prompt`, { replace: true })
+          return
+        }
         if (q.question_type === 'coding') {
           navigate(`/questions/${id}/code`, { replace: true })
           return

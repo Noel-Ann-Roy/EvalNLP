@@ -3,15 +3,21 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
 from app.core.database import Base, engine
-from app.models import user, question, evaluation, follow_up, interview_session  # noqa: F401
+from app.models import user, question, evaluation, follow_up, interview_session, prompt_attempt  # noqa: F401
 from app.routers import (
-    questions, evaluate, submit_code, auth, skill_graph, knowledge_gaps, roadmap,
+    questions, evaluate, submit_code, auth, skill_graph, knowledge_gaps, roadmap,prompt_questions,
     follow_up as follow_up_router, history, recommend, interview, activity,
 )
 
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title=settings.app_name, version="0.1.0")
+
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+STATIC_DIR = Path(__file__).resolve().parents[1] / "static"
+STATIC_DIR.mkdir(exist_ok=True)
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 app.add_middleware(
     CORSMiddleware,
@@ -33,6 +39,7 @@ app.include_router(history.router)
 app.include_router(recommend.router)
 app.include_router(interview.router)
 app.include_router(activity.router)
+app.include_router(prompt_questions.router)
 
 
 @app.get("/")

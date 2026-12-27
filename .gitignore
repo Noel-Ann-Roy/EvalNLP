@@ -22,3 +22,6 @@ app/prompt_image/
 static/
 models/hf_cache
 models/evalnlp_nli_finetuned_v2_backup
+static/prompt_images/attempts/
+static/prompt_images/_calibration/
+digest*.txt

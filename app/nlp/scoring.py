@@ -106,30 +106,18 @@ def score_answer(answer_text: str, rubric: list[dict]) -> dict:
     }
 
 def _generate_feedback(concept_results: list[dict]) -> list[str]:
-    """Template-based feedback - no LLM generation, to avoid hallucination."""
     feedback = []
 
     for result in concept_results:
         concept = result["concept"]
 
         if result["status"] == "entailed":
-            feedback.append(
-                f"✔ Correctly addressed: {concept}"
-            )
-
+            feedback.append(f"✔ Correctly addressed: {concept}")
         elif result["status"] == "contradicted":
-            feedback.append(
-                f"✘ Contradicted / factually incorrect on: {concept}"
-            )
-
+            feedback.append(f"✘ Contradicted / factually incorrect on: {concept}")
         elif result["status"] == "omitted":
-            feedback.append(
-                f"— Missing: {concept} (not mentioned in your answer)"
-            )
-
-        else:  # neutral
-            feedback.append(
-                f"? Unclear / insufficient detail on: {concept}"
-            )
+            feedback.append(f"— Missing: {concept} (not mentioned in your answer)")
+        else:
+            feedback.append(f"? Unclear / insufficient detail on: {concept}")
 
     return feedback

@@ -17,6 +17,7 @@ import InterviewSession from './pages/InterviewSession'
 import InterviewReport from './pages/InterviewReport'
 import Login from './pages/Login'
 import Register from './pages/Register'
+import PromptChallenge from './pages/PromptChallenge'
 
 function App() {
   return (
@@ -32,6 +33,7 @@ function App() {
                 <Route path="/questions" element={<Questions />} />
                 <Route path="/questions/:id" element={<QuestionDetail />} />
                 <Route path="/questions/:id/code" element={<CodingQuestion />} />
+                <Route path="/questions/:id/prompt" element={<PromptChallenge />} />
                 <Route path="/history" element={<History />} />
                 <Route path="/history/:id" element={<HistoryDetail />} />
                 <Route path="/roadmap" element={<Roadmap />} />

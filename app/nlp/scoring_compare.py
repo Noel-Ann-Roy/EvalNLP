@@ -155,7 +155,6 @@ def score_compare_answer(answer_text: str, rubric: list[dict]) -> dict:
         "feedback": feedback,
     }
 
-
 def _generate_feedback(concept_results: list[dict], has_contrast_language: bool) -> list[str]:
     feedback = []
     for result in concept_results:

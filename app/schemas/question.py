@@ -16,7 +16,7 @@ class TestCaseItem(BaseModel):
 
 class QuestionCreate(BaseModel):
     title: str
-    question_type: str  # "definition" | "compare" | "coding"
+    question_type: str 
     prompt_text: str
     domain: str
     rubric: Optional[List[ConceptRubricItem]] = None
@@ -25,7 +25,7 @@ class QuestionCreate(BaseModel):
     @field_validator("question_type")
     @classmethod
     def validate_question_type(cls, v):
-        allowed = {"definition", "compare", "coding"}
+        allowed = {"definition", "compare", "coding", "prompt_image"}
         if v not in allowed:
             raise ValueError(f"question_type must be one of {sorted(allowed)}, got '{v}'")
         return v
@@ -53,6 +53,7 @@ class QuestionOut(BaseModel):
     domain: str
     rubric: Optional[List[Dict[str, Any]]] = None
     test_cases: Optional[List[Dict[str, Any]]] = None
+    reference_image: Optional[str] = None
 
     class Config:
         from_attributes = True

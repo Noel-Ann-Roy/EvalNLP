@@ -192,11 +192,11 @@ export interface TestCaseItem {
 export interface Question {
   id: number
   title: string
-  question_type: 'definition' | 'compare' | 'coding'
   prompt_text: string
   domain: string
   rubric: ConceptRubricItem[] | null
   test_cases: TestCaseItem[] | null
+  question_type: 'definition' | 'compare' | 'coding' | 'prompt_image'
 }
 
 export function getQuestions() {
@@ -493,4 +493,49 @@ export interface InterviewReportFull {
 
 export function getInterviewReportFull(sessionId: number) {
   return request<InterviewReportFull>(`/interview/${sessionId}/report`)
+}
+
+// --- Prompt challenge ---
+
+export interface PromptAttempt {
+  id: number
+  attempt_number: number
+  prompt_text: string
+  status: 'pending' | 'done' | 'failed'
+  image_url: string | null
+  match_percent: number | null
+  error: string | null
+}
+
+export interface PromptState {
+  question_id: number
+  title: string
+  prompt_text: string
+  reference_image: string | null
+  max_attempts: number
+  attempts_used: number
+  attempts_remaining: number
+  best_match: number | null
+  attempts: PromptAttempt[]
+}
+
+// The backend returns image paths like "/static/prompt_images/..." - prefix them with the API origin.
+export function assetUrl(path: string | null | undefined): string | null {
+  if (!path) return null
+  return path.startsWith('http') ? path : `${API_BASE_URL}${path}`
+}
+
+export function getPromptState(questionId: number) {
+  return request<PromptState>(`/prompt-questions/${questionId}/state`)
+}
+
+export function createPromptAttempt(questionId: number, prompt_text: string) {
+  return request<PromptAttempt>(`/prompt-questions/${questionId}/attempts`, {
+    method: 'POST',
+    body: JSON.stringify({ prompt_text }),
+  })
+}
+
+export function getPromptAttempt(attemptId: number) {
+  return request<PromptAttempt>(`/prompt-questions/attempts/${attemptId}`)
 }

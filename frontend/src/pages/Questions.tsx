@@ -1,3 +1,4 @@
+
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getQuestions, type Question } from '../lib/api'
@@ -6,12 +7,14 @@ const typeLabels: Record<string, string> = {
   definition: 'Definition',
   compare: 'Compare',
   coding: 'Coding',
+  prompt_image: 'Prompt Generation',
 }
 
 const typeColors: Record<string, string> = {
   definition: 'text-accent bg-accent/10',
   compare: 'text-signal-neutral bg-signal-neutral/10',
   coding: 'text-signal-verified bg-signal-verified/10',
+  prompt_image: 'text-signal-contradicted bg-signal-contradicted/10',
 }
 
 export default function Questions() {
@@ -81,6 +84,7 @@ export default function Questions() {
           <option value="definition" className="bg-paper dark:bg-ink text-ink dark:text-paper">Definition</option>
           <option value="compare" className="bg-paper dark:bg-ink text-ink dark:text-paper">Compare</option>
           <option value="coding" className="bg-paper dark:bg-ink text-ink dark:text-paper">Coding</option>
+          <option value="prompt_image" className="bg-paper dark:bg-ink text-ink dark:text-paper">Prompt Generation</option>
         </select>
       </div>
 

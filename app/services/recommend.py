@@ -20,7 +20,7 @@ def recommend_question(user_id: int, db: Session) -> dict | None:
         db.query(Evaluation).filter(Evaluation.user_id == user_id, Evaluation.score >= 0.9).all()
     }
 
-    query = db.query(Question)
+    query = db.query(Question).filter(Question.question_type != "prompt_image")
     if weakest_domain:
         query = query.filter(Question.domain == weakest_domain)
 
@@ -33,7 +33,7 @@ def recommend_question(user_id: int, db: Session) -> dict | None:
         reason = f"You've mastered all attempted questions in {weakest_domain} - reviewing again" if weakest_domain else reason
 
     if not candidates:
-        candidates = db.query(Question).all()
+        candidates = db.query(Question).filter(Question.question_type != "prompt_image").all()
         reason = "No questions available in your weakest domain - showing a general question"
 
     if not candidates:

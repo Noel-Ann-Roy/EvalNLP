@@ -18,7 +18,7 @@ ALLOWED_FLAG_TYPES = {
 
 
 def start_interview(user_id: int, num_questions: int, domain: str | None, time_limit_seconds: int | None, db: Session) -> InterviewSession:
-    query = db.query(Question)
+    query = db.query(Question).filter(Question.question_type != "prompt_image")
     if domain:
         query = query.filter(Question.domain == domain)
     else:

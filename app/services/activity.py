@@ -103,15 +103,6 @@ def compute_badges(user_id: int, db: Session) -> list[dict]:
     unique_by_type: dict[str, set[int]] = defaultdict(set)
     high_score_by_type: dict[str, set[int]] = defaultdict(set)
 
-    # question_type isn't stored directly on Evaluation, so we derive it from
-    # whether concept_results/submitted_code is present - coding evaluations
-    # never have concept_results, NLP ones always do (even if empty list would
-    # be unusual, but None means coding).
-    for ev in evaluations:
-        is_coding = ev.submitted_code is not None
-        q_type = "coding" if is_coding else None  # definition/compare distinguished below if needed
-
-    # Simpler and more accurate: join with Question to get real question_type.
     from app.models.question import Question
     rows = (
         db.query(Evaluation, Question.question_type)

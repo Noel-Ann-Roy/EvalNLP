@@ -1,11 +1,13 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-
+from app.models.evaluation import Evaluation
+from app.models.follow_up import FollowUpAttempt
+from app.models.interview_session import InterviewSession
+from app.models.prompt_attempt import PromptAttempt
 from app.core.database import get_db
 from app.core.security import hash_password, verify_password, create_access_token
 from app.core.dependencies import get_current_user
 from app.models.user import User
-from app.models.evaluation import Evaluation
 from app.schemas.auth import (
     UserRegister, UserLogin, UserOut, Token,
     ChangePasswordRequest, ChangeEmailRequest, UpdateProfileRequest, DeleteAccountRequest,
@@ -105,11 +107,13 @@ def delete_account(
     if not verify_password(payload.current_password, current_user.hashed_password):
         raise HTTPException(status_code=401, detail="Current password is incorrect")
 
+    db.query(FollowUpAttempt).filter(FollowUpAttempt.user_id == current_user.id).delete()
     db.query(Evaluation).filter(Evaluation.user_id == current_user.id).delete()
+    db.query(InterviewSession).filter(InterviewSession.user_id == current_user.id).delete()
+    db.query(PromptAttempt).filter(PromptAttempt.user_id == current_user.id).delete()
     db.delete(current_user)
     db.commit()
     return {"detail": "Account deleted"}
-
 
 @router.get("/stats")
 def get_my_stats(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):

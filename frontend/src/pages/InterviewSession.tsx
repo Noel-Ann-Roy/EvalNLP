@@ -5,10 +5,12 @@ import { useCameraProctoring } from '../hooks/useCameraProctoring'
 import {
   getInterviewCurrent,
   answerInterviewQuestion,
+  submitFlag,
   type Question,
 } from '../lib/api'
 import { useProctoring } from '../hooks/useProctoring'
 import { useTheme } from '../context/ThemeContext'
+
 
 export default function InterviewSession() {
   const { sessionId } = useParams<{ sessionId: string }>()
@@ -29,6 +31,9 @@ export default function InterviewSession() {
   const [combinedLastFlag, setCombinedLastFlag] = useState<string | null>(null)
 
   function handleAnyFlag(type: string) {
+    submitFlag(sid, type)
+      .then((res) => setCombinedFlagCount(res.total_flags))
+      .catch(() => {})
     setCombinedLastFlag(type)
     setTimeout(() => setCombinedLastFlag((cur) => (cur === type ? null : cur)), 2500)
   }
